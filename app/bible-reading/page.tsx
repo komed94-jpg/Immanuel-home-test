@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Layout } from "@/components/Layout";
+import styles from "../PublicResources.module.css";
 import { BibleReading } from "./BibleReading";
 
 export const metadata: Metadata = {
@@ -8,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function BibleReadingPage() {
-  return <Layout><BibleReading /></Layout>;
+  return <Layout className={styles.reading}><BibleReading /></Layout>;
 }

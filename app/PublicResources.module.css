@@ -1,0 +1,259 @@
+.resources,
+.reading {
+  --resource-gutter: clamp(22px, 5vw, 68px);
+  --resource-max: 1240px;
+  --resource-frame: min(var(--resource-max), calc(100% - 2 * var(--resource-gutter)));
+  --resource-measure: 760px;
+  --resource-radius: 12px;
+}
+
+.resources :global(.way-detail-page) > :global(.article-hero) {
+  min-height: clamp(330px, 52vw, 480px);
+  max-height: none;
+  padding: clamp(110px, 12vw, 152px) var(--resource-gutter) clamp(42px, 6vw, 72px);
+}
+
+.resources :global(.article-hero-content) {
+  width: min(var(--resource-max), 100%);
+  text-align: left;
+}
+
+.resources :global(.article-hero-content) h1,
+.reading :global(.reading-heading) h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(2.25rem, 4.7vw, 4rem);
+  font-weight: 550;
+  letter-spacing: -.045em;
+  line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+
+.resources :global(.article-hero-content) p {
+  max-width: 40em;
+  margin: 0 0 16px;
+  font-size: clamp(1rem, 1.55vw, 1.18rem);
+  line-height: 1.76;
+}
+
+.resources :global(.article-hero-content) :global(.back-link) {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: .88rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
+.resources :global(.article-hero-content) > span {
+  font-size: .76rem;
+  font-weight: 650;
+  letter-spacing: .12em;
+  line-height: 1.48;
+}
+
+.resources :is(:global(.resource-list), :global(.event-calendar-wrap), :global(.resource-tools)) {
+  width: var(--resource-frame);
+}
+
+.resources :is(:global(.article-body), :global(.giving-account), :global(.daily-word-list)) {
+  width: min(var(--resource-measure), var(--resource-frame));
+  padding-block: clamp(32px, 5vw, 62px) clamp(50px, 7vw, 92px);
+}
+
+.resources :global(.article-body) p {
+  margin-bottom: 1em;
+  font-size: clamp(1rem, 1.4vw, 1.16rem);
+  line-height: 1.86;
+}
+
+.resources :global(.resource-list) {
+  padding-block: clamp(26px, 4vw, 50px) clamp(58px, 7vw, 94px);
+}
+
+.resources :global(.way-detail-page) :global(.daily-word-list) {
+  margin: 0 auto;
+  padding-top: 28px;
+}
+
+.resources :global(.resource-empty) {
+  min-height: 164px;
+}
+
+.resources :is(:global(.resource-card), :global(.giving-account) dl div) {
+  min-width: 0;
+  border-radius: var(--resource-radius);
+  padding: clamp(18px, 3vw, 30px);
+  overflow-wrap: anywhere;
+}
+
+.resources :is(:global(.resource-card), :global(.giving-account)) h2 {
+  font-weight: 550;
+  letter-spacing: -.035em;
+  line-height: 1.3;
+}
+
+.resources :global(.daily-word-translation) {
+  border-radius: 8px;
+}
+
+.resources :global(.daily-word-translation-notice) {
+  color: #c0c5c9 !important;
+}
+
+.resources :global(.resource-tools) {
+  margin: 26px auto 0;
+  align-items: flex-end;
+  color: var(--ivory);
+}
+
+.resources :global(.resource-tools) label {
+  max-width: 440px;
+  min-width: 0;
+  color: var(--ivory);
+}
+
+.resources :global(.resource-tools) input {
+  width: 100%;
+  border: 1px solid #d5d9dc;
+  border-radius: 9px;
+  padding: 8px 12px;
+}
+
+.resources :global(.event-calendar-toolbar) {
+  flex-wrap: wrap;
+  gap: 14px 20px;
+}
+
+.resources :global(.event-calendar-toolbar) h2 {
+  color: var(--ivory);
+  font-variant-numeric: tabular-nums;
+}
+
+.resources :global(.event-calendar-wrap) {
+  padding-block: clamp(32px, 5vw, 58px) clamp(56px, 7vw, 96px);
+}
+
+.resources :global(.calendar-actions) button {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+}
+
+.resources :is(:global(.calendar-grid), :global(.calendar-detail)) {
+  border-radius: var(--resource-radius);
+  box-shadow: none;
+}
+
+.resources :global(.calendar-detail) {
+  min-height: 0;
+}
+
+.resources :global(.calendar-day):focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid #795521;
+  outline-offset: -3px;
+}
+
+.resources :is(a, input, :global(.calendar-actions) button):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.reading :global(.reading-page) {
+  padding: clamp(96px, 10vw, 130px) var(--resource-gutter) clamp(56px, 8vw, 100px);
+  background: #f7f5ee;
+}
+
+.reading :global(.reading-shell) {
+  width: min(var(--resource-max), 100%);
+}
+
+.reading :global(.reading-heading) {
+  margin-bottom: clamp(22px, 4vw, 38px);
+  border-radius: var(--resource-radius);
+  padding: clamp(24px, 4vw, 48px);
+  background: #122c2a;
+}
+
+.reading :global(.reading-heading) :global(.section-kicker) {
+  margin-bottom: 0;
+  font-size: .76rem;
+  font-weight: 650;
+  letter-spacing: .12em;
+}
+
+.reading :global(.reading-heading) > p:last-child {
+  max-width: 41em;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+.reading :is(:global(.reading-card), :global(.reading-progress)) {
+  border-radius: var(--resource-radius);
+  border-color: #d7dcd2;
+  padding: clamp(16px, 3.2vw, 34px);
+  box-shadow: none;
+}
+
+.reading :global(.reading-day-heading) h2 {
+  font-size: clamp(1.8rem, 3.2vw, 2.55rem);
+  font-weight: 550;
+  line-height: 1.3;
+}
+
+.reading :is(:global(.reading-progress) > strong, :global(.reading-topline) > span:last-child) {
+  font-variant-numeric: tabular-nums;
+}
+
+.reading :global(.reading-chapters) a {
+  min-height: 48px;
+  border-radius: 8px;
+  background: #f7f8f5;
+}
+
+.reading :global(.reading-primary) {
+  border-color: #18443a;
+  background: #18443a;
+}
+
+.reading :global(.reading-primary):hover:not(:disabled) {
+  background: #0e3029;
+}
+
+.reading :global(.reading-controls) {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.reading :global(.reading-controls) :is(button, select) {
+  min-height: 44px;
+}
+
+@media (max-width: 760px) {
+  .resources :global(.way-detail-page) > :global(.article-hero) {
+    min-height: 0;
+    padding-top: 102px;
+  }
+
+  .reading :global(.reading-progress) {
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 460px) {
+  .resources :global(.calendar-day) {
+    min-height: 54px;
+    padding: 3px;
+  }
+
+  .reading :global(.reading-controls) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .reading :global(.reading-controls) label { margin: 0; }
+}

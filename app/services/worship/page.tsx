@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Layout } from "@/components/Layout";
+import styles from "../ServiceDetail.module.css";
 import { wayArticles } from "@/data/immanuel";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ const worshipArticle = wayArticles.find((article) => article.slug === "worship")
 
 export default function WorshipInfoPage() {
   return (
-    <Layout>
+    <Layout className={styles.detail}>
       <section
         className="article-hero"
         style={{ backgroundImage: `url(${worshipArticle?.image.url})` }}

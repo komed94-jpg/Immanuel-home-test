@@ -1,0 +1,260 @@
+.learning {
+  --learning-frame: 1240px;
+  --learning-gutter: clamp(22px, 5vw, 72px);
+  --learning-inset: max(var(--learning-gutter), calc((100% - var(--learning-frame)) / 2));
+  --learning-section-gap: clamp(44px, 6vw, 84px);
+  --learning-radius: 12px;
+  background: #f7f5ee;
+}
+
+.learning :is(:global(.study-hero), :global(.bible-world-hero)) {
+  min-height: auto;
+  padding: clamp(109px, 11vw, 152px) var(--learning-inset) clamp(38px, 5vw, 64px);
+}
+
+.learning :global(.bible-world-hero) :global(.home-wrap),
+.learning :global(.bible-video-section) :global(.home-wrap) {
+  width: 100%;
+}
+
+.learning :global(.section-kicker) {
+  margin: 0 0 12px;
+  color: #735628;
+  font-size: .76rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .13em;
+}
+
+.learning :is(:global(.study-hero), :global(.bible-world-hero), :global(.study-tools)) :global(.section-kicker) {
+  color: var(--gold-soft);
+}
+
+.learning :is(:global(.study-hero), :global(.bible-world-hero)) h1 {
+  margin: 0;
+  font-size: clamp(2.08rem, 5vw, 4.35rem);
+  font-weight: 550;
+  line-height: 1.24;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+
+.learning :is(:global(.study-hero), :global(.bible-world-hero)) h1 + p {
+  max-width: 38em;
+  margin: 16px 0 0;
+  color: #edf1eb;
+  font-size: clamp(1rem, 1.5vw, 1.13rem);
+  line-height: 1.75;
+}
+
+.learning :global(.bible-world-hero) span {
+  display: table;
+  margin-top: 18px;
+  padding-top: 11px;
+  border-top: 1px solid #f2dfac55;
+  font-size: .87rem;
+  line-height: 1.55;
+}
+
+.learning :is(:global(.study-section), :global(.study-tools), :global(.bible-video-section)) {
+  width: 100%;
+  padding: var(--learning-section-gap) var(--learning-inset);
+}
+
+.learning :global(.study-section-heading) {
+  width: 100%;
+  margin: 0 0 clamp(24px, 3vw, 38px);
+}
+
+.learning :global(.bible-video-section) {
+  color: #17332f;
+  background: transparent;
+}
+
+.learning :is(:global(.study-section-heading), :global(.bible-video-section)) h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.8rem, 3.3vw, 3rem);
+  font-weight: 550;
+  line-height: 1.28;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.learning :global(#study-materials-title) {
+  scroll-margin-top: 92px;
+}
+
+.learning :is(:global(.study-section-heading), :global(.bible-video-section)) h2 + p {
+  max-width: 42em;
+  color: #50615e;
+  line-height: 1.75;
+}
+
+.learning :is(:global(.study-material-grid), :global(.study-tool-grid), :global(.bible-video-grid)) {
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.4vw, 28px);
+}
+
+.learning :is(:global(.study-material-card), :global(.study-tool-grid) article, :global(.bible-video-card)) {
+  min-width: 0;
+  min-height: 0;
+  border-radius: var(--learning-radius);
+  box-shadow: none;
+}
+
+.learning :global(.study-material-card) {
+  overflow: hidden;
+  border-color: #d8ded4;
+  background: #fffefa;
+  padding: 0;
+}
+
+.materialCover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 12 / 5;
+  background: #dfe4db;
+}
+
+.materialCover img {
+  object-fit: cover;
+}
+
+.materialCopy {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(18px, 3.15vw, 32px);
+}
+
+.learning :is(:global(.study-material-card), :global(.study-tool-grid), :global(.bible-video-copy)) h3 {
+  margin: 10px 0;
+  font-family: var(--site-font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.36;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+
+.learning :global(.study-material-card) small {
+  color: #735628;
+  font-weight: 650;
+  letter-spacing: .035em;
+}
+
+.learning :global(.study-material-card) p {
+  margin-bottom: 9px;
+  color: #50615e;
+}
+
+.learning :is(:global(.text-action), :global(.primary-link)) {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  font-size: .92rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.learning :global(.study-material-card) :global(.text-action) {
+  border-radius: 10px;
+  color: #205247;
+}
+
+.learning :global(.study-material-card) :global(.text-action):hover {
+  background: #edf3ee;
+}
+
+.learning :global(.study-tools) {
+  background: #132e34;
+}
+
+.learning :global(.study-tools) :global(.study-section-heading) {
+  margin-inline: 0;
+}
+
+.learning :global(.study-tool-grid) article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(18px, 3vw, 30px);
+}
+
+.learning :global(.study-tool-grid) p {
+  min-height: 0;
+  margin-bottom: 18px;
+  color: #e3ebe4;
+}
+
+.learning :global(.study-tool-grid) :global(.primary-link) {
+  margin-top: auto;
+  padding: 8px 15px;
+  border-radius: 10px;
+  background: #e6cb8d;
+  color: #132e34;
+}
+
+.learning :global(.study-tool-grid) :global(.primary-link):hover {
+  background: var(--gold-soft);
+}
+
+.learning :global(.bible-video-card) {
+  display: flex;
+  flex-direction: column;
+  border-color: #d8ded4;
+  background: #fffefa;
+}
+
+.learning :global(.bible-video-card):hover {
+  border-color: #54776c;
+}
+
+.learning :global(.bible-video-copy) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(17px, 2.6vw, 26px);
+  color: #17332f;
+}
+
+.learning :global(.bible-video-copy) small {
+  color: #50615e;
+  font-weight: 650;
+}
+
+.learning :global(.bible-video-watch) {
+  margin-top: auto;
+  color: #205247;
+  font-size: .95rem;
+}
+
+.learning :global(.bible-video-card):hover :global(.bible-video-watch) {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.learning :global(.bible-video-play) {
+  width: clamp(40px, 4vw, 48px);
+  height: clamp(40px, 4vw, 48px);
+  font-size: 1rem;
+}
+
+.learning a:focus-visible {
+  outline: 2px solid #6f4f24;
+  outline-offset: 4px;
+}
+
+.learning :global(.study-tools) a:focus-visible {
+  outline-color: var(--gold-soft);
+}
+
+@media (max-width: 719px) {
+  .learning :is(:global(.study-material-grid), :global(.study-tool-grid), :global(.bible-video-grid)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

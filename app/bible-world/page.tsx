@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Layout } from "@/components/Layout";
 import { BibleVideoCards } from "@/components/BibleVideoCards";
 import { bibleVideos } from "@/data/bible-videos";
+import styles from "../BibleLearning.module.css";
 
 export const metadata: Metadata = {
   title: "영상으로 보는 성경 세계 | 임마누엘교회",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function BibleWorldPage() {
-  return <Layout>
+  return <Layout className={styles.learning}>
     <section className="bible-world-hero">
       <div className="home-wrap">
         <p className="section-kicker">BIBLE WORLD</p>
