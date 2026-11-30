@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Layout } from "@/components/Layout";
 import styles from "../StudyDetail.module.css";
+import { StudyCover, type CoverSpec } from "../StudyCover";
 import { StudyWorkbook } from "../immanuel-basic/StudyWorkbook";
 import { sundayCourse, sundayLessons } from "@/lib/sunday-course";
 
@@ -11,13 +12,13 @@ export const metadata: Metadata = {
   description: "말씀과 교제와 섬김을 배우는 5주 성경공부. 학생용 본문을 읽고 질문, 한 주의 순종과 7일 실천을 기록합니다.",
 };
 
-const lessonImages = [
-  "/images/study-photos/sunday-worship.webp",
-  "/images/study-photos/daily-scripture.webp",
-  "/images/study-photos/sunday-fellowship.webp",
-  "/images/study-photos/neighbor-care.webp",
-  "/images/study-photos/everyday-growth.webp",
-];
+const lessonCovers = [
+  { theme: "ink", motif: "dawn", lines: ["빈 무덤에서", "시작된 주일"] },
+  { theme: "sage", motif: "book", lines: ["생명의 떡", "말씀을 듣다"] },
+  { theme: "clay", motif: "fellowship", lines: ["함께 예배하고", "교제하다"] },
+  { theme: "paper", motif: "embrace", lines: ["예배에서", "섬김으로"] },
+  { theme: "forest", motif: "path", lines: ["주일에서", "일상으로"] },
+] satisfies readonly CoverSpec[];
 
 export default async function SundayStudyPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const { page } = await searchParams;
@@ -47,7 +48,7 @@ export default async function SundayStudyPage({ searchParams }: { searchParams: 
       <div className="loving-lesson-grid">
         {sundayLessons.map((lesson) => <Link href={`/bible-study/sunday?page=${lesson.pageKey}#study-content`} className={`loving-lesson-card ${styles.lessonCard}`} key={lesson.number}>
           <div className={styles.lessonImage}>
-            <Image src={lessonImages[lesson.number - 1]} alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" />
+            <StudyCover {...lessonCovers[lesson.number - 1]} />
           </div>
           <div className={styles.lessonCopy}>
             <small><span className={styles.lessonNumber}>{String(lesson.number).padStart(2, "0")}</span>{lesson.number}과 · 학생용</small><h3>{lesson.title}</h3><p>{lesson.subtitle}</p><strong>이 과 공부하기 →</strong>

@@ -1,0 +1,90 @@
+.cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr);
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.cover::before {
+  position: absolute;
+  inset: 7% auto 7% 5%;
+  width: 2px;
+  background: var(--accent);
+  content: "";
+}
+
+.cover::after {
+  position: absolute;
+  inset: 7% 6% 7% 7%;
+  z-index: -1;
+  border-block: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
+  content: "";
+}
+
+.forest { --paper: #18372f; --ink: #f3ecdf; --accent: #c7aa72; --soft: #adc1a9; }
+.ink { --paper: #233044; --ink: #f3ecdf; --accent: #c9ac7e; --soft: #9aaec7; }
+.clay { --paper: #674038; --ink: #f5ecd9; --accent: #dbbd86; --soft: #d0a19b; }
+.gold { --paper: #e7dcc5; --ink: #333633; --accent: #8d6339; --soft: #9f9276; }
+.sage { --paper: #dce1d7; --ink: #213e35; --accent: #496c5c; --soft: #739481; }
+.paper { --paper: #eae1d6; --ink: #3b312f; --accent: #855247; --soft: #aa9290; }
+
+.copy {
+  z-index: 1;
+  min-width: 0;
+  padding: 11% 0 12% 17%;
+}
+
+.line {
+  display: block;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-family: var(--site-font-display);
+  font-size: clamp(1.14rem, 7.9cqi, 2.9rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -.048em;
+}
+
+.detail {
+  display: block;
+  margin-top: .9em;
+  font-size: clamp(.65rem, 3.05cqi, 1rem);
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: -.025em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.art {
+  display: block;
+  z-index: 0;
+  width: 91%;
+  max-width: none;
+  margin-left: -3%;
+  color: var(--accent);
+}
+
+.art [fill="currentColor"] { fill: color-mix(in srgb, var(--ink) 22%, var(--paper)); }
+.art [fill="var(--soft)"] { fill: color-mix(in srgb, var(--soft) 29%, var(--paper)); }
+.art [fill="var(--accent)"] { fill: color-mix(in srgb, var(--accent) 46%, var(--paper)); }
+.art [stroke="var(--paper)"] { stroke: var(--ink); }
+.art [stroke-width="10"], .art [stroke-width="9"],
+.art [stroke-width="7"], .art [stroke-width="6"],
+.art [stroke-width="5"], .art [stroke-width="4"] { stroke-width: 2.8px; }
+
+.largeTitle { font-size: clamp(2rem, 15cqi, 5.1rem); line-height: .96; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .art { transition: transform 220ms ease-out; }
+  a:hover > .cover .art { transform: translateY(-2px); }
+}

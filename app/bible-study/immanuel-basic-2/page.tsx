@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Layout } from "@/components/Layout";
 import styles from "../StudyDetail.module.css";
+import { courseCovers, StudyCover } from "../StudyCover";
 import { immanuelBasicBookTwoCourse } from "@/lib/bible-study";
 import { StudyWorkbook } from "../immanuel-basic/StudyWorkbook";
 
@@ -25,14 +25,14 @@ export default async function ImmanuelBasicBookTwoStudyPage({ searchParams }: { 
         <div className="hero-actions"><Link href="#study-content" className="primary-link">웹 교재 열기</Link></div>
       </div>
       <div className={styles.heroCover}>
-        <Image src="/images/study-photos/family-walk.webp" alt="손을 잡고 나란히 걷는 아버지와 아이" fill priority sizes="(max-width: 719px) calc(100vw - 44px), 40vw" />
+        <StudyCover {...courseCovers.beloved} />
       </div>
     </section>
     <StudyWorkbook key={startPageKey ?? "default"} course={immanuelBasicBookTwoCourse} startPageKey={startPageKey} />
     <section className="study-section" aria-label="이전 성경공부">
       <div className="study-section-heading"><p className="section-kicker">THE FIRST JOURNEY</p><h2>1권과 함께 보기</h2><p>하나님이 어떤 분이신지, 행위가 아니라 사랑 위에 서는 복음의 기초부터 다시 살펴볼 수 있습니다.</p></div>
       <div className="study-material-grid"><article className={`study-material-card ${styles.relatedCard}`}>
-        <div className={styles.relatedImage}><Image src="/images/study-photos/personal-reading.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), 280px" /></div>
+        <div className={styles.relatedImage}><StudyCover {...courseCovers.grace} /></div>
         <div className={styles.lessonCopy}><small>임마누엘의 길 01</small><h3>그럼에도 불구하고, 여전히 하나님은 나를 사랑하신다</h3><p>행위가 아니라 사랑 위에 서는 법</p><Link href="/bible-study/immanuel-basic#study-content" className="text-action">1권 웹 교재 열기</Link></div></article></div>
     </section>
   </Layout>;

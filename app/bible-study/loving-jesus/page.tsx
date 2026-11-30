@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Layout } from "@/components/Layout";
 import styles from "../StudyDetail.module.css";
+import { StudyCover, type CoverSpec } from "../StudyCover";
 import { StudyWorkbook } from "../immanuel-basic/StudyWorkbook";
 import { lovingJesusCourse, lovingJesusLessons, lovingJesusSeries } from "@/lib/loving-jesus-course";
 
@@ -11,16 +12,16 @@ export const metadata: Metadata = {
   description: "말씀으로 예수님과 교제하는 8주 습관 프로젝트",
 };
 
-const lessonImages = [
-  { src: "/images/study-photos/personal-reading.webp", position: "center" },
-  { src: "/images/study-photos/daily-scripture.webp", position: "center" },
-  { src: "/images/study-photos/everyday-growth.webp", position: "center" },
-  { src: "/images/study-photos/quiet-listening.webp", position: "center" },
-  { src: "/images/study-photos/neighbor-care.webp", position: "center" },
-  { src: "/images/study-photos/journal-practice.webp", position: "center" },
-  { src: "/images/study-photos/family-walk.webp", position: "center" },
-  { src: "/images/study-photos/shared-study.webp", position: "center" },
-];
+const lessonCovers = [
+  { theme: "clay", motif: "cross", lines: ["예수님을", "아는 사람"] },
+  { theme: "sage", motif: "book", lines: ["말씀을", "읽는 사람"] },
+  { theme: "ink", motif: "stone", lines: ["반석 위에", "세운 삶"] },
+  { theme: "gold", motif: "question", lines: ["말씀 앞에서", "묻는 사람"] },
+  { theme: "paper", motif: "grace", lines: ["먼저 받은", "사랑"] },
+  { theme: "forest", motif: "page", lines: ["마음에", "기록하다"] },
+  { theme: "sage", motif: "path", lines: ["말씀과", "함께 살기"] },
+  { theme: "clay", motif: "growth", lines: ["작은 순종을", "실천하다"] },
+] satisfies readonly CoverSpec[];
 
 export default async function LovingJesusStudyPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const { page } = await searchParams;
@@ -73,7 +74,7 @@ export default async function LovingJesusStudyPage({ searchParams }: { searchPar
       <div className="loving-lesson-grid">
         {lovingJesusLessons.map((lesson) => <Link href={`/bible-study/loving-jesus?page=week-${lesson.number}-read#study-content`} className={`loving-lesson-card ${styles.lessonCard}`} key={lesson.number}>
           <div className={styles.lessonImage}>
-            <Image src={lessonImages[lesson.number - 1].src} alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" style={{ objectPosition: lessonImages[lesson.number - 1].position }} />
+            <StudyCover {...lessonCovers[lesson.number - 1]} />
           </div>
           <div className={styles.lessonCopy}>
             <small><span className={styles.lessonNumber}>{String(lesson.number).padStart(2, "0")}</span>{lesson.kind} · {lesson.duration}</small><h3>{lesson.title}</h3><p>{lesson.keyTruth}</p><strong>{lesson.kind === "강의" ? "말씀 배우기" : "말씀 실습하기"} →</strong>
