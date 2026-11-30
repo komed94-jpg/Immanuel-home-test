@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Immanuel Way Heading";
+  src: url("/fonts/immanuel-way-heading.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
 .section {
   background: #f7f5ee;
   color: #183b34;
@@ -21,7 +29,7 @@
 
 .heading h2 {
   margin: 0;
-  font-family: "Noto Serif KR", "Noto Serif CJK KR", AppleMyungjo, Batang, serif;
+  font-family: "Immanuel Way Heading", "Noto Serif KR", "Noto Serif CJK KR", AppleMyungjo, Batang, serif;
   font-size: clamp(2rem, 4.1vw, 3.55rem);
   font-weight: 600;
   letter-spacing: -.055em;
