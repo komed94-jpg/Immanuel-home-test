@@ -1,16 +1,21 @@
 import type { ReactNode } from "react";
 import { Nav } from "@/components/Nav";
+import actions from "./PublicActions.module.css";
 
 type LayoutProps = {
   children: ReactNode;
   className?: string;
+  polished?: boolean;
 };
 
-export function Layout({ children, className }: LayoutProps) {
+export function Layout({ children, className, polished = false }: LayoutProps) {
   return (
     <>
       <Nav />
-      <main className={className}>{children}</main>
+      <main
+        className={[className, polished && actions.actions].filter(Boolean).join(" ") || undefined}
+        data-public-ui={polished || undefined}
+      >{children}</main>
     </>
   );
 }

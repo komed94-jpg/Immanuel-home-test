@@ -153,7 +153,7 @@ function getSlug(href: string) {
 
 export default function ServicesPage() {
   return (
-    <Layout className={overview.overview}>
+    <Layout polished className={overview.overview}>
       <section className="services-editorial">
         <div className="services-hero-inner">
           <p className="eyebrow">LIFE INTERFACE</p>

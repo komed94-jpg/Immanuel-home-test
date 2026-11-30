@@ -1,0 +1,98 @@
+/* Opt-in public-page actions. Immanuel Way and account/admin screens keep their own styles. */
+.actions {
+  --action-gold: #e6cb8d;
+  --action-gold-hover: #f2dfac;
+  --action-ink: #17382f;
+}
+
+.actions[data-public-ui] :is(a, button):is(
+  :global(.primary-link), :global(.secondary-link), :global(.text-action),
+  :global(.reading-primary), :global(.reading-secondary),
+  :global(.reading-controls) button, :global(.request-submit), :global(.disc-button)
+) {
+  display: inline-flex;
+  min-height: 46px;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 9px 17px;
+  border: 1px solid currentColor;
+  border-radius: 11px;
+  box-shadow: none;
+  font-family: var(--site-font-body);
+  font-size: .92rem;
+  font-weight: 650;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.actions[data-public-ui] :is(a, button):is(
+  :global(.primary-link), :global(.reading-primary),
+  :global(.request-submit), :global(.disc-button.is-primary)
+) {
+  border-color: var(--action-gold);
+  background: var(--action-gold);
+  color: var(--action-ink);
+}
+
+.actions[data-public-ui] :is(a, button):is(
+  :global(.secondary-link), :global(.text-action), :global(.reading-secondary),
+  :global(.reading-controls) button, :global(.disc-button):not(:global(.is-primary))
+) {
+  border-color: color-mix(in srgb, currentColor 35%, transparent);
+  background: transparent;
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .actions[data-public-ui] :is(a, button):is(
+    :global(.primary-link), :global(.reading-primary),
+    :global(.request-submit), :global(.disc-button.is-primary)
+  ):hover:not(:disabled) {
+    border-color: var(--action-gold-hover);
+    background: var(--action-gold-hover);
+    color: var(--action-ink);
+  }
+
+  .actions[data-public-ui] :is(a, button):is(
+    :global(.secondary-link), :global(.text-action), :global(.reading-secondary),
+    :global(.reading-controls) button, :global(.disc-button):not(:global(.is-primary))
+  ):hover:not(:disabled) {
+    border-color: currentColor;
+    background: color-mix(in srgb, currentColor 7%, transparent);
+  }
+}
+
+.actions[data-public-ui] :is(a, button):is(
+  :global(.primary-link), :global(.reading-primary),
+  :global(.request-submit), :global(.disc-button.is-primary)
+):active:not(:disabled) {
+  background: #d9bc7e;
+  border-color: #d9bc7e;
+}
+
+.actions[data-public-ui] :is(a, button):is(
+  :global(.primary-link), :global(.secondary-link), :global(.text-action),
+  :global(.reading-primary), :global(.reading-secondary),
+  :global(.reading-controls) button, :global(.request-submit), :global(.disc-button)
+):focus-visible {
+  outline: 2px solid #17382f;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fffaf0;
+}
+
+.actions[data-public-ui] :is(button, a):disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .actions[data-public-ui] :is(a, button) { transition: none; }
+}

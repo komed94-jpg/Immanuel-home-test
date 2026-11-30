@@ -20,7 +20,7 @@ export default function BibleStudyVideo({ video }: { video: BibleVideo }) {
     }
   };
   return (
-    <Layout>
+    <Layout polished>
       <article className="bible-study-page home-wrap">
         <Link className="bible-back" href="/bible-world">← 영상으로 보는 성경 세계</Link>
         <p className="section-kicker">BIBLE WORLD</p>

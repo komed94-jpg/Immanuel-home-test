@@ -14,7 +14,7 @@ const article = wayArticles.find((item) => item.slug === "community");
 
 export default function CommunityRequestPage() {
   return (
-    <Layout className={styles.detail}>
+    <Layout polished className={styles.detail}>
       <section className="article-hero request-hero" style={{ backgroundImage: `url(${article?.image.url})` }}>
         <div className="article-hero-overlay" />
         <div className="article-hero-content">

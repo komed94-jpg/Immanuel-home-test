@@ -14,7 +14,7 @@ const prayerArticle = wayArticles.find((article) => article.slug === "prayer");
 
 export default function PrayerRequestPage() {
   return (
-    <Layout className={styles.detail}>
+    <Layout polished className={styles.detail}>
       <section
         className="article-hero request-hero"
         style={{ backgroundImage: `url(${prayerArticle?.image.url})` }}

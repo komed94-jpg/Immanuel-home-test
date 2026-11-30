@@ -14,7 +14,7 @@ const communityArticle = wayArticles.find((article) => article.slug === "communi
 
 export default function CounselingRequestPage() {
   return (
-    <Layout className={styles.detail}>
+    <Layout polished className={styles.detail}>
       <section
         className="article-hero request-hero"
         style={{ backgroundImage: `url(${communityArticle?.image.url})` }}

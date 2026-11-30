@@ -4,7 +4,7 @@ import overview from "@/components/PublicOverview.module.css";
 
 export default function AboutPage() {
   return (
-    <Layout className={overview.overview}>
+    <Layout polished className={overview.overview}>
       <section className="page-hero compact">
         <div>
           <p className="eyebrow">About</p>

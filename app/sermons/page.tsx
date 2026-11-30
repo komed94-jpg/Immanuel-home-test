@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "설교 영상 아카이브 | 임마�
 const article = wayArticles.find((item) => item.slug === "belief");
 
 export default function SermonsPage() {
-  return <Layout className={styles.resources}><div className="way-detail-page">
+  return <Layout polished className={styles.resources}><div className="way-detail-page">
     <section className="article-hero" style={{ backgroundImage: `url(${article?.image.url})` }}>
       <div className="article-hero-overlay" /><div className="article-hero-content">
         <Link href="/services" className="back-link">교회 서비스</Link><h1>설교 영상 아카이브</h1>

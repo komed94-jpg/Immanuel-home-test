@@ -21,26 +21,29 @@ const materials = [
 ];
 
 export default function BibleStudyPage() {
-  return <Layout className={styles.learning}>
-    <section className="study-hero">
-      <div>
+  return <Layout polished className={styles.learning}>
+    <section className={styles.studyIntro}>
+      <div className={styles.introCopy}>
         <p className="section-kicker">BIBLE STUDY</p>
         <h1>말씀을 배우고,<br />삶으로 살아냅니다.</h1>
         <p>성경공부 교재와 개인 묵상, 목장 나눔 도구를 한 흐름 안에서 만날 수 있습니다.</p>
+        <div className="hero-actions"><Link href="#study-materials-title" className="primary-link">교재 둘러보기 <span aria-hidden="true">↓</span></Link></div>
       </div>
+      <div className={styles.introImage}><Image src="/images/loving-jesus/open-bible.jpg" alt="나무 책상 위에 펼쳐진 성경" fill priority sizes="(max-width: 719px) 100vw, 48vw" /></div>
     </section>
     <section className="study-section" aria-labelledby="study-materials-title">
       <div className="study-section-heading"><p className="section-kicker">STUDY MATERIALS</p><h2 id="study-materials-title">성경공부 교재</h2><p>교재는 웹에서 누구나 읽을 수 있습니다. 로그인한 교인은 답변과 공부 날짜를 남기고, 과정을 모두 마치면 수료 관리로 이어집니다.</p></div>
       <div className="study-material-grid">
-        {materials.map((item) => <article className="study-material-card" key={item.title}>
-          <div className={styles.materialCover}>
+        {materials.map((item, index) => <article className="study-material-card" key={item.title}>
+          <Link href={item.href} className={styles.materialCover} aria-label={`${item.title} 보기`}>
             <Image src={item.cover} alt="" fill
-              sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1384px) 44vw, 606px"
+              sizes="(max-width: 719px) 90vw, (max-width: 1099px) 43vw, 390px"
+              loading={index < 3 ? "eager" : "lazy"}
               style={{ objectPosition: item.position }} />
-          </div>
+          </Link>
           <div className={styles.materialCopy}>
             <small>{item.category}</small><h3>{item.title}</h3><p>{item.description}</p>
-            {item.href ? <Link href={item.href} className="text-action">{item.status}</Link> : <span className="study-coming">{item.status}</span>}
+            <Link href={item.href} className="primary-link">{item.status} <span aria-hidden="true">→</span></Link>
           </div>
         </article>)}
       </div>

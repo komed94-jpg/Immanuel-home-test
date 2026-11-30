@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Layout } from "@/components/Layout";
+import styles from "../BibleTools.module.css";
 import { wayArticles } from "@/data/immanuel";
 import { DiscipleshipPrograms } from "@/app/components/DiscipleshipPrograms";
 import { getCurrentMember } from "@/lib/member-auth";
@@ -16,7 +17,7 @@ const transformationFlow = ["인식", "직면", "회개", "치유", "재해석",
 export default async function DiscipleshipPage() {
   const member = await getCurrentMember();
   const activeMember = member?.membershipStatus === "active";
-  return <Layout><div className="way-detail-page">
+  return <Layout polished className={styles.discipleship}><div className="way-detail-page">
     <section className="article-hero" style={{ backgroundImage: `url(${article?.image.url})` }}>
       <div className="article-hero-overlay" /><div className="article-hero-content">
         <Link href="/services" className="back-link">교회 서비스</Link>

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function BibleWorldPage() {
-  return <Layout className={styles.learning}>
+  return <Layout polished className={styles.learning}>
     <section className="bible-world-hero">
       <div className="home-wrap">
         <p className="section-kicker">BIBLE WORLD</p>

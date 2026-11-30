@@ -56,7 +56,7 @@ const contentCards = [
 
 export default function ContentPage() {
   return (
-    <Layout className={overview.overview}>
+    <Layout polished className={overview.overview}>
       <section className="page-hero compact content-hero">
         <div>
           <p className="eyebrow">Contents</p>

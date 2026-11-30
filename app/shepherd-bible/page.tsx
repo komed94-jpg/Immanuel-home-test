@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Layout } from "@/components/Layout";
+import styles from "../BibleTools.module.css";
 
 export const metadata: Metadata = {
   title: "목자성경 | 임마누엘교회",
@@ -85,7 +86,7 @@ const features = [
 
 export default function ShepherdBiblePage() {
   return (
-    <Layout>
+    <Layout polished className={styles.tools}>
       <section className="bible-app-hero shepherd-app-hero">
         <div>
           <Link href="/bible-study" className="back-link">

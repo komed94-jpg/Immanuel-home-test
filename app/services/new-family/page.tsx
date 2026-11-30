@@ -11,7 +11,7 @@ const article = wayArticles.find((item) => item.slug === "community");
 
 export default async function NewFamilyPage() {
   const member = await getCurrentMember();
-  return <Layout className={styles.detail}>
+  return <Layout polished className={styles.detail}>
     <section className="article-hero request-hero" style={{ backgroundImage: `url(${article?.image.url})` }}>
       <div className="article-hero-overlay" /><div className="article-hero-content">
         <Link href="/services" className="back-link">교회 서비스</Link><h1>새가족 등록</h1>

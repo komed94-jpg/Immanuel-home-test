@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function BibleReadingPage() {
-  return <Layout className={styles.reading}><BibleReading /></Layout>;
+  return <Layout polished className={styles.reading}><BibleReading /></Layout>;
 }

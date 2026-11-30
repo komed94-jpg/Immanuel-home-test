@@ -4,7 +4,7 @@ import overview from "@/components/PublicOverview.module.css";
 
 export default function WhyImmanuelPage() {
   return (
-    <Layout className={overview.overview}>
+    <Layout polished className={overview.overview}>
       <section className="why-hero">
         <div className="why-visual" />
         <div className="why-copy">

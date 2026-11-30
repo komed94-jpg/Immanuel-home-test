@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const article = wayArticles.find((item) => item.slug === "belief");
 
 export default function DailyWordPage() {
-  return <Layout className={styles.resources}><div className="way-detail-page daily-word-page">
+  return <Layout polished className={styles.resources}><div className="way-detail-page daily-word-page">
     <section className="article-hero" style={{ backgroundImage: `url(${article?.image.url})` }}>
       <div className="article-hero-overlay" /><div className="article-hero-content">
         <Link href="/services" className="back-link">교회 서비스</Link><h1>오늘의 말씀</h1>

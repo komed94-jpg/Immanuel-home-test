@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Layout } from "@/components/Layout";
+import styles from "../StudyDetail.module.css";
 import { DiscernmentWorkbook } from "./DiscernmentWorkbook";
 import { DiscernmentLessonTwoWorkbook } from "./DiscernmentLessonTwoWorkbook";
 import { DiscernmentLessonThreeWorkbook } from "./DiscernmentLessonThreeWorkbook";
@@ -44,13 +46,17 @@ export default async function DiscernmentToLovePage({
                     ? 2
                     : 1;
 
-  return <Layout>
-    <section className="web-study-hero">
-      <div>
+  return <Layout polished className={styles.course}>
+    <section className={`web-study-hero ${styles.splitHero}`}>
+      <div className={styles.heroCopy}>
         <Link href="/bible-study" className="back-link">성경공부</Link>
         <p className="section-kicker">DISCERNMENT TO LOVE</p>
         <h1>분별에서 사랑으로</h1>
         <p>영적 분별은 사람을 정죄하는 기술이 아니라, 잘못된 잣대에서 자유로워져 다시 사랑하기 위한 여정입니다.</p>
+        <div className="hero-actions"><Link href="#discernment-lessons-title" className="primary-link">과 선택하기</Link></div>
+      </div>
+      <div className={styles.heroCover}>
+        <Image src="/images/loving-jesus/manuscript.jpg" alt="손으로 기록한 성경 원고" fill priority sizes="(max-width: 719px) calc(100vw - 44px), 40vw" />
       </div>
     </section>
 
@@ -61,65 +67,95 @@ export default async function DiscernmentToLovePage({
         <p>각 과의 학습자용 원문을 줄이지 않고 웹 교재로 제공합니다.</p>
       </div>
       <div className="study-material-grid">
-        <article className="study-material-card">
+        <article className={`study-material-card ${styles.lessonCard}`}>
+          <div className={styles.lessonImage}><Image src="/images/sunday/2.jpg" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
+          <div className={styles.lessonCopy}>
           <small>1과</small>
           <h3>분별은 정죄가 아니라 자유를 위한 것이다</h3>
           <p>우리가 무엇으로 판단하는지 살피고, 잘못된 잣대에서 자유로워져 사랑으로 나아갑니다.</p>
           <Link href="/bible-study/discernment-to-love?lesson=1&page=opening#study-content" className={currentLesson === 1 ? "primary-link" : "text-action"}>1과 열기</Link>
+          </div>
         </article>
-        <article className="study-material-card">
+        <article className={`study-material-card ${styles.lessonCard}`}>
+          <div className={styles.lessonImage}><Image src="/images/sunday/6.jpg" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
+          <div className={styles.lessonCopy}>
           <small>2과</small>
           <h3>체험으로 판단할 수 없습니다</h3>
           <p>소극적 표지 전반 여섯 항목을 성경의 두 장면씩 나란히 놓고 살펴봅니다.</p>
           <Link href="/bible-study/discernment-to-love?lesson=2&page=l2-opening#study-content" className={currentLesson === 2 ? "primary-link" : "text-action"}>2과 열기</Link>
+          </div>
         </article>
-        <article className="study-material-card">
+        <article className={`study-material-card ${styles.lessonCard}`}>
+          <div className={styles.lessonImage}><Image src="/images/sunday/1.jpg" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
+          <div className={styles.lessonCopy}>
           <small>3과</small>
           <h3>신앙생활의 모양으로 판단할 수 없습니다</h3>
           <p>신앙의 말, 회심 과정, 열심, 찬양, 확신, 간증을 영적 등급표로 사용할 수 없는 이유를 살펴봅니다.</p>
           <Link href="/bible-study/discernment-to-love?lesson=3&page=l3-opening#study-content" className={currentLesson === 3 ? "primary-link" : "text-action"}>3과 열기</Link>
+          </div>
         </article>
-        <article className="study-material-card">
+        <article className={`study-material-card ${styles.lessonCard}`}>
+          <div className={styles.lessonImage}><Image src="/images/loving-jesus/manuscript.jpg" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
+          <div className={styles.lessonCopy}>
           <small>4과</small>
           <h3>새 언약 — 하나님은 왜 마음에 새기셨는가</h3>
           <p>옛 언약의 표지가 밖에 있었다면, 새 언약의 표지는 왜 마음에 새겨졌는지 살펴봅니다.</p>
           <Link href="/bible-study/discernment-to-love?lesson=4&page=l4-opening#study-content" className={currentLesson === 4 ? "primary-link" : "text-action"}>4과 열기</Link>
+          </div>
         </article>
-        <article className="study-material-card">
+        <article className={`study-material-card ${styles.lessonCard}`}>
+          <div className={styles.lessonImage}><Image src="/images/loving-jesus/open-bible.jpg" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
+          <div className={styles.lessonCopy}>
           <small>5과</small>
           <h3>하나님만 하실 수 있는 일</h3>
           <p>현상의 크기가 아니라 그리스도·회개·성경·진리·사랑으로 향하는 성령의 다섯 방향을 살펴봅니다.</p>
           <Link href="/bible-study/discernment-to-love?lesson=5&page=l5-opening#study-content" className={currentLesson === 5 ? "primary-link" : "text-action"}>5과 열기</Link>
+          </div>
         </article>
-        <article className="study-material-card">
+        <article className={`study-material-card ${styles.lessonCard}`}>
+          <div className={styles.lessonImage}><Image src="/images/sunday/5.jpg" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
+          <div className={styles.lessonCopy}>
           <small>6과</small>
           <h3>사랑은 왜 마지막 기준이며 중심인가</h3>
           <p>사랑을 새 저울로 만들지 않으면서, 유익과 동기와 자기중심성, 그리고 성령의 다섯 방향이 사랑에서 어떻게 드러나는지 살펴봅니다.</p>
           <Link href="/bible-study/discernment-to-love?lesson=6&page=l6-opening#study-content" className={currentLesson === 6 ? "primary-link" : "text-action"}>6과 열기</Link>
+          </div>
         </article>
-        <article className="study-material-card">
+        <article className={`study-material-card ${styles.lessonCard}`}>
+          <div className={styles.lessonImage}><Image src="/images/sunday/3.jpg" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
+          <div className={styles.lessonCopy}>
           <small>7과</small>
           <h3>성경은 왜 절대적인 기준인가</h3>
           <p>막연한 말씀, 지도자의 권위, 체험과 영적 음성을 기록된 성경 아래에서 분별하는 법을 배웁니다.</p>
           <Link href="/bible-study/discernment-to-love?lesson=7&page=l7-opening#study-content" className={currentLesson === 7 ? "primary-link" : "text-action"}>7과 열기</Link>
+          </div>
         </article>
-        <article className="study-material-card">
+        <article className={`study-material-card ${styles.lessonCard}`}>
+          <div className={styles.lessonImage}><Image src="/images/sunday/4.jpg" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
+          <div className={styles.lessonCopy}>
           <small>8과</small>
           <h3>같은 말을 한다고 같은 진리는 아닙니다</h3>
           <p>같은 신앙 단어 안에 다른 전제와 구원 구조가 들어갈 수 있음을 살피고, 진리를 사랑하여 빛 가운데 걷는 법을 배웁니다.</p>
           <Link href="/bible-study/discernment-to-love?lesson=8&page=l8-opening#study-content" className={currentLesson === 8 ? "primary-link" : "text-action"}>8과 열기</Link>
+          </div>
         </article>
-        <article className="study-material-card">
+        <article className={`study-material-card ${styles.lessonCard}`}>
+          <div className={styles.lessonImage}><Image src="/images/loving-jesus/study-group.jpg" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
+          <div className={styles.lessonCopy}>
           <small>9과</small>
           <h3>AI는 언약의 당사자가 될 수 있는가</h3>
           <p>예측과 인격적 앎, 기억 복제와 몸의 부활, 유익과 사랑, 기능적 응답과 언약적 응답을 구분합니다.</p>
           <Link href="/bible-study/discernment-to-love?lesson=9&page=l9-opening#study-content" className={currentLesson === 9 ? "primary-link" : "text-action"}>9과 열기</Link>
+          </div>
         </article>
-        <article className="study-material-card">
+        <article className={`study-material-card ${styles.lessonCard}`}>
+          <div className={styles.lessonImage}><Image src="/images/sunday/5.jpg" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
+          <div className={styles.lessonCopy}>
           <small>10과</small>
           <h3>AI를 어떻게 사용해야 하는가</h3>
           <p>성경 검증, 인간 책임, 공동체, 개인정보와 약자 보호, 교회의 투명한 사용 원칙을 실제 지침으로 정리합니다.</p>
           <Link href="/bible-study/discernment-to-love?lesson=10&page=l10-opening#study-content" className={currentLesson === 10 ? "primary-link" : "text-action"}>10과 열기</Link>
+          </div>
         </article>
       </div>
     </section>
@@ -151,11 +187,14 @@ export default async function DiscernmentToLovePage({
         <p>분별의 목적은 더 정교한 판정이 아니라 자유와 사랑입니다. 제자훈련 과정에서 이 흐름을 더 깊이 살펴보세요.</p>
       </div>
       <div className="study-material-grid">
-        <article className="study-material-card">
+        <article className={`study-material-card ${styles.relatedCard}`}>
+          <div className={styles.relatedImage}><Image src="/images/sunday/6.jpg" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), 280px" /></div>
+          <div className={styles.lessonCopy}>
           <small>제자훈련</small>
           <h3>사람이 어떻게 변화되는가</h3>
           <p>말씀과 성령 안에서 삶 전체가 새로워지는 변화의 흐름을 배웁니다.</p>
           <Link href="/discipleship" className="text-action">제자훈련 보기</Link>
+          </div>
         </article>
       </div>
     </section>

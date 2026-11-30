@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Layout } from "@/components/Layout";
+import styles from "../StudyDetail.module.css";
 import { StudyWorkbook } from "../immanuel-basic/StudyWorkbook";
 import { sundayCourse, sundayLessons } from "@/lib/sunday-course";
 
@@ -14,7 +15,7 @@ export default async function SundayStudyPage({ searchParams }: { searchParams: 
   const { page } = await searchParams;
   const startPageKey = page && sundayCourse.pages.some((item) => item.key === page) ? page : undefined;
 
-  return <Layout>
+  return <Layout polished className={styles.course}>
     <section className="loving-jesus-hero">
       <Image src="/images/sunday/1.jpg" alt="주일 성경공부 학생용 교재의 표지 사진" fill priority sizes="100vw" />
       <div className="loving-jesus-hero-overlay" />
@@ -36,8 +37,13 @@ export default async function SundayStudyPage({ searchParams }: { searchParams: 
         <div className="hero-actions"><Link href="/bible-study/sunday?page=guide#study-content" className="text-action">교재 사용 안내 →</Link></div>
       </div>
       <div className="loving-lesson-grid">
-        {sundayLessons.map((lesson) => <Link href={`/bible-study/sunday?page=${lesson.pageKey}#study-content`} className="loving-lesson-card" key={lesson.number}>
-          <span>{String(lesson.number).padStart(2, "0")}</span><small>{lesson.number}과 · 학생용</small><h3>{lesson.title}</h3><p>{lesson.subtitle}</p><strong>이 과 공부하기 →</strong>
+        {sundayLessons.map((lesson) => <Link href={`/bible-study/sunday?page=${lesson.pageKey}#study-content`} className={`loving-lesson-card ${styles.lessonCard}`} key={lesson.number}>
+          <div className={styles.lessonImage}>
+            <Image src={`/images/sunday/${lesson.number + 1}.jpg`} alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" />
+          </div>
+          <div className={styles.lessonCopy}>
+            <small><span className={styles.lessonNumber}>{String(lesson.number).padStart(2, "0")}</span>{lesson.number}과 · 학생용</small><h3>{lesson.title}</h3><p>{lesson.subtitle}</p><strong>이 과 공부하기 →</strong>
+          </div>
         </Link>)}
       </div>
     </section>

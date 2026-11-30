@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "성령사역 요청 | 임마누엘�
 const article = wayArticles.find((item) => item.slug === "spirit");
 
 export default function SpiritMinistryPage() {
-  return <Layout className={styles.detail}>
+  return <Layout polished className={styles.detail}>
     <section className="article-hero request-hero" style={{ backgroundImage: `url(${article?.image.url})` }}>
       <div className="article-hero-overlay" /><div className="article-hero-content">
         <Link href="/services" className="back-link">교회 서비스</Link><h1>성령사역 요청</h1>

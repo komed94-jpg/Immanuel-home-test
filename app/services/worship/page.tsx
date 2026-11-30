@@ -13,7 +13,7 @@ const worshipArticle = wayArticles.find((article) => article.slug === "worship")
 
 export default function WorshipInfoPage() {
   return (
-    <Layout className={styles.detail}>
+    <Layout polished className={styles.detail}>
       <section
         className="article-hero"
         style={{ backgroundImage: `url(${worshipArticle?.image.url})` }}

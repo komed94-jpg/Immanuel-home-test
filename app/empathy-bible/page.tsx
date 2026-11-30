@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Layout } from "@/components/Layout";
+import styles from "../BibleTools.module.css";
 
 export const metadata: Metadata = {
   title: "공감성경 | 임마누엘교회",
@@ -39,7 +40,7 @@ const features = [
 
 export default function EmpathyBiblePage() {
   return (
-    <Layout>
+    <Layout polished className={styles.tools}>
       <section className="bible-app-hero">
         <div>
           <Link href="/bible-study" className="back-link">
