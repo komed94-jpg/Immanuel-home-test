@@ -1,0 +1,150 @@
+/* Shared presentation for the public introduction and directory pages. */
+.overview {
+  --overview-gutter: clamp(22px, 5vw, 72px);
+  --overview-frame: 1240px;
+  --overview-radius: 12px;
+  --overview-serif: "Noto Serif KR", "Noto Serif CJK KR", AppleMyungjo, Batang, serif;
+}
+
+.overview > :is(:global(.why-hero), :global(.page-hero), :global(.services-editorial)) {
+  min-height: clamp(420px, 60svh, 600px);
+  padding: 124px var(--overview-gutter) clamp(50px, 7vw, 94px);
+}
+
+.overview :is(:global(.why-copy), :global(.page-hero) > div, :global(.services-hero-inner)) {
+  width: min(var(--overview-frame), 100%);
+  margin-inline: auto;
+}
+
+.overview :is(:global(.why-copy), :global(.page-hero), :global(.services-hero-inner)) h1 {
+  font-family: var(--overview-serif);
+  font-size: clamp(2.4rem, 5.1vw, 4.65rem);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+
+.overview :is(:global(.eyebrow), :global(.section-kicker)) {
+  color: #f2dfac;
+  font-size: .78rem;
+  font-weight: 650;
+  letter-spacing: .14em;
+  line-height: 1.5;
+}
+
+.overview :global(.page-hero) :global(.eyebrow) { max-width: none; }
+
+.overview :is(:global(.why-copy) :global(.creed), :global(.page-hero) h1 + p, :global(.services-hero-inner) h1 + p) {
+  max-width: 36em;
+  margin: 16px 0 0;
+  color: #f4efe4;
+  font-size: clamp(1rem, 1.45vw, 1.16rem);
+  line-height: 1.75;
+}
+
+.overview :global(.why-copy) > a { margin-top: 25px; }
+.overview :global(.hero-actions) { gap: 10px 12px; margin-top: 25px; }
+
+.overview :is(:global(.why-copy), :global(.page-hero)) :is(:global(.primary-link), :global(.secondary-link)) {
+  min-height: 46px;
+  padding: 8px 17px;
+  border-radius: 11px;
+  font-size: .92rem;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.overview :is(:global(.why-copy), :global(.page-hero)) :global(.primary-link) {
+  background: #e6cb8d;
+  color: #12253a;
+}
+
+.overview :global(.page-hero) :global(.secondary-link) {
+  border-color: #efdbb675;
+  background: #12253a85;
+  color: #fffaf0;
+}
+
+.overview :is(:global(.why-copy), :global(.page-hero)) :global(.primary-link):hover {
+  background: #f2dfac;
+}
+
+.overview :global(.page-hero) :global(.secondary-link):hover { border-color: #f2dfac; }
+
+.overview :is(:global(.why-copy) > a, :global(.page-hero) a, :global(.service-tile), :global(.content-card)):focus-visible {
+  outline: 2px solid #f2dfac;
+  outline-offset: 4px;
+}
+
+.overview :is(:global(.philosophy-columns), :global(.split-principle)) {
+  padding-inline: max(var(--overview-gutter), calc((100% - var(--overview-frame)) / 2));
+  gap: clamp(20px, 3.5vw, 44px);
+}
+
+.overview :global(.philosophy-columns) {
+  align-items: baseline;
+  padding-block: clamp(34px, 5vw, 66px);
+}
+
+.overview :global(.philosophy-columns) > p {
+  font-size: clamp(1.02rem, 1.65vw, 1.3rem);
+  line-height: 1.8;
+}
+
+.overview :global(.split-principle) {
+  padding-top: 0;
+  padding-bottom: clamp(56px, 7vw, 98px);
+}
+
+.overview :is(:global(.philosophy-columns), :global(.split-principle)) h2 {
+  font-family: var(--overview-serif);
+  font-size: clamp(1.55rem, 3vw, 2.65rem);
+  line-height: 1.33;
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+
+.overview :global(.split-principle) > div {
+  min-width: 0;
+  border-radius: var(--overview-radius);
+  padding: clamp(20px, 3vw, 34px);
+}
+
+.overview :global(.split-principle) h2 { margin-top: 8px; }
+.overview :global(.split-principle) p { margin: 12px 0 0; line-height: 1.78; }
+
+.overview :is(:global(.content-section), :global(.services-section)) { padding-inline: var(--overview-gutter); }
+.overview :is(:global(.content-section) :global(.home-wrap), :global(.services-grid)) {
+  width: min(var(--overview-frame), 100%);
+  margin-inline: auto;
+}
+
+.overview :global(.services-section) { margin-top: 0; padding-top: 12px; }
+.overview :is(:global(.service-tile), :global(.content-card)) {
+  min-width: 0;
+  border-radius: var(--overview-radius);
+  padding: clamp(19px, 2.2vw, 28px);
+}
+
+.overview :global(.service-icon) { border-radius: 10px; margin-bottom: 13px; }
+.overview :global(.service-tile) h2 { font-weight: 750; line-height: 1.35; }
+.overview :is(:global(.content-card), :global(.service-tile)):hover { border-color: #efdbb675; }
+
+@media (max-width: 719px) {
+  .overview { --overview-gutter: 22px; }
+
+  .overview > :is(:global(.why-hero), :global(.page-hero), :global(.services-editorial)) {
+    min-height: 0;
+    padding-top: 112px;
+    padding-bottom: 64px;
+  }
+
+  .overview :is(:global(.philosophy-columns), :global(.split-principle)) { grid-template-columns: minmax(0, 1fr); }
+
+  .overview :is(:global(.why-copy), :global(.page-hero)) :is(:global(.primary-link), :global(.secondary-link)) {
+    min-height: 44px;
+    padding-inline: 13px;
+  }
+}

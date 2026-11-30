@@ -3,13 +3,14 @@ import { Nav } from "@/components/Nav";
 
 type LayoutProps = {
   children: ReactNode;
+  className?: string;
 };
 
-export function Layout({ children }: LayoutProps) {
+export function Layout({ children, className }: LayoutProps) {
   return (
     <>
       <Nav />
-      <main>{children}</main>
+      <main className={className}>{children}</main>
     </>
   );
 }
