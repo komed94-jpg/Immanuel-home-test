@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Layout } from "@/components/Layout";
 import styles from "../StudyDetail.module.css";
-import { StudyCover, type CoverSpec } from "../StudyCover";
 import { StudyWorkbook } from "../immanuel-basic/StudyWorkbook";
 import { lovingJesusCourse, lovingJesusLessons, lovingJesusSeries } from "@/lib/loving-jesus-course";
 
@@ -12,16 +11,16 @@ export const metadata: Metadata = {
   description: "말씀으로 예수님과 교제하는 8주 습관 프로젝트",
 };
 
-const lessonCovers = [
-  { theme: "clay", motif: "cross", lines: ["예수님을", "아는 사람"] },
-  { theme: "sage", motif: "book", lines: ["말씀을", "읽는 사람"] },
-  { theme: "ink", motif: "stone", lines: ["반석 위에", "세운 삶"] },
-  { theme: "gold", motif: "question", lines: ["말씀 앞에서", "묻는 사람"] },
-  { theme: "paper", motif: "grace", lines: ["먼저 받은", "사랑"] },
-  { theme: "forest", motif: "page", lines: ["마음에", "기록하다"] },
-  { theme: "sage", motif: "path", lines: ["말씀과", "함께 살기"] },
-  { theme: "clay", motif: "growth", lines: ["작은 순종을", "실천하다"] },
-] satisfies readonly CoverSpec[];
+const lessonImages = [
+  { src: "/images/study-editorial/loving-confession.webp", position: "center" },
+  { src: "/images/study-editorial/reading-pages.webp", position: "center" },
+  { src: "/images/study-editorial/loving-foundation.webp", position: "center" },
+  { src: "/images/study-editorial/loving-question.webp", position: "center" },
+  { src: "/images/study-editorial/loving-obedience.webp", position: "center" },
+  { src: "/images/study-editorial/loving-record.webp", position: "center" },
+  { src: "/images/study-editorial/loving-abiding.webp", position: "center" },
+  { src: "/images/study-editorial/loving-obedience.webp", position: "center" },
+];
 
 export default async function LovingJesusStudyPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const { page } = await searchParams;
@@ -29,7 +28,7 @@ export default async function LovingJesusStudyPage({ searchParams }: { searchPar
 
   return <Layout polished className={styles.course}>
     <section className="loving-jesus-hero">
-      <Image src="/images/loving-jesus/open-bible.jpg" alt="빛이 비치는 자리 위에 펼쳐진 성경" fill priority sizes="100vw" />
+      <Image src="/images/study-editorial/loving-record.webp" alt="펼친 원고와 깃펜으로 말씀 기록을 표현한 일러스트" fill priority sizes="100vw" />
       <div className="loving-jesus-hero-overlay" />
       <div className="loving-jesus-hero-copy">
         <Link href="/bible-study" className="back-link">성경공부</Link>
@@ -74,7 +73,7 @@ export default async function LovingJesusStudyPage({ searchParams }: { searchPar
       <div className="loving-lesson-grid">
         {lovingJesusLessons.map((lesson) => <Link href={`/bible-study/loving-jesus?page=week-${lesson.number}-read#study-content`} className={`loving-lesson-card ${styles.lessonCard}`} key={lesson.number}>
           <div className={styles.lessonImage}>
-            <StudyCover {...lessonCovers[lesson.number - 1]} />
+            <Image src={lessonImages[lesson.number - 1].src} alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" style={{ objectPosition: lessonImages[lesson.number - 1].position }} />
           </div>
           <div className={styles.lessonCopy}>
             <small><span className={styles.lessonNumber}>{String(lesson.number).padStart(2, "0")}</span>{lesson.kind} · {lesson.duration}</small><h3>{lesson.title}</h3><p>{lesson.keyTruth}</p><strong>{lesson.kind === "강의" ? "말씀 배우기" : "말씀 실습하기"} →</strong>
