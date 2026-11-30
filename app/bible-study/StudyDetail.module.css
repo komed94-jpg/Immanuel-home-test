@@ -129,7 +129,7 @@
 }
 
 .course :global(.study-section-heading) h2[id] {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 128px;
 }
 
 .course :global(.study-section-heading) {

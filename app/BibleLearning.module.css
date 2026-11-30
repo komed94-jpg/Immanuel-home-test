@@ -122,7 +122,7 @@
 }
 
 .learning :global(#study-materials-title) {
-  scroll-margin-top: 92px;
+  scroll-margin-top: 128px;
 }
 
 .learning :is(:global(.study-section-heading), :global(.bible-video-section)) h2 + p {
@@ -144,7 +144,7 @@
   box-shadow: none;
 }
 
-.learning :global(.study-material-card) {
+.learning :global(.study-material-grid) :global(.study-material-card) {
   overflow: visible;
   border: 0;
   border-bottom: 1px solid #d6dbce;
