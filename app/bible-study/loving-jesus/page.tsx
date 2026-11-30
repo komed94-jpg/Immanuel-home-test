@@ -12,14 +12,14 @@ export const metadata: Metadata = {
 };
 
 const lessonImages = [
-  { src: "/images/loving-jesus/open-bible.jpg", position: "center 58%" },
-  { src: "/images/sunday/3.jpg", position: "center 62%" },
-  { src: "/images/sunday/1.jpg", position: "center 48%" },
-  { src: "/images/loving-jesus/study-group.jpg", position: "center 44%" },
-  { src: "/images/sunday/4.jpg", position: "center 44%" },
-  { src: "/images/loving-jesus/manuscript.jpg", position: "center 55%" },
-  { src: "/images/sunday/6.jpg", position: "center 50%" },
-  { src: "/images/sunday/5.jpg", position: "center 50%" },
+  { src: "/images/study-thumbnails/personal-reading.webp", position: "center" },
+  { src: "/images/study-thumbnails/daily-scripture.webp", position: "center" },
+  { src: "/images/study-thumbnails/everyday-growth.webp", position: "center" },
+  { src: "/images/study-thumbnails/quiet-listening.webp", position: "center" },
+  { src: "/images/study-thumbnails/neighbor-care.webp", position: "center" },
+  { src: "/images/study-thumbnails/journal-practice.webp", position: "center" },
+  { src: "/images/study-thumbnails/family-walk.webp", position: "center" },
+  { src: "/images/study-thumbnails/shared-study.webp", position: "center" },
 ];
 
 export default async function LovingJesusStudyPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {

@@ -25,14 +25,14 @@ export default async function ImmanuelBasicStudyPage({ searchParams }: { searchP
         <div className="hero-actions"><Link href="#study-content" className="primary-link">웹 교재 열기</Link></div>
       </div>
       <div className={styles.heroCover}>
-        <Image src="/images/sunday/3.jpg" alt="성경 위에 조용히 놓인 손" fill priority sizes="(max-width: 719px) calc(100vw - 44px), 40vw" />
+        <Image src="/images/study-thumbnails/personal-reading.webp" alt="창가에서 조용히 성경을 읽는 모습" fill priority sizes="(max-width: 719px) calc(100vw - 44px), 40vw" />
       </div>
     </section>
     <StudyWorkbook key={startPageKey ?? "default"} course={immanuelBasicCourse} startPageKey={startPageKey} />
     <section className="study-section" aria-label="다음 성경공부">
       <div className="study-section-heading"><p className="section-kicker">CONTINUE THE JOURNEY</p><h2>2권으로 계속 공부하기</h2><p>행위가 아니라 사랑 위에 서는 법을 배웠다면, 이제 아버지의 시선으로 나와 과거를 다시 보는 여정으로 이어집니다.</p></div>
       <div className="study-material-grid"><article className={`study-material-card ${styles.relatedCard}`}>
-        <div className={styles.relatedImage}><Image src="/images/sunday/5.jpg" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), 280px" /></div>
+        <div className={styles.relatedImage}><Image src="/images/study-thumbnails/family-walk.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), 280px" /></div>
         <div className={styles.lessonCopy}><small>임마누엘의 길 02</small><h3>그럼에도 불구하고, 여전히 하나님은 나를 사랑하신다 Ⅱ</h3><p>부끄러움이 아니라 아버지의 시선으로 나를 보는 법</p><Link href="/bible-study/immanuel-basic-2#study-content" className="text-action">2권 웹 교재 열기</Link></div></article></div>
     </section>
   </Layout>;

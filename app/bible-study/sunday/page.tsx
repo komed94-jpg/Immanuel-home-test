@@ -11,6 +11,14 @@ export const metadata: Metadata = {
   description: "말씀과 교제와 섬김을 배우는 5주 성경공부. 학생용 본문을 읽고 질문, 한 주의 순종과 7일 실천을 기록합니다.",
 };
 
+const lessonImages = [
+  "/images/study-thumbnails/sunday-worship.webp",
+  "/images/study-thumbnails/daily-scripture.webp",
+  "/images/study-thumbnails/sunday-fellowship.webp",
+  "/images/study-thumbnails/neighbor-care.webp",
+  "/images/study-thumbnails/everyday-growth.webp",
+];
+
 export default async function SundayStudyPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const { page } = await searchParams;
   const startPageKey = page && sundayCourse.pages.some((item) => item.key === page) ? page : undefined;
@@ -39,7 +47,7 @@ export default async function SundayStudyPage({ searchParams }: { searchParams: 
       <div className="loving-lesson-grid">
         {sundayLessons.map((lesson) => <Link href={`/bible-study/sunday?page=${lesson.pageKey}#study-content`} className={`loving-lesson-card ${styles.lessonCard}`} key={lesson.number}>
           <div className={styles.lessonImage}>
-            <Image src={`/images/sunday/${lesson.number + 1}.jpg`} alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" />
+            <Image src={lessonImages[lesson.number - 1]} alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" />
           </div>
           <div className={styles.lessonCopy}>
             <small><span className={styles.lessonNumber}>{String(lesson.number).padStart(2, "0")}</span>{lesson.number}과 · 학생용</small><h3>{lesson.title}</h3><p>{lesson.subtitle}</p><strong>이 과 공부하기 →</strong>
