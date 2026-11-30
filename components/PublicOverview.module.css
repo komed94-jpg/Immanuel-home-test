@@ -3,7 +3,6 @@
   --overview-gutter: clamp(22px, 5vw, 72px);
   --overview-frame: 1240px;
   --overview-radius: 12px;
-  --overview-serif: "Noto Serif KR", "Noto Serif CJK KR", AppleMyungjo, Batang, serif;
 }
 
 .overview > :is(:global(.why-hero), :global(.page-hero), :global(.services-editorial)) {
@@ -17,9 +16,9 @@
 }
 
 .overview :is(:global(.why-copy), :global(.page-hero), :global(.services-hero-inner)) h1 {
-  font-family: var(--overview-serif);
+  font-family: var(--site-font-display);
   font-size: clamp(2.4rem, 5.1vw, 4.65rem);
-  font-weight: 600;
+  font-weight: 550;
   letter-spacing: -.045em;
   line-height: 1.24;
   overflow-wrap: anywhere;
@@ -103,10 +102,10 @@
 }
 
 .overview :is(:global(.philosophy-columns), :global(.split-principle)) h2 {
-  font-family: var(--overview-serif);
+  font-family: var(--site-font-display);
   font-size: clamp(1.55rem, 3vw, 2.65rem);
   line-height: 1.33;
-  font-weight: 600;
+  font-weight: 550;
   letter-spacing: -.035em;
 }
 

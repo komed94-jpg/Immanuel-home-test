@@ -1,4 +1,10 @@
 :root {
+  --system-font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --system-font-display: Georgia, "Times New Roman", serif;
+  --site-font-body: "Noto Sans KR Variable", var(--system-font-body);
+  --site-font-display: "Noto Serif KR Variable", "Noto Serif CJK KR", AppleMyungjo,
+    Batang, var(--system-font-display);
   --navy: #071426;
   --navy-deep: #030b16;
   --navy-soft: #122033;
@@ -16,7 +22,7 @@
 .reading-page { min-height: 100svh; background: linear-gradient(165deg, #071426 0, #12243c 390px, #f7f1e6 391px); padding: 124px 24px 96px; }
 .reading-shell { width: min(1100px, 100%); margin: 0 auto; }
 .reading-heading { color: #fff; background: #10233b; border-radius: 18px; padding: 24px clamp(20px, 4vw, 42px) 28px; margin-bottom: 22px; }
-.reading-heading h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(2.8rem, 6vw, 4.4rem); line-height: 1.15; margin: 10px 0 12px; }
+.reading-heading h1 { font-family: var(--site-font-display); font-weight: 500; font-size: clamp(2.8rem, 6vw, 4.4rem); line-height: 1.15; margin: 10px 0 12px; }
 .reading-heading > p:last-child { margin: 0; color: #f7f1e6; font-size: 1.08rem; font-weight: 500; line-height: 1.75; }
 .reading-layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; align-items: start; gap: 22px; }
 .reading-card, .reading-progress { background: #fff; border: 1px solid #dfe3e8; border-radius: 22px; box-shadow: 0 20px 60px rgba(7, 20, 38, .12); }
@@ -25,7 +31,7 @@
 .reading-topline { color: #6b5a32; font-weight: 750; font-size: .9rem; border-bottom: 1px solid #e6e8ec; padding-bottom: 16px; }
 .reading-day-heading { align-items: flex-start; padding-top: 28px; }
 .reading-eyebrow { margin: 0 0 4px; color: #52627a; font-size: .9rem; }
-.reading-day-heading h2 { margin: 0; color: #071426; font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: 2.6rem; }
+.reading-day-heading h2 { margin: 0; color: #071426; font-family: var(--site-font-display); font-weight: 500; font-size: 2.6rem; }
 .reading-passage { margin: 8px 0 0; color: #213750; font-weight: 750; line-height: 1.6; }
 .reading-check { white-space: nowrap; border: 1px solid #c8d4df; border-radius: 99px; padding: 8px 12px; color: #27445e; font-size: .85rem; }
 .reading-instruction { color: #52627a; line-height: 1.75; margin: 24px 0 18px; }
@@ -67,8 +73,7 @@ body {
   min-width: 320px;
   background: var(--ivory);
   color: var(--ink);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-family: var(--site-font-body);
 }
 
 a {
@@ -78,6 +83,25 @@ a {
 
 main {
   overflow: hidden;
+}
+
+:where(main:not(.way-layout) h1, main:not(.way-layout) h2) {
+  font-family: var(--site-font-display);
+  font-weight: 550;
+  line-height: 1.28;
+  letter-spacing: -.035em;
+}
+
+:where(main:not(.way-layout) button, main:not(.way-layout) input,
+  main:not(.way-layout) select, main:not(.way-layout) textarea) {
+  font-family: inherit;
+}
+
+/* Preserve the established reading layouts and type on Immanuel Way. */
+.way-layout {
+  --site-font-body: var(--system-font-body);
+  --site-font-display: var(--system-font-display);
+  font-family: var(--site-font-body);
 }
 
 h1,
@@ -113,7 +137,7 @@ p {
 }
 
 .brand-mark {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--system-font-display);
   font-size: clamp(2.3rem, 3vw, 2.8rem);
   font-weight: 900;
   letter-spacing: -0.08em;
@@ -285,8 +309,7 @@ p {
 
 .home-hero h1 {
   margin: 0 0 24px;
-  font-family: "Immanuel Hero", "Noto Serif KR", "Noto Serif CJK KR",
-    "AppleMyungjo", Batang, serif;
+  font-family: "Immanuel Hero", var(--site-font-display);
   font-size: clamp(3.4rem, 4.45vw, 4.3rem);
   font-weight: 500;
   letter-spacing: -.045em;
@@ -617,7 +640,7 @@ p {
 .home-disc-copy h2 {
   margin: 0;
   color: #fffaf1;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--site-font-display);
   font-size: clamp(2.35rem, 4vw, 4rem);
   font-weight: 500;
   line-height: 1.08;
@@ -705,7 +728,7 @@ p {
 .why-copy h1,
 .services-hero-inner h1 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--site-font-display);
   font-size: clamp(3.3rem, 8vw, 6rem);
   font-weight: 500;
   letter-spacing: 0;
@@ -858,12 +881,12 @@ p {
 /* Bible study hub and embedded study apps */
 .study-hero, .bible-app-hero { min-height: 500px; display: flex; align-items: end; padding: 132px max(48px, calc((100vw - 1120px) / 2)) 80px; color: #fff; background: linear-gradient(115deg, rgba(3, 11, 22, .98), rgba(8, 26, 45, .72)), url("/images/growth.jpg") center / cover; }
 .study-hero > div, .bible-app-hero > div { width: min(720px, 100%); }
-.study-hero h1, .bible-app-hero h1 { margin: 0 0 22px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3rem, 5.8vw, 5.2rem); font-weight: 500; line-height: 1.04; }
+.study-hero h1, .bible-app-hero h1 { margin: 0 0 22px; font-family: var(--site-font-display); font-size: clamp(3rem, 5.8vw, 5.2rem); font-weight: 500; line-height: 1.04; }
 .study-hero > div > p:last-child, .bible-app-hero > div > p:last-child { margin: 0; color: rgba(255, 255, 255, .82); font-size: 1.12rem; line-height: 1.85; }
 .shepherd-app-hero { background-image: linear-gradient(115deg, rgba(3, 11, 22, .98), rgba(8, 26, 45, .72)), url("/images/community.jpg"); }
 .study-section, .study-tools, .bible-app-note { width: min(1120px, calc(100% - 96px)); margin: 0 auto; padding: 104px 0; }
 .study-section-heading { max-width: 690px; margin-bottom: 38px; }
-.study-section-heading h2, .bible-app-note h2 { margin: 0 0 14px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.2rem, 4vw, 3.65rem); font-weight: 500; line-height: 1.12; }
+.study-section-heading h2, .bible-app-note h2 { margin: 0 0 14px; font-family: var(--site-font-display); font-size: clamp(2.2rem, 4vw, 3.65rem); font-weight: 500; line-height: 1.12; }
 .study-section-heading > p:last-child { margin: 0; color: var(--muted); line-height: 1.8; }
 .study-material-grid, .study-tool-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .study-material-card { display: flex; min-height: 285px; flex-direction: column; align-items: flex-start; border: 1px solid var(--line); border-radius: 24px; background: #fff; padding: 28px; box-shadow: 0 18px 52px rgba(7, 20, 38, .07); }
@@ -877,33 +900,33 @@ p {
 .study-tool-grid { width: min(1120px, 100%); margin: 0 auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .study-tool-grid article { border: 1px solid rgba(248, 243, 232, .16); border-radius: 26px; background: rgba(255, 255, 255, .06); padding: 34px; }
 .study-tool-grid span { color: var(--gold-soft); }
-.study-tool-grid h3 { font-family: Georgia, "Times New Roman", serif; font-size: 2rem; font-weight: 500; }
+.study-tool-grid h3 { font-family: var(--site-font-display); font-size: 2rem; font-weight: 500; }
 .study-tool-grid p { min-height: 58px; margin: 0 0 var(--action-block-space); color: rgba(248, 243, 232, .72); line-height: 1.8; }
 .discipleship-study-bridge { display: flex; width: min(1120px, calc(100% - 96px)); align-items: end; justify-content: space-between; gap: 36px; margin: 0 auto; padding: 82px 0; }
 .discipleship-study-bridge > div:first-child { max-width: 660px; }
-.discipleship-study-bridge h2 { margin: 0 0 14px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 500; }
+.discipleship-study-bridge h2 { margin: 0 0 14px; font-family: var(--site-font-display); font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 500; }
 .discipleship-study-bridge p:last-child { margin: 0; color: var(--muted); line-height: 1.75; }
 .discipleship-study-actions { display: flex; flex-wrap: wrap; gap: var(--action-row-gap) 12px; align-items: center; justify-content: end; }
 .growth-study-bridge { width: min(760px, calc(100% - 96px)); margin: -46px auto 96px; border-top: 1px solid rgba(216, 170, 69, .38); padding-top: 46px; text-align: center; }
-.growth-study-bridge h2 { margin: 0 0 14px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 3.4vw, 3.1rem); font-weight: 500; }
+.growth-study-bridge h2 { margin: 0 0 14px; font-family: var(--site-font-display); font-size: clamp(2rem, 3.4vw, 3.1rem); font-weight: 500; }
 .growth-study-bridge p:not(.section-kicker) { margin: 0 auto 28px; color: var(--muted); line-height: 1.75; }
 .way-lesson-bridge { display: flex; width: min(880px, calc(100% - 96px)); align-items: center; justify-content: space-between; gap: 36px; margin: 0 auto 88px; border-top: 1px solid rgba(229, 190, 95, .48); padding-top: 32px; }
 .way-lesson-bridge > div { max-width: 610px; }
 .way-lesson-bridge .section-kicker { margin-bottom: 10px; color: var(--gold-soft); }
-.way-lesson-bridge h2 { margin: 0 0 10px; color: var(--ivory); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 500; }
+.way-lesson-bridge h2 { margin: 0 0 10px; color: var(--ivory); font-family: var(--site-font-display); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 500; }
 .way-lesson-bridge p:not(.section-kicker) { margin: 0; color: rgba(248, 243, 232, .72); line-height: 1.75; }
 .way-lesson-bridge .primary-link { flex: 0 0 auto; white-space: nowrap; box-shadow: 0 12px 30px rgba(0, 0, 0, .22); }
 .bible-app-frame-wrap, .bible-app-pending { width: min(1320px, calc(100% - 64px)); min-height: 650px; margin: -36px auto 0; position: relative; z-index: 2; overflow: hidden; border: 1px solid rgba(248, 243, 232, .28); border-radius: 26px; background: #fff; box-shadow: 0 24px 70px rgba(3, 11, 22, .24); }
 .bible-app-frame { display: block; width: 100%; min-height: 650px; border: 0; background: #fff; }
 .bible-app-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-weight: 800; }
 .bible-app-pending { display: grid; min-height: 330px; place-content: center; padding: 44px; text-align: center; }
-.bible-app-pending h2 { margin: 0 0 14px; font-family: Georgia, "Times New Roman", serif; font-size: 2.2rem; font-weight: 500; }
+.bible-app-pending h2 { margin: 0 0 14px; font-family: var(--site-font-display); font-size: 2.2rem; font-weight: 500; }
 .bible-app-pending p:last-child { max-width: 480px; margin: 0; color: var(--muted); line-height: 1.75; }
 .bible-app-note { max-width: 760px; padding-top: 76px; }
 .bible-app-note ol { display: grid; gap: 14px; margin: 26px 0 0; padding-left: 22px; color: var(--muted); line-height: 1.75; }
 .bible-app-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr); width: min(1120px, calc(100% - 96px)); column-gap: 72px; row-gap: 34px; margin: 0 auto; padding: 72px 0 42px; }
 .bible-app-intro-copy { max-width: 620px; }
-.bible-app-intro-copy h2 { margin: 0 0 20px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.25rem, 4vw, 3.65rem); font-weight: 500; line-height: 1.13; }
+.bible-app-intro-copy h2 { margin: 0 0 20px; font-family: var(--site-font-display); font-size: clamp(2.25rem, 4vw, 3.65rem); font-weight: 500; line-height: 1.13; }
 .bible-app-intro-copy > p:not(.section-kicker) { margin: 0 0 30px; color: var(--muted); font-size: 1.03rem; line-height: 1.85; }
 .bible-app-steps { display: grid; grid-template-columns: 44px 1fr; column-gap: 18px; row-gap: 3px; align-content: start; border-top: 1px solid var(--line); padding-top: 4px; }
 .bible-app-steps span { grid-row: span 2; padding-top: 22px; color: var(--gold-deep); font-size: .78rem; font-weight: 950; letter-spacing: .1em; }
@@ -914,7 +937,7 @@ p {
 @keyframes bible-scroll-cue { 0%, 100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(6px); opacity: 1; } }
 .shepherd-features { background: #f5f1e8; padding: 64px max(48px, calc((100vw - 1200px) / 2)) 120px; scroll-margin-top: 80px; }
 .shepherd-features-heading { max-width: 700px; margin: 0 auto 68px; text-align: center; }
-.shepherd-features-heading h2 { margin: 0 0 18px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.5rem, 4.5vw, 4rem); font-weight: 500; line-height: 1.1; }
+.shepherd-features-heading h2 { margin: 0 0 18px; font-family: var(--site-font-display); font-size: clamp(2.5rem, 4.5vw, 4rem); font-weight: 500; line-height: 1.1; }
 .shepherd-features-heading > p:last-child { margin: 0; color: var(--muted); font-size: 1.03rem; line-height: 1.8; }
 .shepherd-feature-list { display: grid; gap: 30px; }
 .shepherd-feature { display: grid; grid-template-columns: minmax(250px, .72fr) minmax(0, 1.55fr); align-items: center; gap: 52px; overflow: hidden; border: 1px solid rgba(175, 143, 87, .22); border-radius: 32px; background: rgba(255, 255, 255, .84); padding: 44px; box-shadow: 0 22px 64px rgba(18, 27, 39, .07); }
@@ -922,8 +945,8 @@ p {
 .shepherd-feature:nth-child(even) .shepherd-feature-copy { grid-column: 2; grid-row: 1; }
 .shepherd-feature:nth-child(even) .shepherd-feature-images { grid-column: 1; grid-row: 1; }
 .shepherd-feature-copy { position: relative; padding: 14px 4px; }
-.shepherd-feature-number { display: block; margin-bottom: 38px; color: rgba(164, 123, 48, .4); font-family: Georgia, "Times New Roman", serif; font-size: 2.8rem; line-height: 1; }
-.shepherd-feature-copy h3 { margin: 8px 0 16px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.85rem, 3vw, 2.75rem); font-weight: 500; line-height: 1.2; word-break: keep-all; }
+.shepherd-feature-number { display: block; margin-bottom: 38px; color: rgba(164, 123, 48, .4); font-family: var(--site-font-display); font-size: 2.8rem; line-height: 1; }
+.shepherd-feature-copy h3 { margin: 8px 0 16px; font-family: var(--site-font-display); font-size: clamp(1.85rem, 3vw, 2.75rem); font-weight: 500; line-height: 1.2; word-break: keep-all; }
 .shepherd-feature-copy > p:last-child { margin: 0; color: var(--muted); font-size: .99rem; line-height: 1.82; word-break: keep-all; }
 .shepherd-feature-images { display: grid; align-items: start; overflow: hidden; border: 1px solid rgba(18, 27, 39, .08); border-radius: 22px; background: #fff; box-shadow: 0 14px 42px rgba(18, 27, 39, .1); }
 .shepherd-feature-images.is-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; border: 0; background: transparent; box-shadow: none; }
@@ -932,7 +955,7 @@ p {
 .shepherd-feature-images img { display: block; width: 100%; height: auto; transition: transform .35s ease; }
 .shepherd-feature-images a:hover img { transform: scale(1.012); }
 .shepherd-feature-cta { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin-top: 54px; border-top: 1px solid rgba(175, 143, 87, .28); padding-top: 46px; }
-.shepherd-feature-cta p { margin: 0; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.35rem, 2.3vw, 2rem); }
+.shepherd-feature-cta p { margin: 0; color: var(--navy); font-family: var(--site-font-display); font-size: clamp(1.35rem, 2.3vw, 2rem); }
 .empathy-features { background: #e6f3e9; padding: 64px max(48px, calc((100vw - 1120px) / 2)) 120px; scroll-margin-top: 80px; }
 .empathy-feature-list { display: grid; gap: 30px; }
 .empathy-feature { display: grid; grid-template-columns: minmax(260px, .78fr) minmax(320px, 1.22fr); align-items: center; gap: 64px; overflow: hidden; border: 1px solid rgba(36, 139, 112, .16); border-radius: 32px; background: rgba(255, 255, 255, .86); padding: 48px; box-shadow: 0 22px 64px rgba(24, 82, 65, .08); }
@@ -950,12 +973,12 @@ p {
 
 .web-study-hero { min-height: 420px; display: flex; align-items: end; padding: 124px max(48px, calc((100vw - 1120px) / 2)) 72px; color: #fff; background: linear-gradient(115deg, rgba(3, 11, 22, .96), rgba(28, 54, 74, .72)); }
 .web-study-hero > div { width: min(760px, 100%); }
-.web-study-hero h1 { margin: 12px 0 18px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3rem, 5.5vw, 5rem); font-weight: 500; line-height: 1.05; }
+.web-study-hero h1 { margin: 12px 0 18px; font-family: var(--site-font-display); font-size: clamp(3rem, 5.5vw, 5rem); font-weight: 500; line-height: 1.05; }
 .web-study-hero p:last-child { margin: 0; color: rgba(255, 255, 255, .78); font-size: 1.08rem; line-height: 1.8; }
 .web-study-shell { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 28px; width: min(1160px, calc(100% - 96px)); margin: 0 auto; padding: 72px 0 120px; align-items: start; }
 .web-study-sidebar, .web-study-page, .study-admin-card { border: 1px solid var(--line); border-radius: 24px; background: rgba(255, 255, 255, .88); box-shadow: 0 18px 54px rgba(7, 20, 38, .07); }
 .web-study-sidebar { position: sticky; top: 94px; max-height: calc(100vh - 118px); overflow-y: auto; padding: 24px; }
-.web-study-sidebar h2 { margin: 8px 0 18px; font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; font-weight: 500; line-height: 1.25; }
+.web-study-sidebar h2 { margin: 8px 0 18px; font-family: var(--site-font-display); font-size: 1.45rem; font-weight: 500; line-height: 1.25; }
 .web-study-progress { height: 8px; overflow: hidden; border-radius: 999px; background: rgba(7, 20, 38, .08); }
 .web-study-progress span, .training-progress span { display: block; height: 100%; border-radius: inherit; background: var(--gold); }
 .web-study-sidebar > strong { display: block; margin: 10px 0 18px; color: var(--gold-deep); font-size: .86rem; }
@@ -969,14 +992,14 @@ p {
 .web-study-page:focus { outline: none; }
 #study-content { scroll-margin-top: 92px; }
 .web-study-page-heading { display: flex; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--line); padding-bottom: 28px; }
-.web-study-page-heading h2 { margin: 10px 0 12px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.1rem, 4vw, 3.4rem); font-weight: 500; line-height: 1.15; }
+.web-study-page-heading h2 { margin: 10px 0 12px; font-family: var(--site-font-display); font-size: clamp(2.1rem, 4vw, 3.4rem); font-weight: 500; line-height: 1.15; }
 .web-study-page-heading span, .web-study-page-heading b { color: var(--gold-deep); font-weight: 900; }
 .web-study-body { display: grid; gap: 16px; margin: 34px 0; color: var(--ink); font-size: 1.05rem; line-height: 1.9; }
 .web-study-body p { margin: 0; }
 .web-study-sections { display: grid; gap: 18px; margin: 34px 0; }
 .web-study-section { border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 16px; background: #fff; padding: 24px; }
 .web-study-section-label { margin: 0 0 8px; color: var(--gold-deep); font-size: .76rem; font-weight: 950; letter-spacing: .1em; }
-.web-study-section h3 { margin: 0 0 13px; font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; font-weight: 500; }
+.web-study-section h3 { margin: 0 0 13px; font-family: var(--site-font-display); font-size: 1.45rem; font-weight: 500; }
 .web-study-section p:not(.web-study-section-label) { margin: 0 0 11px; line-height: 1.85; }
 .web-study-section p:last-child { margin-bottom: 0; }
 .web-study-login-callout { margin: 26px 0; border-radius: 18px; background: rgba(216, 170, 69, .12); padding: 22px; }
@@ -1008,12 +1031,12 @@ p {
 .loving-jesus-hero > img { object-fit: cover; object-position: center; z-index: -2; }
 .loving-jesus-hero-overlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(3, 13, 26, .92) 0%, rgba(3, 13, 26, .64) 49%, rgba(3, 13, 26, .22) 100%); }
 .loving-jesus-hero-copy { width: min(810px, 100%); }
-.loving-jesus-hero h1 { max-width: 760px; margin: 16px 0 20px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.5rem, 7vw, 6.7rem); font-weight: 500; letter-spacing: -.055em; line-height: .98; }
+.loving-jesus-hero h1 { max-width: 760px; margin: 16px 0 20px; font-family: var(--site-font-display); font-size: clamp(3.5rem, 7vw, 6.7rem); font-weight: 500; letter-spacing: -.055em; line-height: .98; }
 .loving-jesus-hero-copy > p:not(.section-kicker) { max-width: 680px; margin: 0; color: rgba(255, 250, 240, .87); font-size: 1.13rem; line-height: 1.85; }
 .loving-jesus-loop { display: flex; flex-wrap: wrap; gap: var(--action-row-gap) 8px; margin-top: 28px; }
 .loving-jesus-loop span { border: 1px solid rgba(255, 250, 240, .35); border-radius: 999px; padding: 9px 14px; background: rgba(255,255,255,.1); color: #fffaf0; font-size: .88rem; font-weight: 900; }
 .loving-jesus-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr); gap: 78px; width: min(1120px, calc(100% - 96px)); margin: 0 auto; padding: 104px 0 78px; }
-.loving-jesus-intro h2, .loving-history h2 { margin: 12px 0 0; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.25rem, 4.6vw, 4.7rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.08; }
+.loving-jesus-intro h2, .loving-history h2 { margin: 12px 0 0; color: var(--navy); font-family: var(--site-font-display); font-size: clamp(2.25rem, 4.6vw, 4.7rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.08; }
 .loving-jesus-intro > p { align-self: end; margin: 0 0 5px; color: var(--muted); font-size: 1.14rem; line-height: 1.9; }
 .loving-history { width: min(1120px, calc(100% - 96px)); margin: 0 auto; padding: 56px 0 104px; }
 .loving-history-heading { display: grid; grid-template-columns: minmax(0, .92fr) minmax(270px, .8fr); gap: 54px; align-items: end; }
@@ -1024,17 +1047,17 @@ p {
 .loving-history-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .loving-history-card.feature > div { display: grid; align-content: center; padding: 25px; }
 .loving-history-card small { color: var(--gold-deep); font-size: .74rem; font-weight: 900; letter-spacing: .08em; }
-.loving-history-card h3 { margin: 12px 0 10px; font-family: Georgia, "Times New Roman", serif; font-size: 1.65rem; font-weight: 500; }
+.loving-history-card h3 { margin: 12px 0 10px; font-family: var(--site-font-display); font-size: 1.65rem; font-weight: 500; }
 .loving-history-card p { margin: 0; color: var(--muted); line-height: 1.75; }
 .loving-history-card.compact { position: relative; min-height: 210px; color: #fff; }
 .loving-history-card.compact img { position: absolute; inset: 0; }
 .loving-history-card.compact::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(3, 13, 26, .76), transparent 65%); }
-.loving-history-card.compact p { position: absolute; z-index: 1; right: 24px; bottom: 22px; left: 24px; color: #fff; font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; line-height: 1.35; }
+.loving-history-card.compact p { position: absolute; z-index: 1; right: 24px; bottom: 22px; left: 24px; color: #fff; font-family: var(--site-font-display); font-size: 1.35rem; line-height: 1.35; }
 .loving-course-lessons { padding-top: 30px; }
 .loving-lesson-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .loving-lesson-card { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; border: 1px solid var(--line); border-radius: 22px; background: #fff; padding: 24px; box-shadow: 0 14px 42px rgba(7,20,38,.06); color: inherit; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
 .loving-lesson-card:hover { transform: translateY(-3px); box-shadow: 0 20px 48px rgba(7,20,38,.12); }
-.loving-lesson-card > span { grid-row: span 3; color: var(--gold); font-family: Georgia, "Times New Roman", serif; font-size: 2.5rem; line-height: .9; }
+.loving-lesson-card > span { grid-row: span 3; color: var(--gold); font-family: var(--site-font-display); font-size: 2.5rem; line-height: .9; }
 .loving-lesson-card small { color: var(--gold-deep); font-size: .76rem; font-weight: 900; letter-spacing: .08em; }
 .loving-lesson-card h3 { margin: 8px 0; font-size: 1.32rem; }
 .loving-lesson-card p { grid-column: 1 / -1; margin: 18px 0; color: var(--muted); line-height: 1.7; }
@@ -1058,7 +1081,7 @@ p {
 
 .article-hero h1 {
   margin: 18px 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--site-font-display);
   font-size: clamp(3.2rem, 8vw, 6.25rem);
   font-weight: 500;
   line-height: 1.02;
@@ -1138,7 +1161,7 @@ p {
 .daily-word-card.is-latest { border-color: rgba(214, 180, 107, 0.44); background: rgba(255, 255, 255, 0.09); padding: clamp(28px, 5vw, 52px); }
 .daily-word-card time { display: block; }
 .daily-word-card > small { display: inline-block; margin-top: 12px; }
-.daily-word-card h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 500; }
+.daily-word-card h2 { font-family: var(--site-font-display); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 500; }
 .daily-word-scripture { color: var(--gold-soft) !important; font-weight: 850; }
 .daily-word-message, .daily-word-prayer p { white-space: pre-line; }
 .daily-word-translations { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 26px 0 30px; }
@@ -1163,7 +1186,7 @@ p {
 .event-calendar-wrap { width: min(1160px, calc(100% - 44px)); margin: 0 auto; padding: 52px 0 128px; }
 .event-calendar-toolbar { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 24px; }
 .event-calendar-toolbar .section-kicker { margin-bottom: 8px; }
-.event-calendar-toolbar h2 { margin: 0; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 500; }
+.event-calendar-toolbar h2 { margin: 0; color: var(--navy); font-family: var(--site-font-display); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 500; }
 .calendar-actions { display: flex; align-items: center; gap: 8px; }
 .calendar-actions button { min-width: 42px; height: 42px; border: 1px solid rgba(7, 20, 38, .16); border-radius: 12px; background: #fffdf8; color: var(--ink); font: inherit; font-size: 1.5rem; cursor: pointer; }
 .calendar-actions .calendar-today { min-width: auto; padding: 0 16px; color: var(--gold-deep); font-size: .84rem; font-weight: 900; }
@@ -1181,20 +1204,20 @@ p {
 .calendar-more { background: transparent; padding: 0 4px; color: var(--muted); }
 .calendar-detail { position: sticky; top: 96px; min-height: 320px; border: 1px solid rgba(7, 20, 38, .13); border-radius: 20px; background: #fffdf8; padding: 24px; box-shadow: 0 18px 54px rgba(7, 20, 38, .07); }
 .calendar-detail .section-kicker { margin-bottom: 9px; font-size: .68rem; }
-.calendar-detail h3 { margin: 0; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: 1.55rem; font-weight: 500; }
+.calendar-detail h3 { margin: 0; color: var(--navy); font-family: var(--site-font-display); font-size: 1.55rem; font-weight: 500; }
 .calendar-empty { margin: 36px 0; color: var(--muted); font-size: .9rem; font-weight: 700; }
 .calendar-detail-list { display: grid; gap: 16px; margin-top: 22px; }
 .calendar-detail-list article { border-top: 1px solid rgba(7, 20, 38, .1); padding-top: 16px; }
 .calendar-detail-list time, .calendar-detail-list small { display: block; color: var(--gold-deep); font-size: .75rem; font-weight: 900; }
 .calendar-detail-list small { margin-top: 5px; color: var(--muted); }
-.calendar-detail-list h4 { margin: 7px 0; color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; font-weight: 500; }
+.calendar-detail-list h4 { margin: 7px 0; color: var(--ink); font-family: var(--site-font-display); font-size: 1.25rem; font-weight: 500; }
 .calendar-detail-list p { margin: 8px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.65; }
 .calendar-detail-list .calendar-location { color: var(--ink); font-weight: 800; }
 .calendar-registration { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 14px; }
 
 .content-manager { width: min(1240px, calc(100% - 44px)); margin: 0 auto; padding: 64px 0 120px; }
 .content-manager-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; align-items: start; }
-.content-manager h2 { margin: 0 0 22px; font-family: Georgia, "Times New Roman", serif; font-size: 2rem; font-weight: 500; }
+.content-manager h2 { margin: 0 0 22px; font-family: var(--site-font-display); font-size: 2rem; font-weight: 500; }
 .content-manager-notice { border-left: 3px solid var(--gold); padding-left: 14px; margin: 0 0 28px; color: var(--muted); }
 .daily-word-manager { max-width: 860px; margin-bottom: 64px; }
 .daily-word-automation-note { margin: -10px 0 22px; color: var(--muted); }
@@ -1212,7 +1235,7 @@ p {
 .admin-content-list button { border: 0; background: transparent; color: #a13f36; font: inherit; font-weight: 850; cursor: pointer; }
 .giving-manager { max-width: 720px; margin-top: 64px; }
 .giving-account { width: min(840px, calc(100% - 44px)); margin: 0 auto; border-top: 1px solid rgba(248, 243, 232, 0.14); padding: 48px 0 128px; color: #f8f3e8; }
-.giving-account h2 { margin: 10px 0 30px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.3rem, 5vw, 4rem); font-weight: 500; }
+.giving-account h2 { margin: 10px 0 30px; font-family: var(--site-font-display); font-size: clamp(2.3rem, 5vw, 4rem); font-weight: 500; }
 .giving-account dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .giving-account dl div { border: 1px solid rgba(248, 243, 232, 0.14); border-radius: 20px; background: rgba(255, 255, 255, 0.06); padding: 20px; }
 .giving-account dt { color: var(--gold-soft); font-size: 0.78rem; font-weight: 850; }
@@ -1339,7 +1362,7 @@ p {
 
 .request-intro h2 {
   margin: 0 0 24px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--site-font-display);
   font-size: clamp(2.4rem, 5vw, 4.5rem);
   font-weight: 500;
   line-height: 1.02;
@@ -1365,7 +1388,7 @@ p {
 
 .way-study-callout > div { max-width: 720px; }
 .way-study-callout .section-kicker { margin-bottom: 12px; color: var(--gold-deep); }
-.way-study-callout h2 { margin: 0 0 12px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.8rem, 3vw, 2.65rem); font-weight: 500; line-height: 1.18; }
+.way-study-callout h2 { margin: 0 0 12px; font-family: var(--site-font-display); font-size: clamp(1.8rem, 3vw, 2.65rem); font-weight: 500; line-height: 1.18; }
 .way-study-callout p:last-child { margin: 0; color: var(--muted); line-height: 1.8; }
 
 .new-family-study-link { margin-top: 34px; border-left: 3px solid var(--gold); padding: 0 0 0 18px; }
@@ -1585,7 +1608,7 @@ p {
 .member-auth-page .request-intro h1,
 .member-dashboard-heading h1 {
   margin: 12px 0 18px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--site-font-display);
   font-size: clamp(3.1rem, 7vw, 6.2rem);
   font-weight: 500;
   line-height: 0.98;
@@ -1647,13 +1670,13 @@ p {
 .member-approval-note { margin-bottom: 34px; border-left: 4px solid var(--gold); }
 .member-approval-note h2,
 .member-dashboard-section > h2,
-.attendance-manager h2 { margin: 0 0 16px; font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+.attendance-manager h2 { margin: 0 0 16px; font-family: var(--site-font-display); font-weight: 500; }
 .member-approval-note p { max-width: 760px; color: var(--muted); line-height: 1.8; }
 .member-dashboard-section { margin-top: 24px; }
 .member-profile-form { box-shadow: none; }
 .member-registry-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .member-registry-summary > div { border-top: 1px solid var(--line); padding-top: 18px; }
-.member-registry-summary h3 { margin: 0 0 12px; font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; font-weight: 500; }
+.member-registry-summary h3 { margin: 0 0 12px; font-family: var(--site-font-display); font-size: 1.25rem; font-weight: 500; }
 .member-registry-summary p { color: var(--muted); line-height: 1.7; }
 .member-registry-summary ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
 .member-registry-summary li { display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px solid var(--line); padding: 10px 0; }
@@ -1679,7 +1702,7 @@ p {
 .member-admin-list { display: grid; gap: 18px; margin-top: 24px; }
 .member-admin-heading { display: flex; justify-content: space-between; gap: 20px; align-items: start; }
 .member-admin-heading small { color: var(--gold-deep); font-weight: 900; }
-.member-admin-heading h2 { margin: 6px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 2rem; font-weight: 500; }
+.member-admin-heading h2 { margin: 6px 0 0; font-family: var(--site-font-display); font-size: 2rem; font-weight: 500; }
 .member-admin-heading strong { color: var(--navy); }
 .member-admin-card dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 22px 0; }
 .member-admin-card dt { color: var(--muted); font-size: 0.76rem; font-weight: 900; }
@@ -1690,7 +1713,7 @@ p {
 .registration-link-state.is-missing { background: rgba(161, 63, 54, 0.09); color: #873a32; }
 .registration-link-state select, .unlinked-registration-panel select, .member-family-panel select, .attendance-bulk-bar select { border: 1px solid rgba(7, 20, 38, 0.18); border-radius: 12px; background: #fff; padding: 9px 12px; color: var(--ink); font: inherit; }
 .unlinked-registration-panel { margin-bottom: 28px; border: 1px solid rgba(161, 63, 54, 0.18); border-radius: 24px; background: rgba(255, 255, 255, 0.8); padding: 24px; }
-.unlinked-registration-panel h2 { margin: 0 0 8px; font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+.unlinked-registration-panel h2 { margin: 0 0 8px; font-family: var(--site-font-display); font-weight: 500; }
 .unlinked-registration-panel > p { color: var(--muted); }
 .unlinked-registration-panel form { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(250px, 1fr) auto; gap: 12px; align-items: center; border-top: 1px solid var(--line); padding: 14px 0; }
 .unlinked-registration-panel form div { display: grid; gap: 4px; }
@@ -1699,7 +1722,7 @@ p {
 .member-admin-details { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; }
 .member-admin-details summary { color: var(--gold-deep); font-weight: 900; cursor: pointer; }
 .member-admin-detail-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr); gap: 24px; margin-top: 20px; }
-.member-admin-detail-grid h3 { margin: 0 0 16px; font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; font-weight: 500; }
+.member-admin-detail-grid h3 { margin: 0 0 16px; font-family: var(--site-font-display); font-size: 1.35rem; font-weight: 500; }
 .member-registry-form { display: grid; gap: 14px; }
 .member-registry-form label { display: grid; gap: 6px; }
 .member-registry-form label span { font-size: 0.76rem; font-weight: 900; }
@@ -1747,7 +1770,7 @@ p {
 .attendance-stat-heading small { color: var(--muted); font-weight: 800; }
 .attendance-stat-heading strong { color: var(--gold-deep); font-size: 1.2rem; }
 .attendance-stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding-top: 22px; }
-.attendance-stat-grid h3 { margin: 0 0 14px; font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+.attendance-stat-grid h3 { margin: 0 0 14px; font-family: var(--site-font-display); font-weight: 500; }
 .attendance-monthly-list { display: grid; gap: 8px; }
 .attendance-monthly-list article { display: grid; grid-template-columns: 90px 1fr auto; gap: 12px; border-bottom: 1px solid var(--line); padding: 9px 0; }
 .attendance-monthly-list span { color: var(--muted); }
@@ -1770,7 +1793,7 @@ p {
 .member-event-history { display: grid; gap: 10px; }
 .member-event-history article { display: grid; grid-template-columns: 180px 1fr; gap: 20px; border-top: 1px solid var(--line); padding: 16px 0; }
 .member-event-history time, .member-event-history p { color: var(--muted); font-size: 0.86rem; }
-.member-event-history h3 { margin: 4px 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.15rem; font-weight: 500; }
+.member-event-history h3 { margin: 4px 0; font-family: var(--site-font-display); font-size: 1.15rem; font-weight: 500; }
 .member-event-history small { color: var(--gold-deep); font-weight: 900; }
 .member-nav-mobile { display: none; }
 .member-nav-mobile a { color: #f8f3e8; font-size: 0.88rem; font-weight: 850; }
@@ -1789,7 +1812,7 @@ p {
 
 .admin-hero h1 {
   margin: 14px 0 16px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--site-font-display);
   font-size: clamp(3rem, 7vw, 6rem);
   font-weight: 500;
   line-height: 1;
@@ -2003,7 +2026,7 @@ p {
   color: #f8f3e8;
 }
 
-.discipleship-programs > h2 { margin: 12px 0 38px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.3rem, 4.5vw, 4rem); font-weight: 500; }
+.discipleship-programs > h2 { margin: 12px 0 38px; font-family: var(--site-font-display); font-size: clamp(2.3rem, 4.5vw, 4rem); font-weight: 500; }
 .discipleship-programs .resource-card { background: rgba(255, 255, 255, 0.07); border-color: rgba(248, 243, 232, 0.14); color: #f8f3e8; }
 .discipleship-programs .resource-card h3 { margin: 10px 0; font-size: 1.6rem; }
 .discipleship-programs .resource-card p { color: rgba(248, 243, 232, 0.74); line-height: 1.75; }
@@ -2029,7 +2052,7 @@ p {
 .member-training-card:first-of-type { border-top: 0; padding-top: 0; }
 .member-training-heading, .applicant-heading { display: flex; justify-content: space-between; gap: 22px; align-items: flex-start; }
 .member-training-heading small, .applicant-heading small { color: var(--gold-deep); font-weight: 900; }
-.member-training-heading h3, .applicant-heading h3 { margin: 7px 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; font-weight: 500; }
+.member-training-heading h3, .applicant-heading h3 { margin: 7px 0; font-family: var(--site-font-display); font-size: 1.45rem; font-weight: 500; }
 .member-training-heading p, .applicant-heading p { margin: 0; color: var(--muted); font-size: 0.88rem; }
 .member-training-heading > strong, .applicant-heading > strong { color: var(--gold-deep); font-size: 1.4rem; }
 .member-training-note { border-left: 3px solid var(--gold); padding-left: 12px; color: var(--muted); }
@@ -2058,13 +2081,13 @@ p {
 .event-admin-actions button, .event-applicant-card button { border: 1px solid rgba(7, 20, 38, 0.18); border-radius: 999px; background: #fff; padding: 10px 16px; color: var(--ink); font: inherit; font-size: 0.82rem; font-weight: 900; cursor: pointer; }
 .event-admin-actions .primary-link { border: 0; }
 .event-edit-panel { margin-bottom: 24px; }
-.event-edit-panel h2, .event-applicant-section h2 { margin: 0 0 8px; font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+.event-edit-panel h2, .event-applicant-section h2 { margin: 0 0 8px; font-family: var(--site-font-display); font-weight: 500; }
 .event-edit-panel .request-form { box-shadow: none; }
 .event-applicant-section > div > p:last-child { margin: 0; color: var(--muted); }
 .event-applicant-list { display: grid; gap: 14px; margin-top: 22px; }
 .event-applicant-card { display: flex; justify-content: space-between; gap: 24px; border: 1px solid var(--line); border-radius: 18px; background: #fff; padding: 20px; }
 .event-applicant-card small { color: var(--gold-deep); font-weight: 900; }
-.event-applicant-card h3 { margin: 6px 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.3rem; font-weight: 500; }
+.event-applicant-card h3 { margin: 6px 0; font-family: var(--site-font-display); font-size: 1.3rem; font-weight: 500; }
 .event-applicant-card h3 span { color: var(--muted); font-family: inherit; font-size: 0.76rem; }
 .event-applicant-card p { margin: 0; color: var(--muted); font-size: 0.86rem; }
 .event-application-note { margin-top: 10px !important; white-space: pre-wrap; }
@@ -2080,7 +2103,7 @@ p {
 .discipleship-admin-summary small { display: block; margin-bottom: 8px; color: var(--muted); font-weight: 850; }
 .discipleship-admin-summary strong { font-size: 1.4rem; }
 .discipleship-session-editor, .discipleship-applicant-section { margin-top: 24px; border: 1px solid var(--line); border-radius: 24px; background: rgba(255, 255, 255, 0.82); padding: 24px; box-shadow: 0 18px 54px rgba(7, 20, 38, 0.07); }
-.discipleship-session-editor h2, .discipleship-applicant-section > h2 { margin: 0 0 8px; font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+.discipleship-session-editor h2, .discipleship-applicant-section > h2 { margin: 0 0 8px; font-family: var(--site-font-display); font-weight: 500; }
 .discipleship-session-editor > div > p { margin: 0 0 20px; color: var(--muted); }
 .session-date-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .session-date-grid label { display: grid; gap: 7px; color: var(--muted); font-size: 0.78rem; font-weight: 850; }
@@ -2115,13 +2138,13 @@ p {
 }
 
 .admin-home-grid small { color: var(--gold); font-weight: 900; }
-.admin-home-grid h2 { margin: 14px 0; font-family: Georgia, "Times New Roman", serif; font-size: 2rem; font-weight: 500; }
+.admin-home-grid h2 { margin: 14px 0; font-family: var(--site-font-display); font-size: 2rem; font-weight: 500; }
 .admin-home-grid p { margin: 0; color: var(--muted); line-height: 1.75; }
 
 .admin-dashboard { width: min(1160px, calc(100% - 44px)); margin: 0 auto; padding: 58px 0 12px; }
 .dashboard-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
 .dashboard-heading .section-kicker { margin-bottom: 10px; }
-.dashboard-heading h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4vw, 3.15rem); font-weight: 500; }
+.dashboard-heading h2 { margin: 0; font-family: var(--site-font-display); font-size: clamp(2rem, 4vw, 3.15rem); font-weight: 500; }
 .dashboard-heading p { margin: 11px 0 0; color: var(--muted); font-weight: 700; }
 .dashboard-heading > span { flex: none; color: var(--muted); font-size: .84rem; font-weight: 800; }
 .dashboard-stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -2129,14 +2152,14 @@ p {
 .dashboard-stat:hover { transform: translateY(-3px); box-shadow: 0 18px 45px rgba(7, 20, 38, .13); }
 .dashboard-stat.is-gold { border-color: rgba(190, 139, 41, .42); background: linear-gradient(145deg, #fffdfa, #f7e8bf); }
 .dashboard-stat small { color: var(--muted); font-size: .78rem; font-weight: 950; letter-spacing: .08em; }
-.dashboard-stat strong { margin: 12px 0 8px; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: 2.25rem; font-weight: 500; }
+.dashboard-stat strong { margin: 12px 0 8px; color: var(--navy); font-family: var(--site-font-display); font-size: 2.25rem; font-weight: 500; }
 .dashboard-stat p { min-height: 40px; margin: 0; color: var(--muted); font-size: .88rem; font-weight: 700; line-height: 1.55; }
 .dashboard-stat span { margin-top: auto; padding-top: 16px; color: #a06d19; font-size: .86rem; font-weight: 950; }
 .dashboard-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 30px; }
 .dashboard-panel { min-height: 245px; border: 1px solid rgba(10, 28, 53, .11); border-radius: 20px; background: #fffdf9; padding: 23px; }
 .dashboard-panel > div { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px; border-bottom: 1px solid rgba(10, 28, 53, .1); padding-bottom: 17px; }
 .dashboard-panel .section-kicker { grid-column: 1 / -1; margin: 0; font-size: .69rem; }
-.dashboard-panel h3 { margin: 0; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: 1.6rem; font-weight: 500; }
+.dashboard-panel h3 { margin: 0; color: var(--navy); font-family: var(--site-font-display); font-size: 1.6rem; font-weight: 500; }
 .dashboard-panel a { color: #a06d19; font-size: .82rem; font-weight: 950; white-space: nowrap; }
 .dashboard-panel ul { display: grid; gap: 0; margin: 7px 0 0; padding: 0; list-style: none; }
 .dashboard-panel li { display: grid; gap: 4px; border-bottom: 1px solid rgba(10, 28, 53, .07); padding: 11px 0; }
@@ -2156,7 +2179,7 @@ p {
 .new-family-summary button { display: grid; gap: 8px; min-height: 116px; border: 1px solid var(--line); border-radius: 20px; background: #fff; padding: 20px; color: var(--ink); text-align: left; cursor: pointer; }
 .new-family-summary button.is-alert { border-color: rgba(174, 62, 45, .38); background: #fff7f4; }
 .new-family-summary small { color: var(--muted); font-weight: 900; }
-.new-family-summary strong { color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: 2rem; font-weight: 500; }
+.new-family-summary strong { color: var(--navy); font-family: var(--site-font-display); font-size: 2rem; font-weight: 500; }
 .new-family-summary .is-alert strong { color: #a23c2e; }
 .new-family-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 14px; }
 .new-family-toolbar label, .new-family-journey-form label, .new-family-followup-form label { display: grid; gap: 7px; color: var(--muted); font-size: .78rem; font-weight: 900; }
@@ -2166,7 +2189,7 @@ p {
 .new-family-journey-card.is-overdue { border-color: rgba(174, 62, 45, .38); box-shadow: 0 18px 54px rgba(105, 35, 25, .08); }
 .new-family-card-heading { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; }
 .new-family-card-heading small { color: var(--gold-deep); font-weight: 900; }
-.new-family-card-heading h2 { margin: 6px 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 500; }
+.new-family-card-heading h2 { margin: 6px 0; font-family: var(--site-font-display); font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 500; }
 .new-family-card-heading h2 span { color: var(--muted); font-family: inherit; font-size: .76rem; }
 .new-family-card-heading p { margin: 0; color: var(--muted); font-size: .88rem; }
 .new-family-card-heading > div:last-child { min-width: 150px; border-left: 2px solid var(--gold); padding-left: 16px; text-align: right; }
@@ -2194,7 +2217,7 @@ p {
 .new-family-form-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
 .new-family-journey-form > label { margin-bottom: 14px; }
 .new-family-journey-form button, .new-family-followup-form button { border: 0; border-radius: 999px; background: var(--navy); padding: 11px 17px; color: #fff; font: inherit; font-size: .8rem; font-weight: 900; cursor: pointer; }
-.new-family-followup-section > div h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; font-weight: 500; }
+.new-family-followup-section > div h3 { margin: 0; font-family: var(--site-font-display); font-size: 1.45rem; font-weight: 500; }
 .new-family-followup-section > div p { margin: 5px 0 16px; color: var(--muted); font-size: .86rem; }
 .new-family-followup-form { display: grid; grid-template-columns: 150px 160px minmax(0, 1fr) 160px; gap: 12px; align-items: end; }
 .new-family-followup-form .is-wide { grid-column: 1 / -1; }
@@ -2256,7 +2279,7 @@ p {
 .discipleship-flow h2 {
   max-width: 760px;
   margin: 12px 0 42px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--site-font-display);
   font-size: clamp(2.4rem, 5vw, 4.4rem);
   font-weight: 500;
   line-height: 1.08;
@@ -2732,14 +2755,14 @@ p {
 .way-lesson-study-area { background: #f5f1e8; padding: 78px 0 28px; color: var(--ink); }
 .way-lesson-study-heading { width: min(880px, calc(100% - 96px)); margin: 0 auto; text-align: center; }
 .way-lesson-study-heading .section-kicker { color: var(--gold-deep); }
-.way-lesson-study-heading h2 { margin: 10px 0 14px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4vw, 3.35rem); font-weight: 500; line-height: 1.16; }
+.way-lesson-study-heading h2 { margin: 10px 0 14px; font-family: var(--site-font-display); font-size: clamp(2rem, 4vw, 3.35rem); font-weight: 500; line-height: 1.16; }
 .way-lesson-study-heading > p:last-child { margin: 0; color: var(--muted); line-height: 1.8; }
 .way-lesson-study-area .web-study-shell { padding-top: 38px; padding-bottom: 64px; }
 .way-topic-navigation { display: grid; grid-template-columns: 1fr auto 1fr; width: min(1160px, calc(100% - 96px)); align-items: center; gap: 24px; margin: 0 auto; border-top: 1px solid var(--line); padding: 32px 0 52px; }
 .way-topic-navigation > a:not(.way-topic-list-link) { display: grid; gap: 5px; color: var(--ink); text-decoration: none; }
 .way-topic-navigation > a:last-child { text-align: right; }
 .way-topic-navigation small { color: var(--gold-deep); font-weight: 900; }
-.way-topic-navigation strong { font-family: Georgia, "Times New Roman", serif; font-size: 1.15rem; }
+.way-topic-navigation strong { font-family: var(--site-font-display); font-size: 1.15rem; }
 .way-topic-list-link { color: var(--gold-deep); font-size: .88rem; font-weight: 900; text-decoration: none; }
 @media (max-width: 800px) {
   .way-lesson-study-area { padding-top: 58px; }

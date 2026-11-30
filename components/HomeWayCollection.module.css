@@ -7,6 +7,7 @@
 }
 
 .section {
+  font-family: var(--system-font-body);
   background: #f7f5ee;
   color: #183b34;
   padding-block: clamp(52px, 7vw, 96px);
