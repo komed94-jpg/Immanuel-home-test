@@ -56,7 +56,7 @@ export default async function DiscernmentToLovePage({
         <div className="hero-actions"><Link href="#discernment-lessons-title" className="primary-link">과 선택하기</Link></div>
       </div>
       <div className={styles.heroCover}>
-        <Image src="/images/study-thumbnails/quiet-listening.webp" alt="상대의 이야기에 귀 기울이는 두 사람" fill priority sizes="(max-width: 719px) calc(100vw - 44px), 40vw" />
+        <Image src="/images/study-photos/quiet-listening.webp" alt="상대의 이야기에 귀 기울이는 두 사람" fill priority sizes="(max-width: 719px) calc(100vw - 44px), 40vw" />
       </div>
     </section>
 
@@ -68,7 +68,7 @@ export default async function DiscernmentToLovePage({
       </div>
       <div className="study-material-grid">
         <article className={`study-material-card ${styles.lessonCard}`}>
-          <div className={styles.lessonImage}><Image src="/images/study-thumbnails/quiet-listening.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
+          <div className={styles.lessonImage}><Image src="/images/study-photos/quiet-listening.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
           <div className={styles.lessonCopy}>
           <small>1과</small>
           <h3>분별은 정죄가 아니라 자유를 위한 것이다</h3>
@@ -77,7 +77,7 @@ export default async function DiscernmentToLovePage({
           </div>
         </article>
         <article className={`study-material-card ${styles.lessonCard}`}>
-          <div className={styles.lessonImage}><Image src="/images/study-thumbnails/personal-reading.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
+          <div className={styles.lessonImage}><Image src="/images/study-photos/personal-reading.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
           <div className={styles.lessonCopy}>
           <small>2과</small>
           <h3>체험으로 판단할 수 없습니다</h3>
@@ -86,7 +86,7 @@ export default async function DiscernmentToLovePage({
           </div>
         </article>
         <article className={`study-material-card ${styles.lessonCard}`}>
-          <div className={styles.lessonImage}><Image src="/images/study-thumbnails/sunday-worship.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
+          <div className={styles.lessonImage}><Image src="/images/study-photos/sunday-worship.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
           <div className={styles.lessonCopy}>
           <small>3과</small>
           <h3>신앙생활의 모양으로 판단할 수 없습니다</h3>
@@ -95,7 +95,7 @@ export default async function DiscernmentToLovePage({
           </div>
         </article>
         <article className={`study-material-card ${styles.lessonCard}`}>
-          <div className={styles.lessonImage}><Image src="/images/study-thumbnails/journal-practice.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
+          <div className={styles.lessonImage}><Image src="/images/study-photos/journal-practice.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
           <div className={styles.lessonCopy}>
           <small>4과</small>
           <h3>새 언약 — 하나님은 왜 마음에 새기셨는가</h3>
@@ -104,7 +104,7 @@ export default async function DiscernmentToLovePage({
           </div>
         </article>
         <article className={`study-material-card ${styles.lessonCard}`}>
-          <div className={styles.lessonImage}><Image src="/images/study-thumbnails/everyday-growth.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
+          <div className={styles.lessonImage}><Image src="/images/study-photos/everyday-growth.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
           <div className={styles.lessonCopy}>
           <small>5과</small>
           <h3>하나님만 하실 수 있는 일</h3>
@@ -113,7 +113,7 @@ export default async function DiscernmentToLovePage({
           </div>
         </article>
         <article className={`study-material-card ${styles.lessonCard}`}>
-          <div className={styles.lessonImage}><Image src="/images/study-thumbnails/family-walk.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
+          <div className={styles.lessonImage}><Image src="/images/study-photos/family-walk.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
           <div className={styles.lessonCopy}>
           <small>6과</small>
           <h3>사랑은 왜 마지막 기준이며 중심인가</h3>
@@ -122,7 +122,7 @@ export default async function DiscernmentToLovePage({
           </div>
         </article>
         <article className={`study-material-card ${styles.lessonCard}`}>
-          <div className={styles.lessonImage}><Image src="/images/study-thumbnails/daily-scripture.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
+          <div className={styles.lessonImage}><Image src="/images/study-photos/daily-scripture.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
           <div className={styles.lessonCopy}>
           <small>7과</small>
           <h3>성경은 왜 절대적인 기준인가</h3>
@@ -131,7 +131,7 @@ export default async function DiscernmentToLovePage({
           </div>
         </article>
         <article className={`study-material-card ${styles.lessonCard}`}>
-          <div className={styles.lessonImage}><Image src="/images/study-thumbnails/shared-study.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
+          <div className={styles.lessonImage}><Image src="/images/study-photos/shared-study.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
           <div className={styles.lessonCopy}>
           <small>8과</small>
           <h3>같은 말을 한다고 같은 진리는 아닙니다</h3>
@@ -140,7 +140,7 @@ export default async function DiscernmentToLovePage({
           </div>
         </article>
         <article className={`study-material-card ${styles.lessonCard}`}>
-          <div className={styles.lessonImage}><Image src="/images/study-thumbnails/human-and-digital.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
+          <div className={styles.lessonImage}><Image src="/images/study-photos/human-and-digital.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
           <div className={styles.lessonCopy}>
           <small>9과</small>
           <h3>AI는 언약의 당사자가 될 수 있는가</h3>
@@ -149,7 +149,7 @@ export default async function DiscernmentToLovePage({
           </div>
         </article>
         <article className={`study-material-card ${styles.lessonCard}`}>
-          <div className={styles.lessonImage}><Image src="/images/study-thumbnails/responsible-technology.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
+          <div className={styles.lessonImage}><Image src="/images/study-photos/responsible-technology.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), (max-width: 1000px) 43vw, (max-width: 1399px) 29vw, 398px" /></div>
           <div className={styles.lessonCopy}>
           <small>10과</small>
           <h3>AI를 어떻게 사용해야 하는가</h3>
@@ -188,7 +188,7 @@ export default async function DiscernmentToLovePage({
       </div>
       <div className="study-material-grid">
         <article className={`study-material-card ${styles.relatedCard}`}>
-          <div className={styles.relatedImage}><Image src="/images/study-thumbnails/everyday-growth.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), 280px" /></div>
+          <div className={styles.relatedImage}><Image src="/images/study-photos/everyday-growth.webp" alt="" fill sizes="(max-width: 719px) calc(100vw - 44px), 280px" /></div>
           <div className={styles.lessonCopy}>
           <small>제자훈련</small>
           <h3>사람이 어떻게 변화되는가</h3>

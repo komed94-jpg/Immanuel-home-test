@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 };
 
 const lessonImages = [
-  "/images/study-thumbnails/sunday-worship.webp",
-  "/images/study-thumbnails/daily-scripture.webp",
-  "/images/study-thumbnails/sunday-fellowship.webp",
-  "/images/study-thumbnails/neighbor-care.webp",
-  "/images/study-thumbnails/everyday-growth.webp",
+  "/images/study-photos/sunday-worship.webp",
+  "/images/study-photos/daily-scripture.webp",
+  "/images/study-photos/sunday-fellowship.webp",
+  "/images/study-photos/neighbor-care.webp",
+  "/images/study-photos/everyday-growth.webp",
 ];
 
 export default async function SundayStudyPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {

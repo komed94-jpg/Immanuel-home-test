@@ -12,14 +12,14 @@ export const metadata: Metadata = {
 };
 
 const lessonImages = [
-  { src: "/images/study-thumbnails/personal-reading.webp", position: "center" },
-  { src: "/images/study-thumbnails/daily-scripture.webp", position: "center" },
-  { src: "/images/study-thumbnails/everyday-growth.webp", position: "center" },
-  { src: "/images/study-thumbnails/quiet-listening.webp", position: "center" },
-  { src: "/images/study-thumbnails/neighbor-care.webp", position: "center" },
-  { src: "/images/study-thumbnails/journal-practice.webp", position: "center" },
-  { src: "/images/study-thumbnails/family-walk.webp", position: "center" },
-  { src: "/images/study-thumbnails/shared-study.webp", position: "center" },
+  { src: "/images/study-photos/personal-reading.webp", position: "center" },
+  { src: "/images/study-photos/daily-scripture.webp", position: "center" },
+  { src: "/images/study-photos/everyday-growth.webp", position: "center" },
+  { src: "/images/study-photos/quiet-listening.webp", position: "center" },
+  { src: "/images/study-photos/neighbor-care.webp", position: "center" },
+  { src: "/images/study-photos/journal-practice.webp", position: "center" },
+  { src: "/images/study-photos/family-walk.webp", position: "center" },
+  { src: "/images/study-photos/shared-study.webp", position: "center" },
 ];
 
 export default async function LovingJesusStudyPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
