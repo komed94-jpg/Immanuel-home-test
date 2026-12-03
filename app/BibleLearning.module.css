@@ -307,3 +307,34 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.materialCopy { padding-block: clamp(18px, 2vw, 26px) 28px; }
+.learning .materialCopy h3 {
+  max-width: 19em;
+  line-height: 1.48;
+  text-wrap: balance;
+}
+.learning .materialCopy p {
+  max-width: 38em;
+  line-height: 1.8;
+}
+.learning .materialCopy :global(.primary-link) {
+  padding: .68em 1.25em;
+  gap: .8em;
+}
+.learning .materialCopy :global(.primary-link):active { filter: brightness(.94); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .materialCopy a span { transition: translate 180ms ease-out; }
+  .materialCopy a:is(:hover, :focus-visible) span { translate: .25em 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learning .materialCopy a { transition: none; transform: none; }
+}
+.titlePhrase { display: inline-block; max-width: 100%; }
+.readerOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

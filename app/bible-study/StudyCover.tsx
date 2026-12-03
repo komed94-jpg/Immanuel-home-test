@@ -119,28 +119,58 @@ const motifs = {
   </>,
 } satisfies Record<string, ReactNode>;
 
+// The jacket marks use the numerical structure of each course.
+const jacketMarks = {
+  week: Array.from({ length: 7 }, (_, day) => (
+    <rect key={day} x={12 + day * 31} y={day === 0 ? 24 : 84} width="23"
+      height={day === 0 ? 182 : 122} fill={day === 0 ? "var(--accent)" : "var(--soft)"} />
+  )),
+  canon: Array.from({ length: 66 }, (_, book) => (
+    <path key={book} d={`M${6 + book * 3.4} ${book < 39 ? 22 : 60}v146`}
+      strokeWidth={book % 5 === 0 ? 2.5 : 1.2} />
+  )),
+  journal: Array.from({ length: 8 }, (_, week) => (
+    <g key={week} transform={`translate(0 ${24 + week * 25})`}>
+      <path d="M12 0h200" opacity=".45" strokeWidth="1" />
+      <path d={`M${24 + week * 18} -6v12`} strokeWidth="5" />
+    </g>
+  )),
+  discern: <>
+    <path d="M28 20v196M58 20v196M88 20v196" strokeWidth="2" />
+    <path d="M118 20v196m0-99c0-54 34-93 96-93m-96 93c0 55 34 96 96 96"
+      strokeWidth="5" />
+  </>,
+  first: <text x="120" y="200" textAnchor="middle">I</text>,
+  second: <text x="120" y="200" textAnchor="middle">II</text>,
+  stages: Array.from({ length: 8 }, (_, stage) => (
+    <path key={stage} d={`M14 ${210 - stage * 9} Q${100 + stage * 8} 174 218 ${144 - stage * 18}`}
+      strokeWidth={stage === 7 ? 4 : 1.6} />
+  )),
+};
+
 export type CoverSpec = {
   theme: Theme;
   motif: keyof typeof motifs;
   lines: readonly string[];
   detail?: string;
   largeTitle?: boolean;
+  jacket?: keyof typeof jacketMarks;
 };
 
 export const courseCovers = {
-  sunday: { theme: "ink", motif: "dawn", lines: ["주일의", "시작"], detail: "부활 · 예배 · 섬김" },
-  reading: { theme: "sage", motif: "book", lines: ["365"], detail: "창세기부터 요한계시록까지", largeTitle: true },
-  practice: { theme: "clay", motif: "page", lines: ["읽고, 묻고", "기록하고", "순종하기"], detail: "말씀 습관 · 8주" },
+  sunday: { jacket: "week", theme: "ink", motif: "dawn", lines: ["주일의", "시작"], detail: "부활 · 예배 · 섬김" },
+  reading: { jacket: "canon", theme: "sage", motif: "book", lines: ["365"], detail: "창세기부터 요한계시록까지", largeTitle: true },
+  practice: { jacket: "journal", theme: "clay", motif: "page", lines: ["읽고, 묻고", "기록하고", "순종하기"], detail: "말씀 습관 · 8주" },
   way: { theme: "forest", motif: "path", lines: ["함께하시는", "하나님"], detail: "열두 신앙고백" },
-  discernment: { theme: "gold", motif: "lenses", lines: ["분별에서", "사랑으로"], detail: "잣대를 내려놓고" },
-  grace: { theme: "paper", motif: "grace", lines: ["은혜로", "다시 서다"], detail: "제자훈련 1권" },
-  beloved: { theme: "clay", motif: "embrace", lines: ["아버지의", "품으로"], detail: "제자훈련 2권" },
-  growth: { theme: "sage", motif: "growth", lines: ["변화의", "여덟 걸음"], detail: "인식에서 사명 회복까지" },
+  discernment: { jacket: "discern", theme: "gold", motif: "lenses", lines: ["분별에서", "사랑으로"], detail: "잣대를 내려놓고" },
+  grace: { jacket: "first", theme: "paper", motif: "grace", lines: ["은혜로", "다시 서다"], detail: "제자훈련 1권" },
+  beloved: { jacket: "second", theme: "clay", motif: "embrace", lines: ["아버지의", "품으로"], detail: "제자훈련 2권" },
+  growth: { jacket: "stages", theme: "sage", motif: "growth", lines: ["변화의", "여덟 걸음"], detail: "인식에서 사명 회복까지" },
 } satisfies Record<string, CoverSpec>;
 
-export function StudyCover({ theme, motif, lines, detail, largeTitle = false }: CoverSpec) {
+export function StudyCover({ theme, motif, lines, detail, jacket, largeTitle = false }: CoverSpec) {
   return (
-    <div className={`${styles.cover} ${styles[theme]}`} data-study-cover={motif} aria-hidden="true">
+    <div className={`${styles.cover} ${styles[theme]}`} data-study-cover={motif} data-jacket={jacket} aria-hidden="true">
       <div className={styles.copy}>
         <div className={`${styles.title}${largeTitle ? ` ${styles.largeTitle}` : ""}`}>
           {lines.map((line) => <span className={styles.line} key={line}>{line}</span>)}
@@ -149,7 +179,7 @@ export function StudyCover({ theme, motif, lines, detail, largeTitle = false }: 
       </div>
       <svg className={styles.art} viewBox="0 0 240 240" fill="none" stroke="currentColor"
         strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" focusable="false">
-        {motifs[motif]}
+        {jacket ? jacketMarks[jacket] : motifs[motif]}
       </svg>
     </div>
   );

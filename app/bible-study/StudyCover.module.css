@@ -88,3 +88,33 @@
   .art { transition: transform 220ms ease-out; }
   a:hover > .cover .art { transform: translateY(-2px); }
 }
+
+/* Course jackets use a single spine and a full-height print, like a bound series. */
+.cover[data-jacket] {
+  grid-template-columns: 57% 43%;
+  border-inline-start: .38rem solid var(--accent);
+}
+.cover[data-jacket]::before,
+.cover[data-jacket]::after { content: none; }
+.cover[data-jacket] .copy { padding: 8% 0 8% 11%; }
+.cover[data-jacket] .art {
+  width: 108%;
+  margin: 0;
+  color: var(--accent);
+  stroke-linecap: butt;
+}
+.cover[data-jacket] .title { font-weight: 500; }
+.cover[data-jacket] .detail { font-weight: 500; }
+.cover[data-jacket] .art text {
+  fill: currentColor;
+  stroke: none;
+  font: 224px/1 Georgia, serif;
+}
+.cover[data-jacket="week"] .art { transform: rotate(-9deg); }
+.cover[data-jacket="week"] .art rect { fill-opacity: .88; }
+.cover[data-jacket="first"] { --paper: #e5d9c5; --accent: #794b3d; }
+.cover[data-jacket="second"] { --paper: #794b3d; --accent: #e5d9c5; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a:hover > .cover[data-jacket] .art { translate: -4px 0; }
+  .cover[data-jacket] .art { transition: translate 240ms ease-out; }
+}
