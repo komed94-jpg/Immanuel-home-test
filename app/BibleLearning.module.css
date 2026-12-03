@@ -338,3 +338,19 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
+
+@keyframes studyIntroEnter {
+  from { opacity: .55; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .introCopy h1,
+  .introCopy h1 + p { animation: studyIntroEnter 360ms ease-out both; }
+  .introCopy h1 + p { animation-delay: 65ms; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .materialCover { transition: translate 180ms ease-out; }
+  .materialCover:is(:hover, :focus-visible) { translate: 0 -3px; }
+}
