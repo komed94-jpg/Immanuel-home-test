@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Nav } from "@/components/Nav";
+import { PageMenuEffects } from "./PageMenuEffects";
 import actions from "./PublicActions.module.css";
 
 type LayoutProps = {
@@ -15,7 +16,7 @@ export function Layout({ children, className, polished = false }: LayoutProps) {
       <main
         className={[className, polished && actions.actions].filter(Boolean).join(" ") || undefined}
         data-public-ui={polished || undefined}
-      >{children}</main>
+      ><PageMenuEffects />{children}</main>
     </>
   );
 }

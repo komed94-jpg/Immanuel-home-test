@@ -1,0 +1,8 @@
+@keyframes enterView {
+  from { opacity: .2; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .enter { animation: enterView 520ms ease-out var(--entry-delay, 0ms) both; }
+  .enter:focus-visible { animation: none; }
+}

@@ -159,3 +159,16 @@
   .monogram { width: 34px; height: 36px; font-size: 25px; }
   .wordmark { font-size: 12px; }
 }
+
+@keyframes menuEnter {
+  from { opacity: .25; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .desktop .destinations a,
+  .mobile[open] .destinations a,
+  .toggle .menuIcon {
+    animation: menuEnter 420ms ease-out var(--menu-delay, 0ms) both;
+  }
+  .destinations a:focus-visible { animation: none; }
+}
