@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Layout } from "@/components/Layout";
+import styles from "../ServiceDetail.module.css";
 import { PrayerRequestForm } from "@/app/components/PrayerRequestForm";
 import { wayArticles } from "@/data/immanuel";
 
@@ -13,7 +14,7 @@ const prayerArticle = wayArticles.find((article) => article.slug === "prayer");
 
 export default function PrayerRequestPage() {
   return (
-    <Layout>
+    <Layout polished className={styles.detail}>
       <section
         className="article-hero request-hero"
         style={{ backgroundImage: `url(${prayerArticle?.image.url})` }}

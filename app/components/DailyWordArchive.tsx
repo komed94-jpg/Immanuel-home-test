@@ -81,7 +81,15 @@ export function DailyWordArchive() {
               </section>
             ))}
           </div>
-          <p className="daily-word-translation-notice">개역개정·새번역은 대한성서공회에서, NIV는 Bible Gateway에서 읽을 수 있습니다. 본문은 각 제공 기관에서 열립니다.</p>
+          {(item.revisedKoreanText || item.newKoreanTranslationText) && (
+            <p className="daily-word-translation-notice">
+              {item.revisedKoreanText && "성경전서 개역개정판 © 대한성서공회 1998. "}
+              {item.newKoreanTranslationText && "성경전서 새번역 © 대한성서공회 2001."}
+            </p>
+          )}
+          {item.nivText && (
+            <p className="daily-word-translation-notice" lang="en">Scripture taken from the Holy Bible, NEW INTERNATIONAL VERSION®, NIV® Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.® Used by permission. All rights reserved worldwide.</p>
+          )}
           <div className="daily-word-section"><small>말씀 강해</small><p className="daily-word-message">{item.message}</p></div>
           {item.application && <div className="daily-word-section daily-word-application"><small>오늘의 적용</small><p>{item.application}</p></div>}
           {item.prayer && <div className="daily-word-prayer"><small>함께 드리는 기도</small><p>{item.prayer}</p></div>}

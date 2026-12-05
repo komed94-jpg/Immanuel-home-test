@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Layout } from "@/components/Layout";
+import overview from "@/components/PublicOverview.module.css";
 
 export default function AboutPage() {
   return (
-    <Layout>
+    <Layout polished className={overview.overview}>
       <section className="page-hero compact">
         <div>
           <p className="eyebrow">About</p>

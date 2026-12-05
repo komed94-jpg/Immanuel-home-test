@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Layout } from "@/components/Layout";
+import styles from "../ServiceDetail.module.css";
 import { CounselingRequestForm } from "@/app/components/CounselingRequestForm";
 import { wayArticles } from "@/data/immanuel";
 
@@ -13,7 +14,7 @@ const communityArticle = wayArticles.find((article) => article.slug === "communi
 
 export default function CounselingRequestPage() {
   return (
-    <Layout>
+    <Layout polished className={styles.detail}>
       <section
         className="article-hero request-hero"
         style={{ backgroundImage: `url(${communityArticle?.image.url})` }}

@@ -4,7 +4,7 @@ import { wayArticles } from "@/data/immanuel";
 
 export default function WayPage() {
   return (
-    <Layout>
+    <Layout className="way-layout">
       <section className="way-grid-section">
         <div className="home-wrap">
           <h1 className="way-title">임마누엘의 길</h1>

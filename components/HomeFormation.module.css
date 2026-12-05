@@ -58,7 +58,7 @@
 .featureBody h2,
 .discCopy h2 {
   margin: 0;
-  font-family: "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+  font-family: var(--site-font-display);
   font-weight: 600;
   letter-spacing: -.055em;
   line-height: 1.35;

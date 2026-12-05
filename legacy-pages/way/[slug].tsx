@@ -58,7 +58,7 @@ export default function ArticlePage({ article, startPageKey }: ArticlePageProps)
   if (article.slug === "prayer" || article.slug === "worship") {
     const Prototype = article.slug === "prayer" ? PrayerPrototype : WorshipPrototype;
     return (
-      <Layout>
+      <Layout className="way-layout">
         <Prototype
           article={article}
           startStudy={Boolean(startPageKey)}
@@ -83,7 +83,7 @@ export default function ArticlePage({ article, startPageKey }: ArticlePageProps)
   }
 
   return (
-    <Layout>
+    <Layout className="way-layout">
       <article className="way-detail-page way-article-page">
         <section
           className="article-hero"

@@ -19,7 +19,7 @@ const uses = ["새가족 정착", "목장 관계", "사역 팀워크", "부부�
 
 export default function DiscPage() {
   return (
-    <Layout>
+    <Layout polished>
       <div className="disc-page">
         <section className="disc-hero">
           <div className="disc-orbit disc-orbit-one" aria-hidden="true" />

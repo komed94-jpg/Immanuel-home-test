@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { type CSSProperties, useEffect, useRef } from "react";
 import { MemberNavLink } from "@/app/components/MemberNavLink";
 import styles from "./SiteNav.module.css";
 
@@ -22,9 +22,9 @@ const navItems = [
 function NavigationLinks({ pathname }: { pathname: string }) {
   return <>
     <div className={styles.destinations}>
-      {navItems.map(({ href, label }) => {
+      {navItems.map(({ href, label }, index) => {
         const current = pathname === href ? "page" : pathname.startsWith(href + "/") ? "location" : undefined;
-        return <Link key={href} href={href} aria-current={current}>{label}</Link>;
+        return <Link key={href} style={{ "--menu-delay": `${index * 55}ms` } as CSSProperties} href={href} aria-current={current}>{label}</Link>;
       })}
     </div>
     <div className={styles.account}><MemberNavLink /></div>
@@ -59,7 +59,7 @@ export function Nav() {
           <span className={styles.wordmark} aria-hidden="true">IMMANUEL<small>CHURCH</small></span>
         </Link>
         <nav className={styles.desktop} aria-label="주요 메뉴">
-          <NavigationLinks pathname={pathname} />
+          <NavigationLinks key={pathname} pathname={pathname} />
         </nav>
         <details ref={menu} className={styles.mobile} onKeyDown={(event) => {
           if (event.key === "Escape" && event.currentTarget.open) {
@@ -76,7 +76,7 @@ export function Nav() {
               menu.current.open = false;
             }
           }}>
-            <NavigationLinks pathname={pathname} />
+            <NavigationLinks key={pathname} pathname={pathname} />
           </nav>
         </details>
       </div>

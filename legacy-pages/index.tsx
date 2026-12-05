@@ -1,3 +1,4 @@
+import { HomeScrollEffects } from "@/components/HomeScrollEffects";
 import Link from "next/link";
 import { Layout } from "@/components/Layout";
 import { HomeFormation } from "@/components/HomeFormation";
@@ -20,6 +21,7 @@ export default function Home() {
   return (
     <Layout>
       <div className={styles.page}>
+        <HomeScrollEffects />
         <section className={styles.hero} aria-labelledby="home-greeting">
           <div className={styles.media}><HomeHeroVideo /></div>
           <div className={styles.heroInner}>
@@ -43,7 +45,7 @@ export default function Home() {
               <h2 id="home-services-heading">교회 서비스</h2>
               <Link href="/services">전체 보기 <span aria-hidden="true">→</span></Link>
             </div>
-            <ul className={styles.dock}>
+            <ul className={styles.dock} data-home-reveal>
               {quickLinks.map(({ href, icon }) => {
                 const service = services.find((item) => item.href === href);
                 if (!service) return null;
@@ -63,7 +65,7 @@ export default function Home() {
         <HomeWayCollection />
         <HomeFormation />
 
-        <section className={styles.impact} aria-labelledby="home-impact-title">
+        <section data-home-reveal className={styles.impact} aria-labelledby="home-impact-title">
           <div className={styles.shell}>
             <h2 id="home-impact-title">세상을 이롭게 하는 사람</h2>
             <p>우리는 자기 삶의 자리에서 가정과 조직과 교회와 사회를 이롭게 하는 제자를 세웁니다.</p>
