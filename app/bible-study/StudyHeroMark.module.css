@@ -1,0 +1,42 @@
+.panel {
+  position: relative;
+  display: grid;
+  width: 100%;
+  place-items: center;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #294239;
+  border-radius: 8px;
+  background: #20382f;
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: clamp(10px, 2.6vw, 22px);
+  border: 1px solid #b5b69c45;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.mark {
+  width: min(63%, 320px);
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.paper, .folioLines, .gilt, .ribbon {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.paper { fill: #e8e2cd; stroke: #f1e8cf; stroke-width: 1.25; }
+.folioLines { stroke: #a89f82; stroke-width: 1.4; }
+.gilt { stroke: #8a6035; stroke-width: 1.85; }
+.ribbon { fill: #a77b46; stroke: #8a6035; stroke-width: .85; }
+
+@media (max-width: 719px) {
+  .panel { aspect-ratio: 2 / 1; }
+  .mark { width: min(52%, 230px); }
+}

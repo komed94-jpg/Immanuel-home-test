@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Layout } from "@/components/Layout";
 import styles from "../BibleLearning.module.css";
 import { courseCovers, StudyCover } from "./StudyCover";
+import { StudyHeroMark } from "./StudyHeroMark";
 
 export const metadata: Metadata = {
   title: "성경공부 | 임마누엘교회",
@@ -28,7 +29,7 @@ export default function BibleStudyPage() {
         <p>성경공부 교재와 개인 묵상, 목장 나눔 도구를 한 흐름 안에서 만날 수 있습니다.</p>
         <div className="hero-actions"><Link href="#study-materials-title" className="primary-link">교재 둘러보기 <span aria-hidden="true">↓</span></Link></div>
       </div>
-      <div className={styles.introImage}><StudyCover theme="forest" motif="folio" lines={["성경공부", "교재"]} detail="말씀을 읽고 배우는 과정" /></div>
+      <StudyHeroMark />
     </section>
     <section className="study-section" aria-labelledby="study-materials-title">
       <div className="study-section-heading"><h2 id="study-materials-title">성경공부 교재</h2><p>교재는 웹에서 누구나 읽을 수 있습니다. 로그인한 교인은 답변과 공부 날짜를 남기고, 과정을 모두 마치면 수료 관리로 이어집니다.</p></div>
