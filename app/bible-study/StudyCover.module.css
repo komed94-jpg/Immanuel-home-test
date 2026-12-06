@@ -171,12 +171,12 @@
 .printCover[data-print-cover="first"] .printTitle span { display: inline; }
 .printCover[data-print-cover="first"] .printTitle span + span::before { content: " "; }
 
-.printCover[data-print-cover="stages"] { --plate-side: 0%; --plate-top: 46%; --image-position: 50% 65%; }
+.printCover[data-print-cover="stages"] { --plate-side: 0%; --plate-top: 46%; --image-position: 50% 29%; }
 .printCover[data-print-cover="stages"] .printPane { inset: 0 0 auto; width: 100%; height: 46%; padding-block: 3.8cqi 3cqi; }
 .printCover[data-print-cover="stages"] .printTitle { font-size: clamp(1rem, 5.85cqi, 2.9rem); }
 .printCover[data-print-cover="stages"] .printTitle span { display: inline; }
 .printCover[data-print-cover="stages"] .printTitle span + span::before { content: " "; }
-.printCover[data-print-cover="week"] { --image-position: 50% 55%; }
+.printCover[data-print-cover="week"] { --image-position: 50% 39%; }
 .printCover[data-print-cover="canon"] { --image-position: 55% 56%; }
 .printCover[data-print-cover="journal"] { --image-position: 67% 59%; }
 .printCover[data-print-cover="pilgrimage"] { --image-position: 54% 65%; }
