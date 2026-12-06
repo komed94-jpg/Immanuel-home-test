@@ -1,4 +1,5 @@
 import { Layout } from "@/components/Layout";
+import overview from "@/components/PublicOverview.module.css";
 import { services } from "@/data/immanuel";
 
 const serviceDetails: Record<string, { label: string; body: string }> = {
@@ -152,7 +153,7 @@ function getSlug(href: string) {
 
 export default function ServicesPage() {
   return (
-    <Layout>
+    <Layout polished className={overview.overview}>
       <section className="services-editorial">
         <div className="services-hero-inner">
           <p className="eyebrow">LIFE INTERFACE</p>

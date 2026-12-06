@@ -1,6 +1,7 @@
 import { BibleVideoLibraryLink } from "@/components/BibleVideoLibraryLink";
 import Link from "next/link";
 import { Layout } from "@/components/Layout";
+import overview from "@/components/PublicOverview.module.css";
 
 const contentCards = [
   {
@@ -55,7 +56,7 @@ const contentCards = [
 
 export default function ContentPage() {
   return (
-    <Layout>
+    <Layout polished className={overview.overview}>
       <section className="page-hero compact content-hero">
         <div>
           <p className="eyebrow">Contents</p>

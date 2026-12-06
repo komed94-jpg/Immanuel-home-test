@@ -1,0 +1,97 @@
+@font-face {
+  font-family: "Immanuel Way Heading";
+  src: url("/fonts/immanuel-way-heading.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+.section {
+  font-family: var(--system-font-body);
+  background: #f7f5ee;
+  color: #183b34;
+  padding-block: clamp(52px, 7vw, 96px);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.inner {
+  width: min(1240px, calc(100% - 2 * clamp(20px, 5vw, 80px)));
+  margin-inline: auto;
+}
+
+.heading {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 16px 36px;
+  margin-bottom: clamp(24px, 4vw, 44px);
+}
+
+.heading h2 {
+  margin: 0;
+  font-family: "Immanuel Way Heading", "Noto Serif KR", "Noto Serif CJK KR", AppleMyungjo, Batang, serif;
+  font-size: clamp(2rem, 4.1vw, 3.55rem);
+  font-weight: 600;
+  letter-spacing: -.055em;
+  line-height: 1.25;
+}
+
+.heading p {
+  max-width: 38em;
+  margin: 0;
+  color: #4e6156;
+  line-height: 1.8;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 52px) clamp(18px, 2.7vw, 36px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.grid > li { min-width: 0; }
+.card { display: block; height: 100%; }
+.card:focus-visible { outline: 2px solid #785520; outline-offset: 5px; }
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 8 / 5;
+  border-radius: 6px;
+  background: #e6e7de;
+}
+
+.photo img { object-fit: cover; }
+
+.copy {
+  padding: 15px 2px 20px;
+  border-bottom: 1px solid #c8cdc1;
+}
+
+.copy h3 {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.75vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -.035em;
+}
+
+.card:hover h3 { text-decoration: underline; text-underline-offset: .22em; }
+.copy p { margin: 7px 0 8px; color: #40534a; line-height: 1.7; }
+.copy small { color: #4e6156; font-size: .84rem; line-height: 1.5; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+  .heading { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+}

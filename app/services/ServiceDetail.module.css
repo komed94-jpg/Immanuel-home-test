@@ -1,0 +1,269 @@
+.detail {
+  --service-gutter: clamp(22px, 5vw, 72px);
+  --service-frame: 1240px;
+  --service-radius: 12px;
+  --service-rule: #d9d5ca;
+  --service-accent: #765b32;
+  background: var(--ivory);
+}
+
+.detail > :global(.article-hero) {
+  min-height: clamp(360px, 35vw, 500px);
+  max-height: none;
+  padding: clamp(118px, 10vw, 148px) var(--service-gutter) clamp(52px, 6vw, 84px);
+  background-color: var(--navy);
+}
+
+.detail > :global(.article-hero)::after {
+  height: clamp(44px, 8vw, 108px);
+  background: linear-gradient(180deg, transparent, var(--navy));
+}
+
+.detail :global(.article-hero-overlay) {
+  background: linear-gradient(90deg, #071426ee 0%, #071426bc 50%, #07142671);
+}
+
+.detail :global(.article-hero-content) {
+  width: min(var(--service-frame), 100%);
+  text-align: left;
+}
+
+.detail :global(.article-hero-content) h1 {
+  margin: 10px 0 0;
+  font-size: clamp(2.35rem, 5.1vw, 4.65rem);
+  font-weight: 550;
+  letter-spacing: -.045em;
+  line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+
+.detail :global(.article-hero-content) p {
+  max-width: 36em;
+  margin: 14px 0 0;
+  color: #f4efe4;
+  font-size: clamp(1rem, 1.45vw, 1.16rem);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.detail :global(.article-hero-content) > span {
+  display: block;
+  margin-top: 14px;
+  color: var(--gold-soft);
+  font-size: .9rem;
+  font-weight: 650;
+  line-height: 1.55;
+}
+
+.detail :global(.back-link) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--gold-soft);
+  font-size: .87rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+  text-decoration-color: #f2dfac79;
+}
+
+.detail :global(.back-link):hover {
+  text-decoration-color: currentColor;
+}
+
+.detail :global(.hero-actions) {
+  margin-top: 23px;
+}
+
+.detail :is(:global(.primary-link), :global(.text-action)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border-radius: 11px;
+  padding: 8px 17px;
+  font-size: .92rem;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.detail :global(.article-hero-content) :global(.primary-link) {
+  background: #e6cb8d;
+  color: #12253a;
+}
+
+.detail :global(.article-hero-content) :global(.primary-link):hover {
+  background: var(--gold-soft);
+}
+
+.detail :is(:global(.back-link), :global(.primary-link)):focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 4px;
+}
+
+.detail > :global(.services-section) {
+  margin-top: 0;
+  padding: 12px var(--service-gutter) clamp(54px, 8vw, 100px);
+  background: var(--navy);
+}
+
+.detail :global(.services-grid) {
+  width: min(var(--service-frame), 100%);
+  gap: clamp(14px, 2vw, 24px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.detail :global(.service-tile) {
+  min-height: 0;
+  border-radius: var(--service-radius);
+  padding: clamp(19px, 2.2vw, 28px);
+  background: rgb(255 255 255 / 7%);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.detail :global(.service-tile) small {
+  font-weight: 650;
+}
+
+.detail :global(.service-tile) h2 {
+  margin: 10px 0 8px;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.detail :global(.service-tile) em {
+  color: #e1d9cc;
+}
+
+.detail :global(.request-section) {
+  width: min(var(--service-frame), calc(100% - var(--service-gutter) * 2));
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 80px);
+  padding: clamp(38px, 6vw, 72px) 0 clamp(60px, 9vw, 110px);
+}
+
+.detail :global(.request-intro) > :global(.section-kicker) {
+  margin-bottom: 12px;
+  color: var(--service-accent);
+  font-size: .78rem;
+  font-weight: 650;
+  letter-spacing: .14em;
+  line-height: 1.5;
+}
+
+.detail :global(.request-intro) h2 {
+  margin: 0;
+  font-size: clamp(1.65rem, 3.5vw, 3.25rem);
+  font-weight: 550;
+  letter-spacing: -.035em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.detail :global(.request-intro) h2 + p {
+  max-width: 39em;
+  margin: 14px 0 0;
+  color: #4f5e71;
+  font-size: 1rem;
+  line-height: 1.76;
+  overflow-wrap: anywhere;
+}
+
+.detail :global(.request-form) {
+  min-width: 0;
+  gap: clamp(16px, 2vw, 22px);
+  border-color: var(--service-rule);
+  border-radius: var(--service-radius);
+  background: #fffdfa;
+  padding: clamp(16px, 3.2vw, 36px);
+  box-shadow: none;
+}
+
+.detail :global(.request-form) :where(label, fieldset, input, select, textarea) {
+  min-width: 0;
+}
+
+.detail :global(.request-form) :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  border-color: #b9b8ad;
+  border-radius: 8px;
+}
+
+.detail :global(.request-form) :is(input:not([type="checkbox"], [type="radio"]), select) {
+  min-height: 46px;
+}
+
+.detail :global(.request-form) :is(:global(.request-radio), :global(.request-checkbox)) {
+  min-height: 44px;
+  align-items: center;
+}
+
+.detail :global(.request-form) :is([type="checkbox"], [type="radio"]) {
+  flex: none;
+  margin-top: 0;
+  accent-color: #805e2c;
+}
+
+.detail :global(.new-family-registration-section) {
+  gap: 16px;
+  border-color: var(--service-rule);
+  border-radius: var(--service-radius);
+  padding: clamp(12px, 2.4vw, 22px);
+}
+
+.detail :global(.new-family-study-link) {
+  margin-top: 24px;
+  border-color: #b89b63;
+}
+
+.detail :global(.text-action) {
+  color: #27384b;
+}
+
+.detail :global(.text-action):hover {
+  background: #fffdfa;
+}
+
+.detail :global(.request-submit) {
+  background: var(--navy-soft);
+  color: #fffaf0;
+}
+
+.detail :global(.request-submit):hover:not(:disabled) {
+  background: #20364e;
+}
+
+.detail :global(.request-form) :is(input, select, textarea, :global(.request-submit)):focus-visible,
+.detail :global(.new-family-study-link) a:focus-visible {
+  outline: 2px solid #805e2c;
+  outline-offset: 3px;
+}
+
+@media (max-width: 820px) {
+  .detail :global(.request-section) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 719px) {
+  .detail {
+    --service-gutter: 22px;
+  }
+
+  .detail > :global(.article-hero) {
+    min-height: 0;
+    padding-top: 98px;
+    padding-bottom: 46px;
+  }
+
+  .detail :global(.article-hero-overlay) {
+    background: linear-gradient(90deg, #071426ed 0%, #071426ac 62%, #0714268c);
+  }
+
+  .detail :global(.services-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

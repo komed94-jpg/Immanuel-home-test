@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Layout } from "@/components/Layout";
+import styles from "../PublicResources.module.css";
 import { wayArticles } from "@/data/immanuel";
 import { EventCalendar } from "@/app/components/EventCalendar";
 import { getCurrentMember } from "@/lib/member-auth";
@@ -10,7 +11,7 @@ const article = wayArticles.find((item) => item.slug === "community");
 
 export default async function EventsPage() {
   const member = await getCurrentMember();
-  return <Layout><div className="way-detail-page">
+  return <Layout polished className={styles.resources}><div className="way-detail-page">
     <section className="article-hero" style={{ backgroundImage: `url(${article?.image.url})` }}>
       <div className="article-hero-overlay" /><div className="article-hero-content">
         <Link href="/services" className="back-link">교회 서비스</Link><h1>행사 및 캘린더</h1>

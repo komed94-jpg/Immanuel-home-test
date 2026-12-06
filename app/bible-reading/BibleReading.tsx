@@ -83,7 +83,20 @@ export function BibleReading() {
           {mode === "error" && <button type="button" className="reading-secondary" onClick={() => { setMode("loading"); setNotice(""); void load(); }}>진도 다시 불러오기</button>}
           {(mode === "guest" || mode === "member") && <button className="reading-primary" type="button" onClick={() => void toggleCompleted()} disabled={saving}>{saving ? "저장 중…" : completed.includes(day) ? "읽음 표시 해제" : "이 날 분량 읽음 표시"}</button>}
           {notice && <p className="reading-notice" role="status">{notice}</p>}
-          <div className="reading-controls"><button type="button" disabled={day === 1} onClick={() => { setDay(day - 1); setNotice(""); }}>← 이전</button><label htmlFor="reading-day-select">일차 이동</label><select id="reading-day-select" value={day} onChange={(event) => { setDay(Number(event.target.value)); setNotice(""); }}>{Array.from({ length: READING_DAYS }, (_, index) => <option value={index + 1} key={index + 1}>{index + 1}일차</option>)}</select><button type="button" disabled={day === READING_DAYS} onClick={() => { setDay(day + 1); setNotice(""); }}>다음 →</button></div>
+          <div className="reading-controls">
+            <button type="button" disabled={day === 1} onClick={() => { setDay(day - 1); setNotice(""); }}>
+              ← 이전
+            </button>
+            <button type="button" disabled={day === READING_DAYS} onClick={() => { setDay(day + 1); setNotice(""); }}>
+              다음 →
+            </button>
+            <label htmlFor="reading-day-select">일차 이동</label>
+            <select id="reading-day-select" value={day} onChange={(event) => { setDay(Number(event.target.value)); setNotice(""); }}>
+              {Array.from({ length: READING_DAYS }, (_, index) => index + 1).map((number) => (
+                <option value={number} key={number}>{number}일차</option>
+              ))}
+            </select>
+          </div>
         </section>
         <aside className="reading-progress"><h2>내 읽기 진도</h2><strong>{mode === "loading" ? "…" : completed.length}<small> / {READING_DAYS}일</small></strong><progress value={completed.length} max={READING_DAYS} aria-label="성경읽기 완료 진도" /><p>읽음 표시는 직접 누른 날만 기록됩니다. 지나간 분량도 일차를 선택해 읽을 수 있습니다.</p>{nextUnread && <button type="button" className="reading-secondary" disabled={mode === "loading" || mode === "error"} onClick={() => { setDay(nextUnread); setNotice(""); }}>{nextUnread}일차 이어 읽기</button>}{!nextUnread && mode !== "loading" && <p>365일 읽기를 모두 마쳤습니다.</p>}{mode === "guest" && <p className="reading-account">현재 기록은 이 브라우저에 저장됩니다. 기기를 바꾸어 이어 읽으려면 <Link href="/login?returnTo=/bible-reading">로그인</Link>한 뒤 기록하세요. 로그인 기록과 브라우저 기록은 따로 보관됩니다.</p>}{mode === "member" && <p className="reading-account">로그인 계정에 진도가 저장됩니다.</p>}</aside>
       </div>

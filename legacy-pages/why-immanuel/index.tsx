@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Layout } from "@/components/Layout";
+import overview from "@/components/PublicOverview.module.css";
 
 export default function WhyImmanuelPage() {
   return (
-    <Layout>
+    <Layout polished className={overview.overview}>
       <section className="why-hero">
         <div className="why-visual" />
         <div className="why-copy">

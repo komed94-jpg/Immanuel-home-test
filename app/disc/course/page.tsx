@@ -132,7 +132,7 @@ const lessons = [
 
 export default function DiscCoursePage() {
   return (
-    <Layout>
+    <Layout polished>
       <div className="disc-page disc-course-page">
         <section className="disc-course-hero">
           <Link href="/disc">← DISC 소개와 검사</Link>

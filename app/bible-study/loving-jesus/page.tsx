@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Layout } from "@/components/Layout";
+import styles from "../StudyDetail.module.css";
+import { StudyCover, type CoverSpec } from "../StudyCover";
 import { StudyWorkbook } from "../immanuel-basic/StudyWorkbook";
 import { lovingJesusCourse, lovingJesusLessons, lovingJesusSeries } from "@/lib/loving-jesus-course";
 
@@ -10,11 +12,22 @@ export const metadata: Metadata = {
   description: "말씀으로 예수님과 교제하는 8주 습관 프로젝트",
 };
 
+const lessonCovers = [
+  { theme: "clay", motif: "cross", lines: ["예수님을", "아는 사람"] },
+  { theme: "sage", motif: "book", lines: ["말씀을", "읽는 사람"] },
+  { theme: "ink", motif: "stone", lines: ["반석 위에", "세운 삶"] },
+  { theme: "gold", motif: "question", lines: ["말씀 앞에서", "묻는 사람"] },
+  { theme: "paper", motif: "grace", lines: ["먼저 받은", "사랑"] },
+  { theme: "forest", motif: "page", lines: ["마음에", "기록하다"] },
+  { theme: "sage", motif: "path", lines: ["말씀과", "함께 살기"] },
+  { theme: "clay", motif: "growth", lines: ["작은 순종을", "실천하다"] },
+] satisfies readonly CoverSpec[];
+
 export default async function LovingJesusStudyPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const { page } = await searchParams;
   const startPageKey = page && lovingJesusCourse.pages.some((item) => item.key === page) ? page : undefined;
 
-  return <Layout>
+  return <Layout polished className={styles.course}>
     <section className="loving-jesus-hero">
       <Image src="/images/loving-jesus/open-bible.jpg" alt="빛이 비치는 자리 위에 펼쳐진 성경" fill priority sizes="100vw" />
       <div className="loving-jesus-hero-overlay" />
@@ -24,6 +37,7 @@ export default async function LovingJesusStudyPage({ searchParams }: { searchPar
         <h1>예수님을 사랑한다고 말했다</h1>
         <p>{lovingJesusSeries.subtitle}. 예수님을 사랑한다는 고백을 말씀을 읽고, 묻고, 기록하고, 순종하는 생활로 옮겨 갑니다.</p>
         <div className="loving-jesus-loop">{lovingJesusSeries.habitLoop.map((item) => <span key={item}>{item}</span>)}</div>
+        <div className="hero-actions"><Link href="#loving-course-lessons-title" className="primary-link">8주 과정 보기</Link></div>
       </div>
     </section>
 
@@ -58,8 +72,13 @@ export default async function LovingJesusStudyPage({ searchParams }: { searchPar
     <section className="study-section loving-course-lessons" aria-labelledby="loving-course-lessons-title">
       <div className="study-section-heading"><p className="section-kicker">EIGHT WEEKS</p><h2 id="loving-course-lessons-title">강의와 실습이 교차합니다.</h2><p>주 1회 70–90분 모임과 매일 10–20분 개인 훈련으로, 네 가지 습관을 한 단계씩 쌓습니다.</p></div>
       <div className="loving-lesson-grid">
-        {lovingJesusLessons.map((lesson) => <Link href={`/bible-study/loving-jesus?page=week-${lesson.number}-read#study-content`} className="loving-lesson-card" key={lesson.number}>
-          <span>{String(lesson.number).padStart(2, "0")}</span><small>{lesson.kind} · {lesson.duration}</small><h3>{lesson.title}</h3><p>{lesson.keyTruth}</p><strong>{lesson.kind === "강의" ? "말씀 배우기" : "말씀 실습하기"} →</strong>
+        {lovingJesusLessons.map((lesson) => <Link href={`/bible-study/loving-jesus?page=week-${lesson.number}-read#study-content`} className={`loving-lesson-card ${styles.lessonCard}`} key={lesson.number}>
+          <div className={styles.lessonImage}>
+            <StudyCover {...lessonCovers[lesson.number - 1]} />
+          </div>
+          <div className={styles.lessonCopy}>
+            <small><span className={styles.lessonNumber}>{String(lesson.number).padStart(2, "0")}</span>{lesson.kind} · {lesson.duration}</small><h3>{lesson.title}</h3><p>{lesson.keyTruth}</p><strong>{lesson.kind === "강의" ? "말씀 배우기" : "말씀 실습하기"} →</strong>
+          </div>
         </Link>)}
       </div>
     </section>
