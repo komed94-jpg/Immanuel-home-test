@@ -107,3 +107,59 @@
   .label { margin-bottom: .35rem; font-size: .60rem; }
   .cover[data-jacket] .art { opacity: .9; }
 }
+
+/* Catalogue jackets have live Korean type on a dedicated paper block, never over a busy print. */
+.printCover { 
+  position: absolute; inset: 0; overflow: hidden; container-type: inline-size;
+  background: #f0ebe0; isolation: isolate; --page: #f0ebe0; --type: #252823;
+  --hair: #aa9b81; --plate-top: 0%; --plate-side: 52%;
+}
+.printArt, .printPane { position: absolute; }
+.printArt { inset: var(--plate-top) 0 0 var(--plate-side); z-index: 0; }
+.printArt img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: var(--image-position, 50% 54%); }
+.printPane {
+  inset: 0 auto 0 0; width: var(--plate-side); z-index: 1;
+  padding: 6.5cqi 5.6cqi; display: flex; flex-direction: column; justify-content: space-between;
+  color: var(--type); background: var(--page);
+}
+.printLabel { 
+  font: 500 clamp(.63rem, 2.5cqi, .88rem)/1.5 "Noto Sans KR Variable", "Noto Sans CJK KR", sans-serif; 
+  letter-spacing: 0; width: fit-content; word-break: keep-all;
+  border-block-start: 1px solid var(--hair); padding-top: 1.38cqi;
+}
+.printTitle { 
+  font: 610 clamp(1.125rem, 7.7cqi, 3.8rem)/1.21 "Noto Serif KR Variable", "Noto Serif CJK KR", Batang, serif;
+  letter-spacing: -.018em; word-break: keep-all; overflow-wrap: anywhere;
+}
+.printTitle span { display: block; }
+.printTitleLong { font-size: clamp(.96rem, 5.1cqi, 2.55rem); line-height: 1.26; }
+
+.printCover[data-print-cover="week"] { --page: #262429; --type: #f5ebd9; --hair: #b9996f; --plate-side: 0%; --plate-top: 48%; --image-position: 48% 50%; }
+.printCover[data-print-cover="week"] .printPane { inset: 0 0 auto; width: 100%; height: 48%; padding-block: 4.2cqi 3.6cqi; }
+.printCover[data-print-cover="week"] .printTitle { font-size: clamp(1.02rem, 6.15cqi, 3.1rem); }
+.printCover[data-print-cover="week"] .printTitle span { display: inline; }
+.printCover[data-print-cover="week"] .printTitle span + span::before { content: " "; }
+
+.printCover[data-print-cover="canon"] { --page: #e8e4d6; --plate-side: 43%; --image-position: 56% 47%; }
+.printCover[data-print-cover="canon"] .printPane { padding-inline-end: 2.5cqi; }
+.printCover[data-print-cover="canon"] .printTitle { font-size: clamp(1.08rem, 7.55cqi, 3.45rem); }
+
+.printCover[data-print-cover="journal"] { --page: #f0e6d7; --plate-side: 53%; --image-position: 60% 56%; }
+
+.printCover[data-print-cover="pilgrimage"] { --page: #29352b; --type: #f2e9d4; --hair: #9c9b7a; --plate-side: 48%; --image-position: 56% 62%; }
+.printCover[data-print-cover="pilgrimage"] .printTitle { font-size: clamp(1rem, 6.75cqi, 3.15rem); }
+
+.printCover[data-print-cover="discern"] { --page: #eee7d8; --hair: #9d6251; --image-position: 49% 56%; }
+.printCover[data-print-cover="discern"] .printArt { inset: 0 48% 0 0; }
+.printCover[data-print-cover="discern"] .printPane { inset: 0 0 0 52%; width: 48%; }
+.printCover[data-print-cover="discern"] .printTitle { font-size: clamp(1.05rem, 6.9cqi, 3.15rem); }
+
+.printCover[data-print-cover="first"] { --plate-side: 60%; --page: #ece6da; --hair: #8d8a88; --image-position: 62% 52%; }
+.printCover[data-print-cover="second"] { --plate-side: 60%; --page: #f0e5d9; --hair: #a57671; --image-position: 54% 48%; }
+.printCover[data-print-cover="stages"] { --plate-side: 54%; --page: #e5e6db; --hair: #8c947c; --image-position: 55% 58%; }
+.printCover[data-print-cover="stages"] .printTitle { font-size: clamp(1rem, 6.6cqi, 3.15rem); }
+
+@container (width < 290px) {
+  .printPane { padding-inline: 4.8cqi 3.5cqi; }
+  .printCover[data-print-cover="week"] .printPane { padding-block: 3.5cqi 3.1cqi; }
+}

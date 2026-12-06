@@ -198,6 +198,23 @@ export const courseCovers = {
 } satisfies Record<string, CoverSpec>;
 
 export function StudyCover({ theme, motif, lines, detail, jacket, label, compact = false }: CoverSpec) {
+  if (jacket) {
+    return (
+      <div className={styles.printCover} data-study-cover={motif} data-jacket={jacket} data-print-cover={jacket} aria-hidden="true">
+        <div className={styles.printArt}>
+          {/* Decorative artwork; the owning link already exposes the exact title. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/images/study-prints/${jacket}.webp`} alt="" width={740} height={491} decoding="async" />
+        </div>
+        <div className={styles.printPane}>
+          {label && <span className={styles.printLabel}>{label}</span>}
+          <div className={`${styles.printTitle} ${compact ? styles.printTitleLong : ""}`}>
+            {lines.map((line) => <span key={line}>{line}</span>)}
+          </div>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className={`${styles.cover} ${styles[theme]}`} data-study-cover={motif} data-jacket={jacket} aria-hidden="true">
       <div className={styles.copy}>
