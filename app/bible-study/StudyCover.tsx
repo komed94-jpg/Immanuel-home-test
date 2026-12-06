@@ -187,13 +187,13 @@ export type CoverSpec = {
 const seriesTitle = ["그럼에도 불구하고,", "여전히 하나님은", "나를 사랑하신다"] as const;
 
 export const courseCovers = {
-  sunday: { jacket: "week", theme: "ink", motif: "dawn", lines: ["주일은 무엇을", "하는 날인가"], detail: "부활 · 말씀 · 교제 · 섬김", label: "5과 · 학생용" },
+  sunday: { jacket: "week", theme: "ink", motif: "dawn", lines: ["주일은", "무엇을 하는", "날인가"], detail: "부활 · 말씀 · 교제 · 섬김", label: "5과 · 학생용" },
   reading: { jacket: "canon", theme: "sage", motif: "book", lines: ["성경읽기"], detail: "창세기부터 요한계시록까지", label: "365일 · 66권" },
   practice: { jacket: "journal", theme: "clay", motif: "page", lines: ["예수님을", "사랑한다고", "말했다"], detail: "읽기 · 질문 · 기록 · 순종", label: "8주 말씀 습관" },
   way: { jacket: "pilgrimage", theme: "forest", motif: "path", lines: ["임마누엘의 길"], detail: "우리와 함께하시는 하나님", label: "12개 신앙고백" },
   discernment: { jacket: "discern", theme: "gold", motif: "lenses", lines: ["분별에서", "사랑으로"], detail: "정죄가 아닌 사랑의 분별", label: "10과 성경공부" },
-  grace: { jacket: "first", theme: "paper", motif: "grace", lines: seriesTitle, detail: "행위가 아니라 사랑 위에", label: "제자훈련 1권 · 8과", compact: true },
-  beloved: { jacket: "second", theme: "clay", motif: "embrace", lines: seriesTitle, detail: "아버지의 시선으로 나를 보다", label: "제자훈련 2권 · 8과", compact: true },
+  grace: { jacket: "first", theme: "paper", motif: "grace", lines: seriesTitle, detail: "행위가 아니라 사랑 위에", label: "1권 · 은혜", compact: true },
+  beloved: { jacket: "second", theme: "clay", motif: "embrace", lines: seriesTitle, detail: "아버지의 시선으로 나를 보다", label: "2권 · 회복", compact: true },
   growth: { jacket: "stages", theme: "sage", motif: "growth", lines: ["사람이 어떻게", "변화되는가"], detail: "인식에서 사명 회복까지", label: "성장과 제자훈련" },
 } satisfies Record<string, CoverSpec>;
 
@@ -204,7 +204,7 @@ export function StudyCover({ theme, motif, lines, detail, jacket, label, compact
         <div className={styles.printArt}>
           {/* Decorative artwork; the owning link already exposes the exact title. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/images/study-prints/${jacket}.webp`} alt="" width={740} height={491} decoding="async" />
+          <img src={`/images/study-prints/${jacket}.webp`} alt="" width={740} height={491} loading="lazy" decoding="async" />
         </div>
         <div className={styles.printPane}>
           {label && <span className={styles.printLabel}>{label}</span>}

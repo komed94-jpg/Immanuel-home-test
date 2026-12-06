@@ -108,77 +108,138 @@
   .cover[data-jacket] .art { opacity: .9; }
 }
 
-/* Catalogue jackets have live Korean type on a dedicated paper block, never over a busy print. */
+/* The artwork and live title have their own spaces, like a printed book jacket. */
 .printCover {
-  position: absolute; inset: 0; overflow: hidden; container-type: inline-size;
-  background: #f0ebe0; isolation: isolate; --page: #f0ebe0; --type: #252823;
-  --hair: #aa9b81; --plate-top: 0%; --plate-side: 52%;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, var(--panel, 47%)) minmax(0, 1fr);
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--page, #f0ebe0);
+  color: var(--type, #252823);
+  --hair: #9e8d72;
 }
-.printArt, .printPane { position: absolute; }
-.printArt { inset: var(--plate-top) 0 0 var(--plate-side); z-index: 0; }
-.printArt img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: var(--image-position, 50% 54%); }
+
+.printArt {
+  position: relative;
+  grid-area: 1 / 2;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--page, #f0ebe0);
+}
+
+.printArt img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--image-position, 50% 50%);
+}
+
 .printPane {
-  inset: 0 auto 0 0; width: var(--plate-side); z-index: 1;
-  padding: 6.5cqi 5.6cqi; display: flex; flex-direction: column; justify-content: space-between;
-  color: var(--type); background: var(--page);
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: space-between;
+  min-width: 0;
+  min-height: 0;
+  padding: 5.3cqi 4.7cqi;
 }
+
 .printLabel {
-  font: 500 clamp(.63rem, 2.5cqi, .88rem)/1.5 "Noto Sans KR Variable", "Noto Sans CJK KR", sans-serif;
-  letter-spacing: 0; width: fit-content; word-break: keep-all;
-  border-block-start: 1px solid var(--hair); padding-top: 1.38cqi;
+  width: fit-content;
+  border-block-start: 1px solid var(--hair);
+  padding-top: 1.2cqi;
+  font: 550 clamp(.625rem, 2.84cqi, .875rem)/1.45 "Noto Sans KR Variable", "Noto Sans CJK KR", sans-serif;
+  word-break: keep-all;
 }
+
 .printTitle {
-  font: 610 clamp(1.125rem, 7.7cqi, 3.8rem)/1.21 "Noto Serif KR Variable", "Noto Serif CJK KR", Batang, serif;
-  letter-spacing: -.018em; word-break: keep-all; overflow-wrap: anywhere;
+  font: 610 clamp(1.04rem, 6.9cqi, 3.15rem)/1.24 "Noto Serif KR Variable", "Noto Serif CJK KR", Batang, serif;
+  letter-spacing: -.025em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 .printTitle span { display: block; }
-.printTitleLong { font-size: clamp(.96rem, 5.1cqi, 2.55rem); line-height: 1.26; }
 
-.printCover[data-print-cover="week"] { --page: #262429; --type: #f5ebd9; --hair: #b9996f; --plate-side: 0%; --plate-top: 48%; --image-position: 48% 50%; }
-.printCover[data-print-cover="week"] .printPane { inset: 0 0 auto; width: 100%; height: 48%; padding-block: 4.2cqi 3.6cqi; }
-.printCover[data-print-cover="week"] .printTitle { font-size: clamp(1.02rem, 6.15cqi, 3.1rem); }
-.printCover[data-print-cover="week"] .printTitle span { display: inline; }
-.printCover[data-print-cover="week"] .printTitle span + span::before { content: " "; }
-
-.printCover[data-print-cover="canon"] { --page: #e8e4d6; --plate-side: 43%; --image-position: 56% 47%; }
-.printCover[data-print-cover="canon"] .printPane { padding-inline-end: 2.5cqi; }
-.printCover[data-print-cover="canon"] .printTitle { font-size: clamp(1.08rem, 7.55cqi, 3.45rem); }
-
-.printCover[data-print-cover="journal"] { --page: #f0e6d7; --plate-side: 53%; --image-position: 60% 56%; }
-
-.printCover[data-print-cover="pilgrimage"] { --page: #29352b; --type: #f2e9d4; --hair: #9c9b7a; --plate-side: 48%; --image-position: 56% 62%; }
-.printCover[data-print-cover="pilgrimage"] .printTitle { font-size: clamp(1rem, 6.75cqi, 3.15rem); }
-
-.printCover[data-print-cover="discern"] { --page: #eee7d8; --hair: #9d6251; --image-position: 49% 56%; }
-.printCover[data-print-cover="discern"] .printArt { inset: 0 48% 0 0; }
-.printCover[data-print-cover="discern"] .printPane { inset: 0 0 0 52%; width: 48%; }
-.printCover[data-print-cover="discern"] .printTitle { font-size: clamp(1.05rem, 6.9cqi, 3.15rem); }
-
-.printCover[data-print-cover="first"] { --plate-side: 60%; --page: #ece6da; --hair: #8d8a88; --image-position: 62% 52%; }
-.printCover[data-print-cover="second"] { --plate-side: 60%; --page: #f0e5d9; --hair: #a57671; --image-position: 54% 48%; }
-.printCover[data-print-cover="stages"] { --plate-side: 54%; --page: #e5e6db; --hair: #8c947c; --image-position: 55% 58%; }
-.printCover[data-print-cover="stages"] .printTitle { font-size: clamp(1rem, 6.6cqi, 3.15rem); }
-
-@container (width < 290px) {
-  .printPane { padding-inline: 4.8cqi 3.5cqi; }
-  .printCover[data-print-cover="week"] .printPane { padding-block: 3.5cqi 3.1cqi; }
+.printTitleLong {
+  font-size: clamp(.89rem, 4.72cqi, 2.1rem);
+  line-height: 1.31;
 }
 
-/* Preserve the complete narrative in the reception and transformation scenes. */
-.printCover[data-print-cover="first"] { --plate-side: 0%; --plate-top: 51%; --image-position: 50% 62%; }
-.printCover[data-print-cover="first"] .printPane { inset: 0 0 auto; width: 100%; height: 51%; padding-block: 3.8cqi 3cqi; }
-.printCover[data-print-cover="first"] .printTitle { font-size: clamp(.91rem, 5.25cqi, 2.55rem); }
-.printCover[data-print-cover="first"] .printTitle span { display: inline; }
-.printCover[data-print-cover="first"] .printTitle span + span::before { content: " "; }
+.printCover[data-print-cover="week"] {
+  --page: #262429;
+  --type: #f5ebd9;
+  --hair: #c4a278;
+  --panel: 43%;
+  --image-position: 50% 50%;
+}
+.printCover[data-print-cover="week"] .printTitle { font-size: clamp(1.03rem, 6.55cqi, 3rem); }
 
-.printCover[data-print-cover="stages"] { --plate-side: 0%; --plate-top: 46%; --image-position: 50% 29%; }
-.printCover[data-print-cover="stages"] .printPane { inset: 0 0 auto; width: 100%; height: 46%; padding-block: 3.8cqi 3cqi; }
-.printCover[data-print-cover="stages"] .printTitle { font-size: clamp(1rem, 5.85cqi, 2.9rem); }
+.printCover[data-print-cover="canon"] {
+  --page: #e8e4d6;
+  --panel: 40%;
+  --image-position: 52% 54%;
+}
+
+.printCover[data-print-cover="journal"] {
+  --page: #f0e6d7;
+  --panel: 46%;
+  --image-position: 65% 58%;
+}
+
+.printCover[data-print-cover="pilgrimage"] {
+  --page: #29352b;
+  --type: #f2e9d4;
+  --hair: #aaa685;
+  --panel: 43%;
+  --image-position: 52% 64%;
+}
+
+.printCover[data-print-cover="discern"] {
+  grid-template-columns: minmax(0, 57%) minmax(0, 1fr);
+  --page: #eee7d8;
+  --hair: #9d6251;
+  --image-position: 49% 60%;
+}
+.printCover[data-print-cover="discern"] .printArt { grid-area: 1 / 1; }
+.printCover[data-print-cover="discern"] .printPane { grid-area: 1 / 2; }
+.printCover[data-print-cover="discern"] .printTitle { font-size: clamp(1rem, 6.45cqi, 3rem); }
+
+/* Same title and layout, but the volumes have their own inks and scenes. */
+.printCover[data-print-cover="first"] {
+  --panel: 51%;
+  --page: #e8e6e1;
+  --hair: #767d89;
+  --image-position: 51% 62%;
+}
+
+.printCover[data-print-cover="second"] {
+  --panel: 51%;
+  --page: #f0e5d9;
+  --hair: #9c6964;
+  --image-position: 53% 49%;
+}
+
+/* A wide strip keeps all the stages in the same frame. */
+.printCover[data-print-cover="stages"] {
+  grid-template: minmax(0, 40%) minmax(0, 1fr) / minmax(0, 1fr);
+  --page: #e5e6db;
+  --hair: #767f68;
+  --image-position: 50% 30%;
+}
+.printCover[data-print-cover="stages"] .printPane {
+  grid-area: 1 / 1;
+  padding-block: 2.8cqi 2.3cqi;
+}
+.printCover[data-print-cover="stages"] .printArt { grid-area: 2 / 1; }
+.printCover[data-print-cover="stages"] .printTitle { font-size: clamp(1rem, 5.75cqi, 2.85rem); }
 .printCover[data-print-cover="stages"] .printTitle span { display: inline; }
 .printCover[data-print-cover="stages"] .printTitle span + span::before { content: " "; }
-.printCover[data-print-cover="week"] { --image-position: 50% 39%; }
-.printCover[data-print-cover="canon"] { --image-position: 55% 56%; }
-.printCover[data-print-cover="journal"] { --image-position: 67% 59%; }
-.printCover[data-print-cover="pilgrimage"] { --image-position: 54% 65%; }
-.printCover[data-print-cover="discern"] { --image-position: 48% 60%; }
-.printCover[data-print-cover="second"] { --image-position: 52% 47%; }
+
+@container (width < 290px) {
+  .printPane { padding-inline: 4.2cqi 3.1cqi; }
+}
