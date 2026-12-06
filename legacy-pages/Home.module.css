@@ -76,7 +76,7 @@
 .hero h1 {
   margin: 0;
   color: #fffdf5;
-  font-family: "Immanuel Hero", var(--site-font-display);
+  font-family: "Immanuel Hero", "Noto Serif KR", "Noto Serif CJK KR", "AppleMyungjo", Batang, serif;
   font-size: clamp(2.75rem, 4.45vw, 4.3rem);
   font-weight: 500;
   letter-spacing: -.045em;
@@ -158,6 +158,28 @@
   .dock svg { width: 19px; height: 19px; flex: 0 0 auto; }
   .impact .shell { grid-template-columns: 1fr; gap: 15px; }
   .footer .shell { flex-wrap: wrap; gap: 6px 20px; }
+}
+
+/* Preserve the live hero’s narrow-screen title and paired buttons. */
+@media (max-width: 520px) {
+  .heroInner { width: calc(100% - 48px); }
+  .hero h1 { font-size: clamp(1.6rem, 7.4vw, 2.4rem); }
+  .intro { line-height: 1.75; }
+  .heroActions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 21rem);
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .heroActions a {
+    min-height: 44px;
+    padding-inline: 9px;
+    font-size: .8125rem;
+    text-align: center;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
 }
 
 @media (max-width: 24rem) {
