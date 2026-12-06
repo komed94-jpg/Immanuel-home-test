@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { dailyWords } from "@/db/schema";
 import { getDailyWordSeed, getPublishDateKst } from "@/lib/daily-word";
@@ -9,6 +9,7 @@ export async function ensureAutomaticWord(publishedOn = getPublishDateKst()) {
     .select({
       id: dailyWords.id,
       source: dailyWords.source,
+      scripture: dailyWords.scripture,
       revisedKoreanText: dailyWords.revisedKoreanText,
       newKoreanTranslationText: dailyWords.newKoreanTranslationText,
       nivText: dailyWords.nivText,
@@ -19,7 +20,7 @@ export async function ensureAutomaticWord(publishedOn = getPublishDateKst()) {
 
   if (existing) {
     const seed = getDailyWordSeed(publishedOn);
-    const translations = existing.source === "automatic" ? {
+    const translations = existing.source === "automatic" && existing.scripture === seed.scripture ? {
       revisedKoreanText: existing.revisedKoreanText || seed.revisedKoreanText || null,
       newKoreanTranslationText: existing.newKoreanTranslationText || seed.newKoreanTranslationText || null,
       nivText: existing.nivText || seed.nivText || null,
@@ -29,7 +30,15 @@ export async function ensureAutomaticWord(publishedOn = getPublishDateKst()) {
       translations.newKoreanTranslationText !== existing.newKoreanTranslationText ||
       translations.nivText !== existing.nivText
     )) {
-      await db.update(dailyWords).set(translations).where(eq(dailyWords.id, existing.id));
+      await db.update(dailyWords).set({
+        revisedKoreanText: sql`coalesce(nullif(${dailyWords.revisedKoreanText}, ''), ${translations.revisedKoreanText})`,
+        newKoreanTranslationText: sql`coalesce(nullif(${dailyWords.newKoreanTranslationText}, ''), ${translations.newKoreanTranslationText})`,
+        nivText: sql`coalesce(nullif(${dailyWords.nivText}, ''), ${translations.nivText})`,
+      }).where(and(
+        eq(dailyWords.id, existing.id),
+        eq(dailyWords.source, "automatic"),
+        eq(dailyWords.scripture, seed.scripture),
+      ));
     }
     return { created: false, id: existing.id, publishedOn };
   }
