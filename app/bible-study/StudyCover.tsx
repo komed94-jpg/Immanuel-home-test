@@ -119,33 +119,62 @@ const motifs = {
   </>,
 } satisfies Record<string, ReactNode>;
 
-// The jacket marks use the numerical structure of each course.
+// Cover plates are original, intentionally flat two-ink artwork.
 const jacketMarks = {
-  week: Array.from({ length: 7 }, (_, day) => (
-    <rect key={day} x={12 + day * 31} y={day === 0 ? 24 : 84} width="23"
-      height={day === 0 ? 182 : 122} fill={day === 0 ? "var(--accent)" : "var(--soft)"} />
-  )),
-  canon: Array.from({ length: 66 }, (_, book) => (
-    <path key={book} d={`M${6 + book * 3.4} ${book < 39 ? 22 : 60}v146`}
-      strokeWidth={book % 5 === 0 ? 2.5 : 1.2} />
-  )),
-  journal: Array.from({ length: 8 }, (_, week) => (
-    <g key={week} transform={`translate(0 ${24 + week * 25})`}>
-      <path d="M12 0h200" opacity=".45" strokeWidth="1" />
-      <path d={`M${24 + week * 18} -6v12`} strokeWidth="5" />
-    </g>
-  )),
-  discern: <>
-    <path d="M28 20v196M58 20v196M88 20v196" strokeWidth="2" />
-    <path d="M118 20v196m0-99c0-54 34-93 96-93m-96 93c0 55 34 96 96 96"
-      strokeWidth="5" />
+  week: <>
+    <path className={styles.secondary} d="M9 176h222M9 193h222M9 210h222" strokeWidth="1" />
+    <circle cx="126" cy="90" r="52" className={styles.wash} />
+    <path d="M50 189v-37a76 76 0 0 1 152 0v37" className={styles.field} />
+    <path d="M83 188v-34a43 43 0 0 1 86 0v34" className={styles.void} />
+    <path d="M9 190h222" strokeWidth="2" />
   </>,
-  first: <text x="120" y="200" textAnchor="middle">I</text>,
-  second: <text x="120" y="200" textAnchor="middle">II</text>,
-  stages: Array.from({ length: 8 }, (_, stage) => (
-    <path key={stage} d={`M14 ${210 - stage * 9} Q${100 + stage * 8} 174 218 ${144 - stage * 18}`}
-      strokeWidth={stage === 7 ? 4 : 1.6} />
-  )),
+  canon: <>
+    <path d="M36 58c39-12 69-6 84 13 16-19 47-25 84-13v118c-38-10-65-4-84 12-20-16-47-22-84-12Z" className={styles.field} />
+    <path d="M120 72v114M52 87q29-7 50 8m-50 16q29-7 50 8m36-24q21-15 50-8m-50 32q21-15 50-8" className={styles.cut} />
+    <path d="M157 57h15v88l-8-7-7 7Z" className={styles.wash} />
+    <path d="M36 196h168M36 204h168" className={styles.secondary} />
+  </>,
+  journal: <>
+    <path d="M53 57h138v134H53Z" className={styles.field} transform="rotate(-10 53 57)" />
+    <path d="M63 51h119v139H63Z" className={styles.void} strokeWidth="2" />
+    <path d="M83 75h79m-79 25h79m-79 25h79m-79 25h79m-79 25h79" className={styles.secondary} />
+    <path d="M125 170l56-78 12 9-56 78-18 10Z" className={styles.wash} />
+  </>,
+  pilgrimage: <>
+    <path className={styles.secondary} d="M9 49h222M9 82h222M9 115h222M9 148h222M9 181h222" />
+    <path d="M168 46h58v153h-58Z" className={styles.field} />
+    <path d="M187 66h21v114h-21Z" className={styles.void} />
+    <path d="M25 221C26 156 115 210 124 141s24-63 74-64" fill="none" strokeWidth="3" />
+    <circle cx="26" cy="221" r="5" className={styles.wash} />
+  </>,
+  discern: <>
+    <path d="M42 38v165m17-165v165m17-165v165" className={styles.secondary} />
+    <path d="M85 91c37 1 57-11 82-49a59 59 0 0 1 0 118c-25-38-45-50-82-49Z" className={styles.field} />
+    <path d="M87 101h83" strokeWidth="3" />
+    <path d="M171 102c0-21 17-37 36-37-4 18-16 33-36 37Z" className={styles.wash} />
+    <path d="M171 102c0 21 17 37 36 37-4-18-16-33-36-37Z" className={styles.wash} />
+  </>,
+  first: <>
+    <path d="M37 207h174" className={styles.secondary} />
+    <path d="M61 207v-86a65 65 0 0 1 130 0v86" className={styles.field} />
+    <path d="M83 207v-80a43 43 0 0 1 86 0v80" className={styles.void} />
+    <path d="M126 118v71m-24-49h48" strokeWidth="4" />
+    <path d="M103 199h46" strokeWidth="2" />
+  </>,
+  second: <>
+    <path d="M38 201V85a55 55 0 0 1 110 0v116" className={styles.field} />
+    <path d="M99 201V85a55 55 0 0 1 110 0v116" className={styles.wash} />
+    <path d="M73 201v-86a51 51 0 0 1 102 0v86" className={styles.void} />
+    <circle cx="124" cy="129" r="14" className={styles.field} />
+    <path d="M103 183v-17a21 21 0 0 1 42 0v17" className={styles.field} />
+    <path d="M28 201h191" />
+  </>,
+  stages: <>
+    <path d="M32 206h24v-19h23v-19h23v-19h23v-19h23v-19h23V92h23V73h23" strokeWidth="3" />
+    <path d="M69 205c66-12 104-65 106-123" fill="none" strokeWidth="2.5" />
+    <path d="M174 99c-24-3-35-19-34-40 23 7 35 22 34 40Zm3-13c1-25 16-44 40-47-3 25-19 43-40 47Z" className={styles.wash} />
+    <path d="M152 143c-23-2-34-13-39-33 22 2 35 15 39 33Zm6-4c10-19 29-28 48-23-12 18-27 25-48 23Z" className={styles.field} />
+  </>,
 };
 
 export type CoverSpec = {
@@ -153,26 +182,30 @@ export type CoverSpec = {
   motif: keyof typeof motifs;
   lines: readonly string[];
   detail?: string;
-  largeTitle?: boolean;
+  label?: string;
+  compact?: boolean;
   jacket?: keyof typeof jacketMarks;
 };
 
+const seriesTitle = ["그럼에도 불구하고,", "여전히 하나님은", "나를 사랑하신다"] as const;
+
 export const courseCovers = {
-  sunday: { jacket: "week", theme: "ink", motif: "dawn", lines: ["주일의", "시작"], detail: "부활 · 예배 · 섬김" },
-  reading: { jacket: "canon", theme: "sage", motif: "book", lines: ["365"], detail: "창세기부터 요한계시록까지", largeTitle: true },
-  practice: { jacket: "journal", theme: "clay", motif: "page", lines: ["읽고, 묻고", "기록하고", "순종하기"], detail: "말씀 습관 · 8주" },
-  way: { theme: "forest", motif: "path", lines: ["함께하시는", "하나님"], detail: "열두 신앙고백" },
-  discernment: { jacket: "discern", theme: "gold", motif: "lenses", lines: ["분별에서", "사랑으로"], detail: "잣대를 내려놓고" },
-  grace: { jacket: "first", theme: "paper", motif: "grace", lines: ["은혜로", "다시 서다"], detail: "제자훈련 1권" },
-  beloved: { jacket: "second", theme: "clay", motif: "embrace", lines: ["아버지의", "품으로"], detail: "제자훈련 2권" },
-  growth: { jacket: "stages", theme: "sage", motif: "growth", lines: ["변화의", "여덟 걸음"], detail: "인식에서 사명 회복까지" },
+  sunday: { jacket: "week", theme: "ink", motif: "dawn", lines: ["주일은 무엇을", "하는 날인가"], detail: "부활 · 말씀 · 교제 · 섬김", label: "5과 · 학생용" },
+  reading: { jacket: "canon", theme: "sage", motif: "book", lines: ["성경읽기"], detail: "창세기부터 요한계시록까지", label: "365일 · 66권" },
+  practice: { jacket: "journal", theme: "clay", motif: "page", lines: ["예수님을", "사랑한다고", "말했다"], detail: "읽기 · 질문 · 기록 · 순종", label: "8주 말씀 습관" },
+  way: { jacket: "pilgrimage", theme: "forest", motif: "path", lines: ["임마누엘의 길"], detail: "우리와 함께하시는 하나님", label: "12개 신앙고백" },
+  discernment: { jacket: "discern", theme: "gold", motif: "lenses", lines: ["분별에서", "사랑으로"], detail: "정죄가 아닌 사랑의 분별", label: "10과 성경공부" },
+  grace: { jacket: "first", theme: "paper", motif: "grace", lines: seriesTitle, detail: "행위가 아니라 사랑 위에", label: "제자훈련 1권 · 8과", compact: true },
+  beloved: { jacket: "second", theme: "clay", motif: "embrace", lines: seriesTitle, detail: "아버지의 시선으로 나를 보다", label: "제자훈련 2권 · 8과", compact: true },
+  growth: { jacket: "stages", theme: "sage", motif: "growth", lines: ["사람이 어떻게", "변화되는가"], detail: "인식에서 사명 회복까지", label: "성장과 제자훈련" },
 } satisfies Record<string, CoverSpec>;
 
-export function StudyCover({ theme, motif, lines, detail, jacket, largeTitle = false }: CoverSpec) {
+export function StudyCover({ theme, motif, lines, detail, jacket, label, compact = false }: CoverSpec) {
   return (
     <div className={`${styles.cover} ${styles[theme]}`} data-study-cover={motif} data-jacket={jacket} aria-hidden="true">
       <div className={styles.copy}>
-        <div className={`${styles.title}${largeTitle ? ` ${styles.largeTitle}` : ""}`}>
+        {label && <span className={styles.label}>{label}</span>}
+        <div className={`${styles.title}${compact ? ` ${styles.compactTitle}` : ""}`}>
           {lines.map((line) => <span className={styles.line} key={line}>{line}</span>)}
         </div>
         {detail && <span className={styles.detail}>{detail}</span>}

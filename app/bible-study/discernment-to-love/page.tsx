@@ -68,7 +68,7 @@ export default async function DiscernmentToLovePage({
       </div>
       <div className="study-material-grid">
         <article className={`study-material-card ${styles.lessonCard}`}>
-          <div className={styles.lessonImage}><StudyCover theme="gold" motif="lenses" lines={["분별과", "자유"]} /></div>
+          <div className={styles.lessonImage}><StudyCover theme="gold" motif="lenses" lines={["분별은 정죄가 아니라 자유를 위한 것이다"]} label="1과" compact /></div>
           <div className={styles.lessonCopy}>
           <small>1과</small>
           <h3>분별은 정죄가 아니라 자유를 위한 것이다</h3>
@@ -77,7 +77,7 @@ export default async function DiscernmentToLovePage({
           </div>
         </article>
         <article className={`study-material-card ${styles.lessonCard}`}>
-          <div className={styles.lessonImage}><StudyCover theme="sage" motif="frames" lines={["체험을", "살피다"]} /></div>
+          <div className={styles.lessonImage}><StudyCover theme="sage" motif="frames" lines={["체험으로 판단할 수 없습니다"]} label="2과" compact /></div>
           <div className={styles.lessonCopy}>
           <small>2과</small>
           <h3>체험으로 판단할 수 없습니다</h3>
@@ -86,7 +86,7 @@ export default async function DiscernmentToLovePage({
           </div>
         </article>
         <article className={`study-material-card ${styles.lessonCard}`}>
-          <div className={styles.lessonImage}><StudyCover theme="paper" motif="question" lines={["모양 너머", "살피다"]} /></div>
+          <div className={styles.lessonImage}><StudyCover theme="paper" motif="question" lines={["신앙생활의 모양으로 판단할 수 없습니다"]} label="3과" compact /></div>
           <div className={styles.lessonCopy}>
           <small>3과</small>
           <h3>신앙생활의 모양으로 판단할 수 없습니다</h3>
@@ -95,7 +95,7 @@ export default async function DiscernmentToLovePage({
           </div>
         </article>
         <article className={`study-material-card ${styles.lessonCard}`}>
-          <div className={styles.lessonImage}><StudyCover theme="clay" motif="heart" lines={["마음에 새긴", "새 언약"]} /></div>
+          <div className={styles.lessonImage}><StudyCover theme="clay" motif="heart" lines={["새 언약 — 하나님은 왜 마음에 새기셨는가"]} label="4과" compact /></div>
           <div className={styles.lessonCopy}>
           <small>4과</small>
           <h3>새 언약 — 하나님은 왜 마음에 새기셨는가</h3>
@@ -104,7 +104,7 @@ export default async function DiscernmentToLovePage({
           </div>
         </article>
         <article className={`study-material-card ${styles.lessonCard}`}>
-          <div className={styles.lessonImage}><StudyCover theme="ink" motif="cross" lines={["성령이", "하시는 일"]} /></div>
+          <div className={styles.lessonImage}><StudyCover theme="ink" motif="cross" lines={["하나님만 하실 수 있는 일"]} label="5과" compact /></div>
           <div className={styles.lessonCopy}>
           <small>5과</small>
           <h3>하나님만 하실 수 있는 일</h3>
@@ -113,7 +113,7 @@ export default async function DiscernmentToLovePage({
           </div>
         </article>
         <article className={`study-material-card ${styles.lessonCard}`}>
-          <div className={styles.lessonImage}><StudyCover theme="sage" motif="embrace" lines={["사랑이", "중심이다"]} /></div>
+          <div className={styles.lessonImage}><StudyCover theme="sage" motif="embrace" lines={["사랑은 왜 마지막 기준이며 중심인가"]} label="6과" compact /></div>
           <div className={styles.lessonCopy}>
           <small>6과</small>
           <h3>사랑은 왜 마지막 기준이며 중심인가</h3>
@@ -122,7 +122,7 @@ export default async function DiscernmentToLovePage({
           </div>
         </article>
         <article className={`study-material-card ${styles.lessonCard}`}>
-          <div className={styles.lessonImage}><StudyCover theme="forest" motif="book" lines={["기록된", "성경"]} /></div>
+          <div className={styles.lessonImage}><StudyCover theme="forest" motif="book" lines={["성경은 왜 절대적인 기준인가"]} label="7과" compact /></div>
           <div className={styles.lessonCopy}>
           <small>7과</small>
           <h3>성경은 왜 절대적인 기준인가</h3>
@@ -131,7 +131,7 @@ export default async function DiscernmentToLovePage({
           </div>
         </article>
         <article className={`study-material-card ${styles.lessonCard}`}>
-          <div className={styles.lessonImage}><StudyCover theme="gold" motif="page" lines={["같은 말,", "다른 뜻"]} /></div>
+          <div className={styles.lessonImage}><StudyCover theme="gold" motif="page" lines={["같은 말을 한다고 같은 진리는 아닙니다"]} label="8과" compact /></div>
           <div className={styles.lessonCopy}>
           <small>8과</small>
           <h3>같은 말을 한다고 같은 진리는 아닙니다</h3>
@@ -140,7 +140,7 @@ export default async function DiscernmentToLovePage({
           </div>
         </article>
         <article className={`study-material-card ${styles.lessonCard}`}>
-          <div className={styles.lessonImage}><StudyCover theme="ink" motif="covenant" lines={["인격과", "언약"]} /></div>
+          <div className={styles.lessonImage}><StudyCover theme="ink" motif="covenant" lines={["AI는 언약의 당사자가 될 수 있는가"]} label="9과" compact /></div>
           <div className={styles.lessonCopy}>
           <small>9과</small>
           <h3>AI는 언약의 당사자가 될 수 있는가</h3>
@@ -149,7 +149,7 @@ export default async function DiscernmentToLovePage({
           </div>
         </article>
         <article className={`study-material-card ${styles.lessonCard}`}>
-          <div className={styles.lessonImage}><StudyCover theme="clay" motif="circuit" lines={["AI와", "책임"]} /></div>
+          <div className={styles.lessonImage}><StudyCover theme="clay" motif="circuit" lines={["AI를 어떻게 사용해야 하는가"]} label="10과" compact /></div>
           <div className={styles.lessonCopy}>
           <small>10과</small>
           <h3>AI를 어떻게 사용해야 하는가</h3>
