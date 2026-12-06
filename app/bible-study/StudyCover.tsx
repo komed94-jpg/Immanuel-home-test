@@ -119,61 +119,58 @@ const motifs = {
   </>,
 } satisfies Record<string, ReactNode>;
 
-// Cover plates are original, intentionally flat two-ink artwork.
+// Original two-ink abstract plates. Korean titles remain live type.
 const jacketMarks = {
   week: <>
-    <path className={styles.secondary} d="M9 176h222M9 193h222M9 210h222" strokeWidth="1" />
-    <circle cx="126" cy="90" r="52" className={styles.wash} />
-    <path d="M50 189v-37a76 76 0 0 1 152 0v37" className={styles.field} />
-    <path d="M83 188v-34a43 43 0 0 1 86 0v34" className={styles.void} />
-    <path d="M9 190h222" strokeWidth="2" />
+    <path className={styles.tint} d="M46 158a83 83 0 0 1 166 0Z" />
+    <path className={styles.inkShape} d="M68 158a61 61 0 0 1 122 0Z" />
+    <path className={styles.negative} d="M39 152h182v11H39Z" />
+    <path className={styles.fine} d="M19 168h206m-184 10h169m-127 13h106" />
+    <circle cx="129" cy="92" r="3" className={styles.accentShape} />
   </>,
   canon: <>
-    <path d="M36 58c39-12 69-6 84 13 16-19 47-25 84-13v118c-38-10-65-4-84 12-20-16-47-22-84-12Z" className={styles.field} />
-    <path d="M120 72v114M52 87q29-7 50 8m-50 16q29-7 50 8m36-24q21-15 50-8m-50 32q21-15 50-8" className={styles.cut} />
-    <path d="M157 57h15v88l-8-7-7 7Z" className={styles.wash} />
-    <path d="M36 196h168M36 204h168" className={styles.secondary} />
+    <path className={styles.tint} d="m36 177 55-128 95 42-49 123Z" />
+    <path className={styles.inkShape} d="m43 168 69-111 86 57-67 107Z" />
+    <path className={styles.negative} d="m52 172 66-104 8 6-65 104Z" />
+    <path className={styles.cut} d="m69 184 67-106m-52 114 66-105m-52 114 66-105m-53 115 66-105" />
+    <path className={styles.accentShape} d="m154 89 13 9-36 58 1-15-13 6Z" />
   </>,
   journal: <>
-    <path d="M53 57h138v134H53Z" className={styles.field} transform="rotate(-10 53 57)" />
-    <path d="M63 51h119v139H63Z" className={styles.void} strokeWidth="2" />
-    <path d="M83 75h79m-79 25h79m-79 25h79m-79 25h79m-79 25h79" className={styles.secondary} />
-    <path d="M125 170l56-78 12 9-56 78-18 10Z" className={styles.wash} />
+    <path className={styles.tint} d="M48 42h125v163H48Z" />
+    <path className={styles.fine} d="M55 174h134m-134 10h134m-134 10h134" />
+    <path className={styles.inkShape} d="M29 193c26-38 55-38 79-46 29-10 55-32 83-77l8 5c-23 45-52 74-83 89-32 15-56 17-76 41Z" />
+    <path className={styles.fine} d="M31 206c27-26 64-33 85-45 37-22 57-48 77-83" />
+    <circle cx="190" cy="57" r="5" className={styles.accentShape} />
   </>,
   pilgrimage: <>
-    <path className={styles.secondary} d="M9 49h222M9 82h222M9 115h222M9 148h222M9 181h222" />
-    <path d="M168 46h58v153h-58Z" className={styles.field} />
-    <path d="M187 66h21v114h-21Z" className={styles.void} />
-    <path d="M25 221C26 156 115 210 124 141s24-63 74-64" fill="none" strokeWidth="3" />
-    <circle cx="26" cy="221" r="5" className={styles.wash} />
+    <path className={styles.tint} d="M112 47c49-9 82 20 88 54s-29 69-72 68-66-18-66-40 21-35 36-35 23 6 25 15Z" />
+    <path className={styles.fine} d="M108 36c58-13 103 23 109 62 7 53-38 86-91 85-59-1-93-30-93-58 0-27 30-55 62-55 17 0 36 7 40 23M95 55c62-19 100 9 106 45 7 40-26 65-76 63-41-2-62-16-62-34s18-32 41-30" />
+    <path className={styles.accentLine} d="M45 216c26-35 75-16 105-40 26-20 26-42 5-56-24-17-57-1-48 13" />
+    <circle cx="107" cy="133" r="3" className={styles.accentShape} />
   </>,
   discern: <>
-    <path d="M42 38v165m17-165v165m17-165v165" className={styles.secondary} />
-    <path d="M85 91c37 1 57-11 82-49a59 59 0 0 1 0 118c-25-38-45-50-82-49Z" className={styles.field} />
-    <path d="M87 101h83" strokeWidth="3" />
-    <path d="M171 102c0-21 17-37 36-37-4 18-16 33-36 37Z" className={styles.wash} />
-    <path d="M171 102c0 21 17 37 36 37-4-18-16-33-36-37Z" className={styles.wash} />
+    <ellipse cx="94" cy="119" rx="48" ry="75" transform="rotate(-18 94 119)" className={styles.inkShape} />
+    <ellipse cx="151" cy="119" rx="48" ry="75" transform="rotate(18 151 119)" className={styles.tint} />
+    <path className={styles.negative} d="M120 62c21 31 27 81 0 114-22-33-22-80 0-114Z" />
+    <path className={styles.fine} d="M121 46v145m-7 0h14" />
+    <circle cx="121" cy="120" r="5" className={styles.accentShape} />
   </>,
   first: <>
-    <path d="M37 207h174" className={styles.secondary} />
-    <path d="M61 207v-86a65 65 0 0 1 130 0v86" className={styles.field} />
-    <path d="M83 207v-80a43 43 0 0 1 86 0v80" className={styles.void} />
-    <path d="M126 118v71m-24-49h48" strokeWidth="4" />
-    <path d="M103 199h46" strokeWidth="2" />
+    <path className={styles.inkShape} d="M39 53h167v135H39Z" />
+    <path className={styles.negative} d="M113 54h14v132h-14ZM40 104h164v14H40Z" />
+    <path className={styles.fine} d="M39 199h168m-147 9h127" />
+    <path className={styles.accentShape} d="M113 103h14v15h-14Z" />
   </>,
   second: <>
-    <path d="M38 201V85a55 55 0 0 1 110 0v116" className={styles.field} />
-    <path d="M99 201V85a55 55 0 0 1 110 0v116" className={styles.wash} />
-    <path d="M73 201v-86a51 51 0 0 1 102 0v86" className={styles.void} />
-    <circle cx="124" cy="129" r="14" className={styles.field} />
-    <path d="M103 183v-17a21 21 0 0 1 42 0v17" className={styles.field} />
-    <path d="M28 201h191" />
+    <path className={styles.tint} d="M45 188v-79a78 78 0 0 1 156 0v79Z" />
+    <path className={styles.inkShape} d="M63 186v-70a60 60 0 0 1 120 0v70h-22v-70a38 38 0 0 0-76 0v70Z" />
+    <path className={styles.fine} d="M95 187v-69a27 27 0 0 1 54 0v69M44 198h163" />
+    <path className={styles.accentShape} d="M118 169h5v18h-5Z" />
   </>,
   stages: <>
-    <path d="M32 206h24v-19h23v-19h23v-19h23v-19h23v-19h23V92h23V73h23" strokeWidth="3" />
-    <path d="M69 205c66-12 104-65 106-123" fill="none" strokeWidth="2.5" />
-    <path d="M174 99c-24-3-35-19-34-40 23 7 35 22 34 40Zm3-13c1-25 16-44 40-47-3 25-19 43-40 47Z" className={styles.wash} />
-    <path d="M152 143c-23-2-34-13-39-33 22 2 35 15 39 33Zm6-4c10-19 29-28 48-23-12 18-27 25-48 23Z" className={styles.field} />
+    <path className={styles.tint} d="M45 156c-3-32 17-52 27-64 18-18 37-43 62-54 18-7 40 9 50 28 14 30-4 82-35 101-42 26-95 32-104-11Z" />
+    <path className={styles.fine} d="M43 163c-10-24 11-52 29-71 23-24 37-43 63-54 23-10 43 9 53 31 12 28-3 72-32 95-34 27-102 31-113-1Zm25-13c-5-21 10-37 24-52 15-17 26-28 43-36 14-7 30 6 35 20 8 23-5 56-28 69-24 14-65 22-74-1Zm22-10c-4-12 6-26 14-35 13-15 20-19 31-24 12-5 19 4 21 16 3 16-8 32-22 41-15 10-38 15-44 2Z" />
+    <path className={styles.accentLine} d="M76 199c13-15 22-30 32-47 10-19 19-36 32-50" />
   </>,
 };
 
