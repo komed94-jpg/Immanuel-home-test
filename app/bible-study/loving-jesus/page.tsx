@@ -74,7 +74,7 @@ export default async function LovingJesusStudyPage({ searchParams }: { searchPar
       <div className="loving-lesson-grid">
         {lovingJesusLessons.map((lesson) => <Link href={`/bible-study/loving-jesus?page=week-${lesson.number}-read#study-content`} className={`loving-lesson-card ${styles.lessonCard}`} key={lesson.number}>
           <div className={styles.lessonImage}>
-            <StudyCover {...lessonCovers[lesson.number - 1]} />
+            <StudyCover {...lessonCovers[lesson.number - 1]} lines={[lesson.title]} label={`${lesson.number}과`} compact />
           </div>
           <div className={styles.lessonCopy}>
             <small><span className={styles.lessonNumber}>{String(lesson.number).padStart(2, "0")}</span>{lesson.kind} · {lesson.duration}</small><h3>{lesson.title}</h3><p>{lesson.keyTruth}</p><strong>{lesson.kind === "강의" ? "말씀 배우기" : "말씀 실습하기"} →</strong>
