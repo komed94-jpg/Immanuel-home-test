@@ -2,8 +2,8 @@ import { desc, eq, lte } from "drizzle-orm";
 import { isImmanuelAdminRequest } from "@/app/chatgpt-auth";
 import { getDb } from "@/db";
 import { dailyWords } from "@/db/schema";
-import { completeAutomaticPassage, getPublishDateKst } from "@/lib/daily-word";
-import { ensureAutomaticWord, prepareAutomaticWords } from "@/lib/daily-word-service";
+import { completeAutomaticPassage, getDailyWordSeed, getPublishDateKst } from "@/lib/daily-word";
+import { prepareAutomaticWords } from "@/lib/daily-word-service";
 
 function clean(value: unknown, max: number) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -11,7 +11,6 @@ function clean(value: unknown, max: number) {
 
 export async function GET(request: Request) {
   const publishDate = getPublishDateKst();
-  await ensureAutomaticWord(publishDate);
 
   const showAll = new URL(request.url).searchParams.get("all") === "1" && await isImmanuelAdminRequest(request);
   const query = getDb()
@@ -23,7 +22,9 @@ export async function GET(request: Request) {
     : await query.where(lte(dailyWords.publishedOn, publishDate)).limit(100);
 
   return Response.json({
-    words: rows.map(completeAutomaticPassage),
+    words: rows.some((row) => row.publishedOn === publishDate)
+      ? rows.map(completeAutomaticPassage)
+      : [{ ...getDailyWordSeed(publishDate), id: -1, publishedOn: publishDate, source: "automatic" }, ...rows.map(completeAutomaticPassage)],
     automation: { enabled: true, time: "04:30", timeZone: "Asia/Seoul", publishDate }
   });
 }
