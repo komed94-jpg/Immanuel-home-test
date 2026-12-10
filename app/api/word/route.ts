@@ -2,7 +2,7 @@ import { desc, eq, lte } from "drizzle-orm";
 import { isImmanuelAdminRequest } from "@/app/chatgpt-auth";
 import { getDb } from "@/db";
 import { dailyWords } from "@/db/schema";
-import { getPublishDateKst } from "@/lib/daily-word";
+import { completeAutomaticPassage, getPublishDateKst } from "@/lib/daily-word";
 import { ensureAutomaticWord, prepareAutomaticWords } from "@/lib/daily-word-service";
 
 function clean(value: unknown, max: number) {
@@ -23,7 +23,7 @@ export async function GET(request: Request) {
     : await query.where(lte(dailyWords.publishedOn, publishDate)).limit(100);
 
   return Response.json({
-    words: rows,
+    words: rows.map(completeAutomaticPassage),
     automation: { enabled: true, time: "04:30", timeZone: "Asia/Seoul", publishDate }
   });
 }
