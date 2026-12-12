@@ -6,7 +6,7 @@ export const bibleVideos: BibleVideo[] = [
   "title": "탕자의 귀환 · 빛과 두 손",
   "description": "렘브란트가 그린 아들은 아버지 앞에 무릎을 꿇고 있습니다. 아들의 맨발에서 등을 감싼 아버지의 두 손으로 빛을 따라가며 누가복음 15장의 비유를 묵상합니다.",
   "duration": "36초",
-  "src": "https://immanueldigital.com/videos/prodigal-son-light-36s.mp4",
+  "src": "/videos/prodigal-son-0644e5e829e4.mp4",
   "poster": "/images/prodigal-son-cover.webp",
   "resolution": "1080 × 1920",
   "category": "명화로 묵상하는 말씀 · 누가복음 15장",

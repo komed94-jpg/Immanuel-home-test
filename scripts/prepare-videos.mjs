@@ -32,3 +32,25 @@ for (const video of manifest) {
     throw error;
   }
 }
+
+// Mirror this public short for native byte-range seeking in the chapter player.
+// Fall back to the canonical MP4 when an offline build cannot refresh the copy.
+{
+  const filename = 'prodigal-son-0644e5e829e4.mp4';
+  const url = 'https://immanueldigital.com/assets/films/' + filename;
+  const output = path.join(root, 'public/videos', filename);
+  try {
+    await mkdir(path.dirname(output), {recursive: true});
+    const response = await fetch(url, {signal: AbortSignal.timeout(30000), redirect: 'error'});
+    if (!response.ok || !response.body) throw new Error('Video mirror unavailable');
+    const contents = Buffer.from(await response.arrayBuffer());
+    if (contents.length !== 23490524 || createHash('sha256').update(contents).digest('hex') !== '0644e5e829e49052025bd06870fb6f5f62a4208d9f9e7d5991cf5bea28dff604') throw new Error('Unexpected video content');
+    const { writeFile } = await import('node:fs/promises');
+    await writeFile(output + '.partial', contents);
+    await rename(output + '.partial', output);
+    console.log('Prepared and verified ' + filename);
+  } catch (error) {
+    await rm(output + '.partial', {force: true});
+    console.warn('Using canonical stream for this build.', error.message);
+  }
+}
