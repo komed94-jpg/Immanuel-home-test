@@ -1,6 +1,48 @@
-export type BibleVideo = { slug: string; title: string; description: string; duration: string; src: string; poster: string; captions?: string; resolution?: string; category?: string; chapters: {title: string; start: number; duration: number; ref: string}[]; questions: string[]; guide?: string; note?: string };
+export type BibleVideo = { slug: string; title: string; description: string; duration: string; src: string; poster: string; captions?: string; resolution?: string; portraitPoster?: string; category?: string; chapters: {title: string; start: number; duration: number; ref: string}[]; questions: string[]; guide?: string; note?: string };
 
 export const bibleVideos: BibleVideo[] = [
+{
+  "slug": "prodigal-son",
+  "title": "탕자의 귀환 · 빛과 두 손",
+  "description": "렘브란트가 그린 아들은 아버지 앞에 무릎을 꿇고 있습니다. 아들의 맨발에서 등을 감싼 아버지의 두 손으로 빛을 따라가며 누가복음 15장의 비유를 묵상합니다.",
+  "duration": "36초",
+  "src": "https://immanueldigital.com/videos/prodigal-son-light-36s.mp4",
+  "poster": "/images/prodigal-son-cover.webp",
+  "resolution": "1080 × 1920",
+  "category": "명화로 묵상하는 말씀 · 누가복음 15장",
+  "note": "렘브란트의 〈탕자의 귀환〉을 바탕으로 인물의 움직임과 공간을 AI로 재구성했습니다. 누가복음 15장 11~32절을 함께 읽어 보세요.",
+  "chapters": [
+    {
+      "title": "그림 속으로",
+      "start": 0,
+      "duration": 6,
+      "ref": "누가복음 15장 11~13절"
+    },
+    {
+      "title": "맨발로 돌아온 아들",
+      "start": 6,
+      "duration": 14,
+      "ref": "누가복음 15장 14~20절"
+    },
+    {
+      "title": "아버지와 아들의 눈맞춤",
+      "start": 20,
+      "duration": 5,
+      "ref": "누가복음 15장 20~21절"
+    },
+    {
+      "title": "등을 꼭 감싸는 두 손",
+      "start": 25,
+      "duration": 11,
+      "ref": "누가복음 15장 20~24절"
+    }
+  ],
+  "questions": [
+    "아들이 집으로 돌아오며 준비한 말은 무엇인가요? 아버지는 그 말을 듣기 전에 어떻게 행동하셨나요?",
+    "그림에서 가장 오래 눈길이 머문 곳은 어디였나요? 그 장면을 보며 아버지의 어떤 마음을 느꼈나요?"
+  ],
+  "portraitPoster": "https://immanueldigital.com/assets/films/prodigal-son.webp"
+},
 {
   "slug": "ai-revival-episode-1",
   "title": "부흥이 찾아온 마을 1편 마음이 향하는 곳",

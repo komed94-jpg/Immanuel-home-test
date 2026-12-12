@@ -26,8 +26,8 @@ export default function BibleStudyVideo({ video }: { video: BibleVideo }) {
         <p className="section-kicker">BIBLE WORLD</p>
         <h1>{video.title}</h1>
         <p className="bible-study-intro">{video.description}</p>
-        <p className="bible-study-meta">{video.duration} · 한국어 해설 · {video.resolution ?? "1080p"}</p>
-        <video ref={player} className="bible-study-player" controls playsInline preload="metadata" poster={video.poster} aria-label={video.title}
+        <p className="bible-study-meta">{video.duration} · {video.portraitPoster ? "자막과 음악" : "한국어 해설"} · {video.resolution ?? "1080p"}</p>
+        <video ref={player} className="bible-study-player" controls playsInline preload="metadata" poster={video.portraitPoster ?? video.poster} style={video.portraitPoster ? { width: "min(100%, 42svh, 540px)", height: "auto", aspectRatio: "9 / 16", objectFit: "contain", display: "block", marginInline: "auto" } : undefined} aria-label={video.title}
           onError={() => setError(true)} onLoadedMetadata={() => {
             setError(false);
             if (pendingSeek.current !== null && player.current) {
