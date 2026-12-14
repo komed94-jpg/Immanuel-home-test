@@ -4,13 +4,14 @@ import { Layout } from "@/components/Layout";
 import { HomeFormation } from "@/components/HomeFormation";
 import { HomeHeroVideo } from "@/components/HomeHeroVideo";
 import { HomeWayCollection } from "@/components/HomeWayCollection";
-import { services } from "@/data/immanuel";
+import { bibleMapUrl, services } from "@/data/immanuel";
 import styles from "./Home.module.css";
 
 // Keep the quick links tied to the directory, including their public labels.
 const quickLinks = [
   { href: "/word", icon: "M4 5c3-1 5-.8 8 1 3-1.8 5-2 8-1v14c-3-1-5-.8-8 1-3-1.8-5-2-8-1z M12 6v14" },
   { href: "/bible-study", icon: "M6 4h13v16H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2 M5 17c.5-.7 1.2-1 2-1h12 M9 8h6 M9 11h5" },
+  { href: bibleMapUrl, icon: "M2 6.5 8.5 4l7 2.5L22 4v14l-6.5 2.5-7-2.5L2 20.5z M8.5 4v14 M15.5 6.5v14 M12 8.7v6.1 M10.2 10.8h3.6" },
   { href: "/services/worship", icon: "M12 2v9 M8 6h8 M4 20v-6l8-5 8 5v6z M10 20v-5h4v5" },
   { href: "/services/prayer", icon: "M3 16l4-3 3-8c.6-1.5 2.4-.8 2 .7L11 15l-5 6 M21 16l-4-3-3-8c-.6-1.5-2.4-.8-2 .7L13 15l5 6" },
   { href: "/services/counseling", icon: "M20 11a7 7 0 0 1-7 7H9l-5 3 1.3-5A7 7 0 0 1 4 11a8 8 0 0 1 16 0z M8 10h8 M8 13h5" },
@@ -53,7 +54,7 @@ export default function Home() {
                   <li key={href}>
                     <Link href={href}>
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>
-                      <span>{service.title}</span>
+                      <span>{href === bibleMapUrl ? "성경지도" : service.title}</span>
                     </Link>
                   </li>
                 );

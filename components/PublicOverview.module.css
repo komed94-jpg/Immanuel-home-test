@@ -134,6 +134,15 @@
   backdrop-filter: none;
 }
 
+.mapPreview {
+  float: right;
+  width: 96px;
+  max-width: 50%;
+  aspect-ratio: 1200 / 630;
+  border-radius: 7px;
+  background: url("https://map.immanuelway.church/thumbnail.jpg") center / cover no-repeat;
+}
+
 .overview :global(.service-icon) { border-radius: 10px; margin-bottom: 13px; }
 .overview :global(.service-tile) h2 { font-weight: 750; line-height: 1.35; }
 .overview :is(:global(.content-card), :global(.service-tile)):hover { border-color: #efdbb675; }

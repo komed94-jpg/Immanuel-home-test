@@ -257,6 +257,8 @@ export const wayArticles: WayArticle[] = [
   }
 ];
 
+export const bibleMapUrl = "https://map.immanuelway.church/";
+
 export const services = [
   {
     title: "오늘의 말씀",
@@ -267,6 +269,11 @@ export const services = [
     title: "성경공부",
     description: "읽고 답하며 삶으로 이어 가는 웹 성경공부",
     href: "/bible-study"
+  },
+  {
+    title: "임마누엘 성경지도",
+    description: "지도 위에서 따라가는 예수님의 발자취",
+    href: bibleMapUrl
   },
   {
     title: "예배 안내",

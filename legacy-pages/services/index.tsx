@@ -1,6 +1,6 @@
 import { Layout } from "@/components/Layout";
 import overview from "@/components/PublicOverview.module.css";
-import { services } from "@/data/immanuel";
+import { bibleMapUrl, services } from "@/data/immanuel";
 
 const serviceDetails: Record<string, { label: string; body: string }> = {
   word: {
@@ -10,6 +10,10 @@ const serviceDetails: Record<string, { label: string; body: string }> = {
   study: {
     label: "성경공부",
     body: "교재를 읽고 답을 기록하며, 공부 날짜·진도·수료까지 한 흐름으로 이어 갑니다."
+  },
+  "bible-map": {
+    label: "성경지리",
+    body: "성경 속 지명이 오늘날 어디인지 찾아보고, 두 도시 사이의 거리도 재어 보세요."
   },
   worship: {
     label: "예배",
@@ -84,6 +88,9 @@ const icons = [
     <path d="M8 11h8" />
     <path d="M8 15h5" />
   </svg>,
+  <svg key="bible-map" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M2 6.5 8.5 4l7 2.5L22 4v14l-6.5 2.5-7-2.5L2 20.5z M8.5 4v14 M15.5 6.5v14 M12 8.7v6.1 M10.2 10.8h3.6" />
+  </svg>,
   <svg key="worship" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M12 2v20" />
     <path d="M7 7h10" />
@@ -146,6 +153,7 @@ const icons = [
 ];
 
 function getSlug(href: string) {
+  if (href === bibleMapUrl) return "bible-map";
   return href.includes("#")
     ? href.split("#")[1] ?? ""
     : href.split("/").filter(Boolean).at(-1) ?? "";
@@ -178,6 +186,7 @@ export default function ServicesPage() {
                 id={slug}
                 key={service.title}
               >
+                {slug === "bible-map" && <span className={overview.mapPreview} aria-hidden="true" />}
                 <span className="service-icon">{icons[index]}</span>
                 <small>{String(index + 1).padStart(2, "0")} · {detail?.label}</small>
                 <h2>{service.title}</h2>
