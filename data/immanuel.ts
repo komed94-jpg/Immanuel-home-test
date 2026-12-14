@@ -259,6 +259,8 @@ export const wayArticles: WayArticle[] = [
 
 export const bibleMapUrl = "https://map.immanuelway.church/";
 
+export const biblePeopleUrl = bibleMapUrl + "people/?p=jesus";
+
 export const services = [
   {
     title: "오늘의 말씀",
@@ -274,6 +276,11 @@ export const services = [
     title: "임마누엘 성경지도",
     description: "지도 위에서 따라가는 예수님의 발자취",
     href: bibleMapUrl
+  },
+  {
+    title: "임마누엘 성경인물 지도",
+    description: "성경에 나오는 사람들의 관계와 발자취",
+    href: biblePeopleUrl
   },
   {
     title: "예배 안내",

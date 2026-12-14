@@ -1,6 +1,6 @@
 import { Layout } from "@/components/Layout";
 import overview from "@/components/PublicOverview.module.css";
-import { bibleMapUrl, services } from "@/data/immanuel";
+import { bibleMapUrl, biblePeopleUrl, services } from "@/data/immanuel";
 
 const serviceDetails: Record<string, { label: string; body: string }> = {
   word: {
@@ -14,6 +14,10 @@ const serviceDetails: Record<string, { label: string; body: string }> = {
   "bible-map": {
     label: "성경지리",
     body: "성경 속 지명이 오늘날 어디인지 찾아보고, 두 도시 사이의 거리도 재어 보세요."
+  },
+  "bible-people": {
+    label: "성경인물",
+    body: "얼굴을 누르면 그 인물로 이동하고, 관계를 누르면 관련 성경 구절을 볼 수 있습니다."
   },
   worship: {
     label: "예배",
@@ -91,6 +95,7 @@ const icons = [
   <svg key="bible-map" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M2 6.5 8.5 4l7 2.5L22 4v14l-6.5 2.5-7-2.5L2 20.5z M8.5 4v14 M15.5 6.5v14 M12 8.7v6.1 M10.2 10.8h3.6" />
   </svg>,
+  <svg key="bible-people" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a3 3 0 1 0 0-6 3 3 0 1 0 0 6Z M6 21a3 3 0 1 0 0-6 3 3 0 1 0 0 6Z M18 21a3 3 0 1 0 0-6 3 3 0 1 0 0 6Z M12 8v4H6v3 M12 12h6v3" /></svg>,
   <svg key="worship" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M12 2v20" />
     <path d="M7 7h10" />
@@ -153,6 +158,7 @@ const icons = [
 ];
 
 function getSlug(href: string) {
+  if (href === biblePeopleUrl) return "bible-people";
   if (href === bibleMapUrl) return "bible-map";
   return href.includes("#")
     ? href.split("#")[1] ?? ""
@@ -187,6 +193,7 @@ export default function ServicesPage() {
                 key={service.title}
               >
                 {slug === "bible-map" && <span className={overview.mapPreview} aria-hidden="true" />}
+                {slug === "bible-people" && <span className={`${overview.mapPreview} ${overview.peoplePreview}`} aria-hidden="true" />}
                 <span className="service-icon">{icons[index]}</span>
                 <small>{String(index + 1).padStart(2, "0")} · {detail?.label}</small>
                 <h2>{service.title}</h2>

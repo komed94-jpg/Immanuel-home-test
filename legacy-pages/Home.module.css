@@ -118,7 +118,7 @@
 .dockHead, .footer .shell { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .dockHead h2 { margin: 0; font-size: 1rem; font-weight: 750; letter-spacing: -.035em; }
 .dockHead a { display: inline-flex; align-items: center; min-height: 36px; gap: 8px; font-size: .85rem; color: #41574e; }
-.dock { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); list-style: none; padding: 0; margin: 6px 0 0; }
+.dock { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); list-style: none; padding: 0; margin: 6px 0 0; }
 .dock li + li { border-inline-start: 1px solid #dbded3; }
 .dock a { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 1.2vw, 16px); min-height: 52px; color: var(--forest); font-weight: 700; }
 .dock a:hover { background: #edf0e6; }
@@ -133,11 +133,10 @@
 .footer strong { font-family: Georgia, serif; font-weight: 500; font-size: 1.55rem; letter-spacing: -.03em; }
 .footer span { color: #d0d6c8; font-family: Georgia, serif; }
 
-@media (max-width: 61rem) {
-  .dock { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .dock li { grid-column: span 3; }
+@media (max-width: 68rem) {
+  .dock { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .dock li:nth-child(5) { border-inline-start: 0; }
-  .dock li:nth-child(n + 5) { grid-column: span 4; border-top: 1px solid #e1e4d9; }
+  .dock li:nth-child(n + 5) { border-top: 1px solid #e1e4d9; }
   .dock a { justify-content: center; padding-inline: 4px; }
 }
 
@@ -206,5 +205,6 @@
   .dock[data-visible] li:nth-child(5) { animation-delay: 480ms; }
   .dock[data-visible] li:nth-child(6) { animation-delay: 600ms; }
   .dock[data-visible] li:nth-child(7) { animation-delay: 720ms; }
+  .dock[data-visible] li:nth-child(8) { animation-delay: 840ms; }
   .dock[data-visible] li:focus-within { animation: none; }
 }

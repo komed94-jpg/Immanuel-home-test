@@ -134,6 +134,8 @@
   backdrop-filter: none;
 }
 
+.peoplePreview.mapPreview { background-image: url("https://map.immanuelway.church/people/thumbnail.jpg"); }
+
 .mapPreview {
   float: right;
   width: 96px;
