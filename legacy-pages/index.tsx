@@ -1,5 +1,5 @@
 import { HomeScrollEffects } from "@/components/HomeScrollEffects";
-import Link from "next/link";
+import Link from "@/components/PreviewLink";
 import { Layout } from "@/components/Layout";
 import { HomeFormation } from "@/components/HomeFormation";
 import { HomeHeroVideo } from "@/components/HomeHeroVideo";
@@ -18,35 +18,45 @@ const quickLinks = [
   { href: "/services/new-family", icon: "M3 11l9-8 9 8 M5 10v10h14V10 M10 20v-6h4v6" },
 ];
 
+const heroLinks = [
+  { href: "/way", label: "임마누엘의 길", className: styles.primary },
+  { href: "/services/worship", label: "예배 안내", className: styles.secondary },
+];
+
 export default function Home() {
+  return <HomeView />;
+}
+
+export function HomeView({ design }: { design?: string }) {
   return (
     <Layout>
-      <div className={styles.page}>
+      <div className={styles.page} data-edition={design}>
         <HomeScrollEffects />
-        <section className={styles.hero} aria-labelledby="home-greeting">
-          <div className={styles.media}><HomeHeroVideo /></div>
-          <div className={styles.heroInner}>
-            <p className={styles.kicker} lang="en">Word · Worship · Growth · Sending</p>
+        <section className={styles.hero} data-part="hero" aria-labelledby="home-greeting">
+          <div className={styles.media} data-part="media"><HomeHeroVideo illustrated={design === "imagegen"} /></div>
+          <div className={styles.heroInner} data-part="heroInner">
+            <p className={styles.kicker} data-part="kicker" lang="en">Word · Worship · Growth · Sending</p>
             <h1 id="home-greeting">
               <span>하나님은 사랑이십니다.</span>{" "}
               <span>하나님은 우리와</span>{" "}
               <span>함께하십니다.</span>
             </h1>
-            <p className={styles.intro}>말씀 위에 세워지고, 예배로 충만해지며, 성장으로 성숙해지고, 세상으로 파송되는 공동체입니다.</p>
-            <div className={styles.heroActions}>
-              <Link className={styles.primary} href="/way">임마누엘의 길 <span aria-hidden="true">→</span></Link>
-              <Link className={styles.secondary} href="/services/worship">예배 안내 <span aria-hidden="true">→</span></Link>
+            <p className={styles.intro} data-part="intro">말씀 위에 세워지고, 예배로 충만해지며, 성장으로 성숙해지고, 세상으로 파송되는 공동체입니다.</p>
+            <div className={styles.heroActions} data-part="heroActions">
+              {(design === "ui-ux-pro-max" ? [...heroLinks].reverse() : heroLinks).map(item => (
+                <Link key={item.href} className={item.className} href={item.href}>{item.label} <span aria-hidden="true">→</span></Link>
+              ))}
             </div>
           </div>
         </section>
 
-        <nav className={styles.services} aria-labelledby="home-services-heading">
+        <nav className={styles.services} data-part="services" aria-labelledby="home-services-heading">
           <div className={styles.shell}>
-            <div className={styles.dockHead}>
+            <div className={styles.dockHead} data-part="dockHead">
               <h2 id="home-services-heading">교회 서비스</h2>
               <Link href="/services">전체 보기 <span aria-hidden="true">→</span></Link>
             </div>
-            <ul className={styles.dock} data-home-reveal>
+            <ul className={styles.dock} data-part="dock" data-home-reveal>
               {quickLinks.map(({ href, icon }) => {
                 const service = services.find((item) => item.href === href);
                 if (!service) return null;
@@ -66,13 +76,13 @@ export default function Home() {
         <HomeWayCollection />
         <HomeFormation />
 
-        <section data-home-reveal className={styles.impact} aria-labelledby="home-impact-title">
+        <section data-home-reveal className={styles.impact} data-part="impact" aria-labelledby="home-impact-title">
           <div className={styles.shell}>
             <h2 id="home-impact-title">세상을 이롭게 하는 사람</h2>
             <p>우리는 자기 삶의 자리에서 가정과 조직과 교회와 사회를 이롭게 하는 제자를 세웁니다.</p>
           </div>
         </section>
-        <footer className={styles.footer}>
+        <footer className={styles.footer} data-part="footer">
           <div className={styles.shell}>
             <strong lang="en">Immanuel Church</strong>
             <span lang="en">God is love. God is with us.</span>

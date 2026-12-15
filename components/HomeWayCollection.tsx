@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/PreviewLink";
 import { wayArticles } from "@/data/immanuel";
 import styles from "./HomeWayCollection.module.css";
 

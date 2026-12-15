@@ -1,11 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "buildCommand": "npm run build",
-  "crons": [
-    {
-      "path": "/api/cron/daily-word",
-      "schedule": "30 19 * * *"
-    }
-  ]
+  "buildCommand": "node scripts/prepare-comparison.mjs && npx next build --webpack",
+  "git": { "deploymentEnabled": false }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/PreviewLink";
 import { usePathname } from "next/navigation";
 import { type CSSProperties, useEffect, useRef } from "react";
 import { MemberNavLink } from "@/app/components/MemberNavLink";
@@ -19,20 +19,21 @@ const navItems = [
   { href: "/about", label: "소개" }
 ];
 
-function NavigationLinks({ pathname }: { pathname: string }) {
+function NavigationLinks({ pathname, route }: { pathname: string; route: string }) {
   return <>
     <div className={styles.destinations}>
       {navItems.map(({ href, label }, index) => {
         const current = pathname === href ? "page" : pathname.startsWith(href + "/") ? "location" : undefined;
-        return <Link key={href} style={{ "--menu-delay": `${index * 55}ms` } as CSSProperties} href={href} aria-current={current}>{label}</Link>;
+        return <Link key={href} style={{ "--menu-delay": `${index * 55}ms` } as CSSProperties} href={href === "/" && route.startsWith("/preview/") ? route : href} aria-current={current}>{label}</Link>;
       })}
     </div>
-    <div className={styles.account}><MemberNavLink /></div>
+    <div className={styles.account}>{route === "/" || route.startsWith("/preview/") ? <Link href="/login">로그인</Link> : <MemberNavLink />}</div>
   </>;
 }
 
 export function Nav() {
-  const pathname = usePathname() || "/";
+  const route = usePathname() || "/";
+  const pathname = route.startsWith("/preview/") ? "/" : route;
   const menu = useRef<HTMLDetailsElement>(null);
   const toggle = useRef<HTMLElement>(null);
 
@@ -52,14 +53,14 @@ export function Nav() {
   }, []);
 
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-preview={route.startsWith("/preview/") ? route.slice(9) : undefined}>
       <div className={styles.inner}>
-        <Link href="/" className={styles.brand} aria-label="임마누엘교회 홈">
+        <Link href={route.startsWith("/preview/") ? route : "/"} className={styles.brand} aria-label="임마누엘교회 홈">
           <span className={styles.monogram} aria-hidden="true">Im</span>
           <span className={styles.wordmark} aria-hidden="true">IMMANUEL<small>CHURCH</small></span>
         </Link>
         <nav className={styles.desktop} aria-label="주요 메뉴">
-          <NavigationLinks key={pathname} pathname={pathname} />
+          <NavigationLinks key={route} pathname={pathname} route={route} />
         </nav>
         <details ref={menu} className={styles.mobile} onKeyDown={(event) => {
           if (event.key === "Escape" && event.currentTarget.open) {
@@ -76,7 +77,7 @@ export function Nav() {
               menu.current.open = false;
             }
           }}>
-            <NavigationLinks key={pathname} pathname={pathname} />
+            <NavigationLinks key={route} pathname={pathname} route={route} />
           </nav>
         </details>
       </div>

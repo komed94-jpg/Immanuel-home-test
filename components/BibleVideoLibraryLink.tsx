@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/PreviewLink";
 import { bibleVideos } from "@/data/bible-videos";
 
 export function BibleVideoLibraryLink() {

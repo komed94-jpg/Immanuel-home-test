@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 
 const source = "/videos/hero-city-cross-orbit-smooth.mp4";
 
-export function HomeHeroVideo() {
+export function HomeHeroVideo({ illustrated = false }: { illustrated?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const userPaused = useRef(false);
+  const userPaused = useRef(illustrated);
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -49,7 +49,7 @@ export function HomeHeroVideo() {
     <video
       ref={videoRef}
       className={`home-hero-video${ready ? " is-ready" : ""}`}
-      poster="/images/hero-city-cross-video-poster.jpg"
+      poster={illustrated ? "/images/seoul-woodcut.webp" : "/images/hero-city-cross-video-poster.jpg"}
       muted
       loop
       playsInline
