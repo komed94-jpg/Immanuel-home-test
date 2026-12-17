@@ -2,7 +2,7 @@
 // The slug is from wayArticles, never from a URL parameter.
 export function WayCoverTransition({ slug }: { slug?: string }) {
   return (
-    <style>{`
+    <style href={`way-cover-${slug ?? "home"}`} precedence="way-cover">{`
       @view-transition { navigation: auto; }
       ${slug ? `.way-layout > article > :first-child { view-transition-name: way-${slug}; }` : ""}
       ::view-transition-group(*) {
