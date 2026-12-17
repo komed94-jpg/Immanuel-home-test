@@ -35,11 +35,13 @@ export default function Home() {
             </h1>
             <p className={styles.intro}>말씀 위에 세워지고, 예배로 충만해지며, 성장으로 성숙해지고, 세상으로 파송되는 공동체입니다.</p>
             <div className={styles.heroActions}>
-              <Link className={styles.primary} href="/way">임마누엘의 길 <span aria-hidden="true">→</span></Link>
+              <a className={styles.primary} data-way-jump href="#immanuel-ways">임마누엘의 12길 <span aria-hidden="true">↓</span></a>
               <Link className={styles.secondary} href="/services/worship">예배 안내 <span aria-hidden="true">→</span></Link>
             </div>
           </div>
         </section>
+
+        <HomeWayCollection />
 
         <nav className={styles.services} aria-labelledby="home-services-heading">
           <div className={styles.shell}>
@@ -64,7 +66,6 @@ export default function Home() {
           </div>
         </nav>
 
-        <HomeWayCollection />
         <HomeFormation />
 
         <section data-home-reveal className={styles.impact} aria-labelledby="home-impact-title">

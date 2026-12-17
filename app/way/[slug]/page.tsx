@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import ArticlePage from "@/legacy-pages/way/[slug]";
+import { WayCoverTransition } from "@/components/WayCoverTransition";
 import { wayArticles } from "@/data/immanuel";
 import { immanuelWayCourse } from "@/lib/bible-study";
 
@@ -21,5 +22,10 @@ export default async function WayArticlePage({
   const startPageKey = page && immanuelWayCourse.pages.some((item) => item.key === page && item.unit === articleIndex + 1)
     ? page
     : undefined;
-  return <ArticlePage article={article} startPageKey={startPageKey} />;
+  return (
+    <>
+      <WayCoverTransition slug={article.slug} />
+      <ArticlePage article={article} startPageKey={startPageKey} />
+    </>
+  );
 }

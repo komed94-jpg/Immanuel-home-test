@@ -14,6 +14,18 @@ export function HomeHeroVideo() {
     const video = videoRef.current;
     if (!video) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
+      video.style.setProperty("--parallax", `${Math.min(98, Math.max(0, window.scrollY * .23))}px`);
+    };
+    const onScroll = () => {
+      if (!frame && !video.paused && !reducedMotion.matches) frame = requestAnimationFrame(paint);
+    };
+    const updateMotion = () => {
+      video.style.setProperty("--play-state", video.paused ? "paused" : "running");
+      onScroll();
+    };
     const syncPlayback = () => {
       if (document.hidden || reducedMotion.matches || userPaused.current) {
         video.pause();
@@ -23,9 +35,16 @@ export function HomeHeroVideo() {
       void video.play().catch(() => setPlaying(false));
     };
     syncPlayback();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    video.addEventListener("playing", updateMotion);
+    video.addEventListener("pause", updateMotion);
     document.addEventListener("visibilitychange", syncPlayback);
     reducedMotion.addEventListener("change", syncPlayback);
     return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      video.removeEventListener("playing", updateMotion);
+      video.removeEventListener("pause", updateMotion);
       document.removeEventListener("visibilitychange", syncPlayback);
       reducedMotion.removeEventListener("change", syncPlayback);
       video.pause();
