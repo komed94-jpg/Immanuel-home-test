@@ -9,6 +9,7 @@ export async function ensureAutomaticWord(publishedOn = getPublishDateKst()) {
     .select({
       id: dailyWords.id,
       source: dailyWords.source,
+      scripture: dailyWords.scripture,
       revisedKoreanText: dailyWords.revisedKoreanText,
       newKoreanTranslationText: dailyWords.newKoreanTranslationText,
       nivText: dailyWords.nivText,
@@ -19,7 +20,7 @@ export async function ensureAutomaticWord(publishedOn = getPublishDateKst()) {
 
   if (existing) {
     const seed = getDailyWordSeed(publishedOn);
-    const translations = existing.source === "automatic" ? {
+    const translations = existing.source === "automatic" && existing.scripture === seed.scripture ? {
       revisedKoreanText: existing.revisedKoreanText || seed.revisedKoreanText || null,
       newKoreanTranslationText: existing.newKoreanTranslationText || seed.newKoreanTranslationText || null,
       nivText: existing.nivText || seed.nivText || null,

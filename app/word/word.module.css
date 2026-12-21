@@ -1,0 +1,38 @@
+.page :global(.daily-word-translation) p {
+  color: #fffaf0;
+  font-size: clamp(1.125rem, 2vw, 1.3rem);
+  line-height: 1.85;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.page :global(.daily-word-translation-notice) {
+  color: #cbd5df !important;
+}
+
+@media (max-width: 640px) {
+  .page:global(.daily-word-page) :global(.article-hero) {
+    min-height: 0;
+    height: auto;
+    padding: 96px 20px 28px;
+  }
+
+  .page :global(.article-hero-content) > span,
+  .page :global(.article-hero-content) > p {
+    display: none;
+  }
+
+  .page :global(.daily-word-card.is-latest) {
+    padding: 22px 18px;
+  }
+
+  .page :global(.daily-word-card) h2 {
+    font-size: 1.75rem;
+    word-break: keep-all;
+  }
+
+  .page :global(.daily-word-translation) {
+    border: 0;
+    padding: 0;
+  }
+}
